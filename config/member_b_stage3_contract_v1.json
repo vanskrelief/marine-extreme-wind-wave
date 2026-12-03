@@ -1,0 +1,224 @@
+{
+  "contract_version": "1.0.0",
+  "forecast_rule_version": "forecast-compound-p95-v1.0.0",
+  "output_schema_version": "member-b-stage3-v1.0.0",
+  "status": "step1_contract_frozen_implementation_pending",
+  "scope": "retrospective_four_cycle_comparison",
+  "operational_replay_demonstrated": false,
+  "input_package": {
+    "path": "outputs/member_A_stage3/final_four_cycle_replay/releases/b126b7a9a9227714/manifest.json",
+    "sha256": "b126b7a9a9227714ec666e610858b29b6a80d265cdc2950b417f82d59a7113a1"
+  },
+  "locked_references": [
+    {
+      "path": "config/member_a_stage3_forecast_input_contract_v1.json",
+      "sha256": "28ba89a0d20c91648e0f8e1c193fadde634eae917ceb12062ff4e49cb749a57f"
+    },
+    {
+      "path": "config/event_rules_v0.1.json",
+      "sha256": "741cf0c249ed5217cddfcd188d7687fc728fdf3add24599bd99cc89735df7590"
+    },
+    {
+      "path": "config/member_a_stage3_demo_targets_v1.geojson",
+      "sha256": "f61bffa5792f6f39c55ea289d04b1ac700d97ae9fa37355724266812d8918055"
+    }
+  ],
+  "selected_cycle_ids": [
+    "2026092606",
+    "2026092612",
+    "2026092618",
+    "2026092700"
+  ],
+  "baseline_references": [
+    {
+      "path": "data/processed/era5/climatology_2001_2020/baselines/era5clim-2001_2020-3h-0p5-calendar_month-m09-v1-r01/thresholds.nc",
+      "sha256": "415fad669d8aa4605879079dc569f7a523405b60a9a10da4234e9a47b9482287"
+    }
+  ],
+  "analysis_domain": {
+    "latitude": [
+      34,
+      20
+    ],
+    "longitude": [
+      118,
+      132
+    ],
+    "shape": [
+      29,
+      29
+    ],
+    "grid_degrees": 0.5,
+    "crop_to_demo_focus": false
+  },
+  "adapter": {
+    "engine": "h5netcdf",
+    "dimensions": [
+      "valid_time",
+      "latitude",
+      "longitude"
+    ],
+    "lead_hours": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33,
+      36,
+      39,
+      42,
+      45,
+      48,
+      51,
+      54,
+      57,
+      60,
+      63,
+      66,
+      69,
+      72
+    ],
+    "timezone": "UTC",
+    "time_equation": "valid_time = init_time + lead_hours",
+    "interpolation": false,
+    "preserve_nan": true,
+    "required_fields": [
+      "u10",
+      "v10",
+      "u10_speed",
+      "hs",
+      "wind_valid",
+      "wave_valid",
+      "joint_valid"
+    ],
+    "preserve_context": [
+      "source_id",
+      "cycle_id",
+      "init_time",
+      "lead_hours",
+      "cube_sha256",
+      "manifest_sha256"
+    ],
+    "input_aliases": {
+      "init_time": "init_time_utc",
+      "valid_time_start": "valid_time_start_utc",
+      "valid_time_end": "valid_time_end_utc"
+    },
+    "lead_source": "cube.lead_hours; four_cycles.json stores lead_count only"
+  },
+  "event_rule": {
+    "comparison": ">=",
+    "spatial_connectivity": 4,
+    "minimum_component_cells": 4,
+    "tracking": {
+      "consecutive_times_only": true,
+      "maximum_missing_steps": 0,
+      "overlap_metric": "area_intersection / min(area_previous, area_next)",
+      "minimum_overlap": 0.2,
+      "maximum_centroid_distance_km_when_overlapping": 200,
+      "fallback_centroid_distance_km": 150,
+      "fallback_minimum_cell_center_distance_km": 80,
+      "fallback_minimum_area_ratio": 0.25,
+      "fallback_logic": "all three conditions required when primary overlap rule fails",
+      "split_merge_policy": "retain all qualifying directed edges; weakly connected family with explicit branches"
+    },
+    "minimum_consecutive_nodes_on_directed_path": 3,
+    "minimum_sampled_span_hours": 6,
+    "duration_definition": "last_timestamp minus first_timestamp; do not add one time step",
+    "typhoon_association": {
+      "radius_km": 800,
+      "minimum_component_area_fraction_in_radius": 0.5,
+      "minimum_consecutive_associated_nodes_on_directed_path": 3,
+      "label": "spatiotemporally_associated_not_causally_attributed",
+      "missing_track_policy": "unknown; do not extrapolate"
+    },
+    "threshold_mode": "climatology_p95",
+    "month_lookup": "valid_time UTC calendar month",
+    "quantile": 0.95,
+    "core_logic": "analysis_valid AND wind_exceedance AND wave_exceedance",
+    "analysis_valid": "joint_valid AND wind_threshold_valid AND wave_threshold_valid",
+    "threshold_valid": "finite AND positive; matching grid and UTC month",
+    "missing_threshold_policy": "unknown; exclude only from analysis support, retain original validity and report coverage",
+    "missing_month_policy": "climate_analysis_unavailable; physical_fields_and_target_rules_remain_available",
+    "fallback_threshold": null,
+    "unknown_gap_tracking": "no bridging; flag adjacent events as coverage censored",
+    "historical_rule_changes": false
+  },
+  "association": {
+    "separate_from_event_detection": true,
+    "allow_unknown": true,
+    "storm_id_is_not_event_identity": true,
+    "evidence_mode": "contemporaneously_issued_bulletins_used_retrospectively",
+    "as_of_requires": "issued_at <= as_of_time; local possession requires historical received_at evidence",
+    "best_track_allowed_for_as_of": false,
+    "temporal_sampling": "exact valid-time track points only in v1; missing point is unknown; no interpolation or extrapolation",
+    "criteria_ref": "event_rule.typhoon_association"
+  },
+  "comparison": {
+    "adjacent_window": "intersection of absolute valid times",
+    "four_cycle_window": [
+      "2026-09-27T00:00:00Z",
+      "2026-09-29T06:00:00Z"
+    ],
+    "four_cycle_sample_count": 19,
+    "spatial_support": "intersection of analysis_valid masks; report support coverage",
+    "zero_union_iou": null,
+    "window_extensions": "separate from physical changes",
+    "unmatched_allowed": true,
+    "split_merge_edges_retained": true,
+    "matching_parameters_status": "deferred_to_steps5_6; no matching execution permitted until versioned parameters published",
+    "stability_parameters_status": "deferred_to_step7; consistency is not accuracy"
+  },
+  "identity": {
+    "event_version_id": "SHA256 of run_id and deterministic local event id",
+    "forecast_family_id": "persistent versioned mapping seeded by earliest event_version_id; merges and splits retain relation edges",
+    "run_id": "SHA256 of canonical configuration, input references, implementation hashes and environment versions",
+    "revision_policy": "new input, code or rule creates new run; published mappings never silently rewritten"
+  },
+  "targets": {
+    "geometry_reference": "config/member_a_stage3_demo_targets_v1.geojson",
+    "point_sampling": "exact grid coordinate",
+    "area_sampling": "grid centers inside configured polygon; spherical cell area weights",
+    "independent_of_event_detection": true,
+    "activity_rules_status": "deferred_to_step8; no executable thresholds in step1",
+    "states": [
+      "triggered",
+      "not_triggered",
+      "insufficient_information"
+    ],
+    "or_logic": "any known exceedance -> triggered; all required values valid and below limits -> not_triggered; otherwise insufficient_information",
+    "area_exceedance_fraction": "known triggered area / rule-decidable area; null if denominator zero",
+    "coverage_fraction": "rule-decidable area / represented target area; report meteorological joint-valid fraction separately",
+    "interval_method": "left sample represents [t_i,t_i+1); clip to task window; unknown breaks continuity; terminal +72h sample has no following interval",
+    "max_full_horizon_hours": 72
+  },
+  "publication": {
+    "planned_root": "outputs/member_B_stage3",
+    "step1_is_analysis_release": false,
+    "files": "NetCDF masks and fields; JSON tables; GeoJSON footprints; CSV mirrors",
+    "consumer_gate": "complete manifest and all referenced SHA256 match; never mix runs",
+    "failure_policy": "no latest update",
+    "review_policy": "separate records; do not modify numerical outputs",
+    "null_policy": "unavailable numeric value is null plus status/reason, never NaN JSON or zero"
+  },
+  "deferred": [
+    "forecast adapter implementation",
+    "event identification",
+    "cross-cycle matching and calibration",
+    "forecast stability calibration",
+    "demo activity thresholds and area trigger rule",
+    "target impact calculations",
+    "B to C numerical release"
+  ],
+  "schema_reference": {
+    "path": "schema_member_B_stage3_v1.md",
+    "sha256": "811c804e3e118ab0a5f6127c6b6685e07faf3d3cfb9dfe2a13455db065dcb781"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "B_C_old_domain_required_checks": [
+    "exact_physical_values_and_dtype_and_NaN",
+    "exact_monthly_threshold_fields_and_dtype",
+    "exact_validity_masks",
+    "exact_joint_core_mask"
+  ],
+  "all_31_spatial_events_verified": false,
+  "analysis_grid_degrees": 0.5,
+  "arms": {
+    "A": "frozen_original_data_original_domain_and_original_baseline",
+    "B": "new_official_data_original_domain_crop_of_C_and_new_reference_baseline_crop_of_C",
+    "C": "same_new_official_data_and_new_reference_baseline_full_buffer_domain"
+  },
+  "buffer_domain_north_west_south_east": [
+    36,
+    116,
+    18,
+    134
+  ],
+  "case_ids": [
+    "MUIFA202212",
+    "BEBINCA202413"
+  ],
+  "contrasts": {
+    "A_to_B": "source_refresh_effect_in_fixed_original_domain_not_spatial_effect",
+    "B_to_C": "spatial_buffer_effect_under_identical_source_and_threshold_version"
+  },
+  "counting": "original_event_records_and_unique_new_event_families_and_independent_dependency_groups_are_distinct",
+  "event_identity_matching": "shared_actual_cell_times_with_unmatched_and_one_to_many_and_many_to_one_explicitly_reported",
+  "frozen_detection_rules": "original_case_run_configuration_except_explicit_input_track_and_output_identity",
+  "full_lifetime_verified": false,
+  "independent_scoring_enabled": false,
+  "old_catalog_modified": false,
+  "old_human_reference_transferred": false,
+  "original_domain_north_west_south_east": [
+    34,
+    118,
+    20,
+    132
+  ],
+  "original_strict_spatial_guard_retained": true,
+  "quantiles": {
+    "method": "linear_pooled_all_20_complete_years_ignore_NaN_without_filling",
+    "primary": 0.95,
+    "sensitivity": 0.99
+  },
+  "reference_calendar_month": 9,
+  "reference_samples_per_year": 240,
+  "reference_years": [
+    2001,
+    2020
+  ],
+  "role": "development",
+  "sample_interval_hours": 3,
+  "schema_version": "p4-spatial-controlled-protocol-v1.0",
+  "source_preflight_ref": {
+    "path": "outputs/p4_02_audit/spatial_source_comparison/releases/3fa37f8bcf1a555b991c4ebfb4180337d020763eb32cad9fe3f408be9361ebb1/report.json",
+    "sha256": "f068ba685758c774f20f7df0c1b4392cd7bf5eff91ec8651faa9c6482a688602"
+  },
+  "status": "frozen_before_new_reference_baseline_examination",
+  "time_window_policy": "exact_original_case_run_valid_time_coordinates_for_all_three_arms",
+  "user_choice_ref": {
+    "path": "data/reference/p4_02/clarifications/spatial_three_arm_choice_cd179f4c4149359c.json",
+    "sha256": "6992acbbc92dcf3c217592f8824d3da266fdf191f4a3eff00f32dbb2866ec823"
+  }
+}

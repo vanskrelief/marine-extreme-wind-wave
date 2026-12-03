@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "assignment_version": "stage2-candidate-split-v1",
+  "frozen_on": "2026-09-27",
+  "status": "assignment_frozen_data_qc_pending",
+  "human_review": {"member_a": "pending", "member_b": "pending", "member_d": "pending"},
+  "selection_basis": "JMA storm tracks intersecting 20-34 N, 118-132 E; selection does not use holdout wind-wave event outcomes",
+  "time_standard": "UTC",
+  "baseline_period": "2001-2020 local calendar month, 3-hourly, 0.5 degree",
+  "policy": {
+    "development": "May be used for rule design, feature selection, parameter fitting and debugging after case QC; preserve prior frozen versions.",
+    "holdout": "From this freeze onward, no holdout event results, labels or scores may influence thresholds, weights, filters, feature selection or other tuning. Member D evaluates only after a model/config version is frozen.",
+    "replacement": "Do not replace or move a holdout based on its results. A source or QC failure must be logged before evaluation; any replacement requires a new split version and reason.",
+    "existing_similarity": "similarity-v1.0 remains frozen; adding candidates does not silently refit it."
+  },
+  "source_urls": {
+    "jma_2021": "https://www.data.jma.go.jp/typhoon/position_table/table2021.html",
+    "jma_2022": "https://www.data.jma.go.jp/typhoon/position_table/table2022.html",
+    "jma_2023": "https://www.data.jma.go.jp/typhoon/position_table/table2023.html",
+    "jma_2024": "https://www.data.jma.go.jp/typhoon/position_table/table2024.html",
+    "jma_2026": "https://www.data.jma.go.jp/typhoon/position_table/table2026.html",
+    "era5": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download"
+  },
+  "cases": [
+    {
+      "case_id": "BAVI202609", "storm_id": "202609", "name": "BAVI", "role": "development", "months_utc": [7],
+      "track_source": "JMA 2026 position table, provisional; project aligned track verified", "track_quality": "provisional", "path_gap_status": "see delivered case manifest",
+      "era5_status": "case_cube_verified", "era5_source": "data/processed/era5/candidate_cases/BAVI202609/case_cube.nc", "baseline_status": "m07_verified",
+      "use": "Summer development and left-window-boundary diagnostic; defer association/calibration claims until final track and expanded window QC", "limitations": ["left_time_censored", "provisional_track"]
+    },
+    {
+      "case_id": "MUIFA202212", "storm_id": "202212", "name": "MUIFA", "role": "development", "months_utc": [9],
+      "track_source": "data/raw/track/jma/table2022.csv; project aligned track verified", "track_quality": "final_with_alignment_gaps", "path_gap_status": "23 of 64 three-hour steps lack exact source fix; see delivered track",
+      "era5_status": "case_cube_verified", "era5_source": "data/processed/era5/candidate_cases/MUIFA202212/case_cube.nc", "baseline_status": "m09_verified",
+      "use": "Autumn development, path-gap and right-window-boundary diagnostic", "limitations": ["right_time_censored_event"]
+    },
+    {
+      "case_id": "BEBINCA202413", "storm_id": "202413", "name": "BEBINCA", "role": "development", "months_utc": [9],
+      "track_source": "data/raw/track/jma/table2024.csv; project aligned track verified", "track_quality": "final_with_alignment_gaps", "path_gap_status": "17 of 40 three-hour steps lack exact source fix; see delivered track",
+      "era5_status": "case_cube_verified", "era5_source": "data/processed/era5/candidate_cases/BEBINCA202413/case_cube.nc", "baseline_status": "m09_verified",
+      "use": "Autumn development and dual-typhoon association check with PULASAN", "limitations": ["current_case_window_ends_before_full_PULASAN_overlap"]
+    },
+    {
+      "case_id": "GAEMI202403", "storm_id": "202403", "name": "GAEMI", "role": "development", "months_utc": [7],
+      "track_source": "data/raw/track/jma/table2024.csv", "track_quality": "final_source_available_alignment_unchecked", "path_gap_status": "not_checked",
+      "era5_status": "not_downloaded", "era5_source": "CDS ERA5; case request needed", "baseline_status": "m07_verified",
+      "use": "Second summer development storm so BAVI is not the only summer example", "limitations": ["case_window_and_qc_pending"]
+    },
+    {
+      "case_id": "HINNAMNOR202211", "storm_id": "202211", "name": "HINNAMNOR", "role": "development", "months_utc": [8, 9],
+      "track_source": "data/raw/track/jma/table2022.csv", "track_quality": "final_source_available_alignment_unchecked", "path_gap_status": "not_checked",
+      "era5_status": "september_monthly_raw_available_august_missing", "era5_source": "data/raw/era5/cases/MUIFA202212/; August CDS request needed", "baseline_status": "m09_verified_m08_missing",
+      "use": "Cross-month window and boundary logic development", "limitations": ["august_case_data_missing", "august_baseline_missing"]
+    },
+    {
+      "case_id": "PULASAN202414", "storm_id": "202414", "name": "PULASAN", "role": "development", "months_utc": [9],
+      "track_source": "data/raw/track/jma/table2024.csv", "track_quality": "final_source_available_alignment_unchecked", "path_gap_status": "not_checked",
+      "era5_status": "september_monthly_raw_available_case_unprocessed", "era5_source": "data/raw/era5/cases/BEBINCA202413/", "baseline_status": "m09_verified",
+      "use": "Dual-typhoon proximity and association check with BEBINCA; expand window before claiming event overlap", "limitations": ["new_case_qc_pending"]
+    },
+    {
+      "case_id": "INFA202106", "storm_id": "202106", "name": "IN-FA", "role": "holdout", "months_utc": [7],
+      "track_source": "JMA 2021 final position table online; not stored locally", "track_quality": "final_source_remote_alignment_unchecked", "path_gap_status": "not_checked",
+      "era5_status": "not_downloaded", "era5_source": "CDS ERA5; case request needed", "baseline_status": "m07_verified",
+      "use": "Independent 2021 summer evaluation only", "limitations": ["source_download_and_case_qc_pending"]
+    },
+    {
+      "case_id": "NANMADOL202214", "storm_id": "202214", "name": "NANMADOL", "role": "holdout", "months_utc": [9],
+      "track_source": "data/raw/track/jma/table2022.csv", "track_quality": "final_source_available_alignment_unchecked", "path_gap_status": "not_checked",
+      "era5_status": "september_monthly_raw_available_case_unprocessed", "era5_source": "data/raw/era5/cases/MUIFA202212/", "baseline_status": "m09_verified",
+      "use": "Independent autumn evaluation only", "limitations": ["new_case_qc_pending"]
+    },
+    {
+      "case_id": "DOKSURI202305", "storm_id": "202305", "name": "DOKSURI", "role": "holdout", "months_utc": [7],
+      "track_source": "JMA 2023 final position table online; not stored locally", "track_quality": "final_source_remote_alignment_unchecked", "path_gap_status": "not_checked",
+      "era5_status": "not_downloaded", "era5_source": "CDS ERA5; case request needed", "baseline_status": "m07_verified",
+      "use": "Independent 2023 summer evaluation only", "limitations": ["source_download_and_case_qc_pending"]
+    },
+    {
+      "case_id": "SHANSHAN202410", "storm_id": "202410", "name": "SHANSHAN", "role": "holdout", "months_utc": [8],
+      "track_source": "data/raw/track/jma/table2024.csv", "track_quality": "final_source_available_alignment_unchecked", "path_gap_status": "not_checked",
+      "era5_status": "not_downloaded", "era5_source": "CDS ERA5; case request needed", "baseline_status": "m08_missing",
+      "use": "Independent late-summer evaluation only, conditional on August baseline and case QC", "limitations": ["august_baseline_missing", "case_data_missing"]
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "NTWAVE-20220923-24", "type": "non_typhoon_large_wave_candidate", "role": "development_diagnostic_only",
+      "window_utc": ["2022-09-23T03:00:00Z", "2022-09-24T12:00:00Z"], "data_status": "september_2022_raw_and_m09_baseline_available", "path_status": "no_JMA_2022_centre_within_800_km_and_24h_in_screened_hours",
+      "use": "Negative association control; verify connected wave exceedances and weather forcing before calling it non-typhoon generated", "calibration_allowed": false
+    },
+    {
+      "id": "BEBINCA-PULASAN-202409", "type": "dual_typhoon_proximity", "role": "development_diagnostic_only",
+      "window_utc": ["2024-09-17T12:00:00Z", "2024-09-18T06:00:00Z"], "data_status": "september_2024_raw_available_case_expansion_pending", "path_status": "both_JMA_tracks_in_three_degree_domain_buffer_at_shared_times",
+      "use": "Test multi-storm association and deduplication; proximity does not establish shared event causation", "calibration_allowed": false
+    },
+    {
+      "id": "BAVI-left-boundary", "type": "window_boundary", "role": "development_diagnostic_only", "case_id": "BAVI202609", "data_status": "delivered_event_flagged_left_time_censored", "use": "Extend source window and check onset", "calibration_allowed": false
+    },
+    {
+      "id": "MUIFA-right-boundary", "type": "window_boundary", "role": "development_diagnostic_only", "case_id": "MUIFA202212", "data_status": "delivered_event_flagged_right_time_censored", "use": "Extend source window and check ending", "calibration_allowed": false
+    }
+  ]
+}

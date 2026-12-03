@@ -1,0 +1,24 @@
+{
+  "schema_version": "p4-graph-containment-diagnostic-protocol-v1.0",
+  "status": "frozen_diagnostic_only",
+  "purpose": "audit_sensitivity_of_centroid_gate_for_small_component_absorption",
+  "time_step_hours": 3,
+  "minimum_shared_cells": 4,
+  "variants": [
+    {"name": "containment_080", "minimum_smaller_area_containment": 0.8},
+    {"name": "containment_095", "minimum_smaller_area_containment": 0.95},
+    {"name": "terminal_full_containment", "minimum_smaller_area_containment": 1.0, "require_source_cell_subset": true, "terminal_absorption_only": true, "minimum_original_source_path_nodes": 3},
+    {"name": "terminal_containment_095", "minimum_smaller_area_containment": 0.95, "terminal_absorption_only": true, "minimum_original_source_path_nodes": 3}
+  ],
+  "terminal_gate_scope": "frozen_original_graph_once_no_iterative_promotion",
+  "unchanged": ["physical_fields", "P95", "valid_masks", "component_nodes", "baseline_edges", "catalog_ids", "evaluation_split", "human_labels"],
+  "new_edges": "diagnostic_only_adjacent_times_shared_grid_cells_and_spherical_area_containment",
+  "minimum_component_cells": 4,
+  "minimum_directed_path_nodes": 3,
+  "minimum_sampled_span_hours": 6,
+  "development_results_primary": true,
+  "holdout_scope": "retrospective_sensitivity_audit_not_blind_validation_or_tuning_score",
+  "candidate_policy_selected": false,
+  "promoted_to_production": false,
+  "independent_scoring_enabled": false
+}

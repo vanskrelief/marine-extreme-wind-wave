@@ -1,0 +1,46 @@
+{
+  "schema_version": "p4-03-verification-protocol-v1.0",
+  "scope": "small_domain_retrospective_reanalysis_verification",
+  "pair_key": ["cycle_id", "valid_time_utc", "latitude", "longitude"],
+  "grid": {
+    "latitude": [20, 34],
+    "longitude": [118, 132],
+    "spacing_degrees": 0.5,
+    "shape": [29, 29],
+    "reference_alignment": "exact_coordinate_subset_and_order_only"
+  },
+  "time": {
+    "timezone": "UTC",
+    "lead_hours": [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72],
+    "identity": "valid_time_utc = init_time_utc + lead_hours",
+    "lead_bands": ["0", "(0,24]", "(24,48]", "(48,72]"]
+  },
+  "fields": {
+    "wind_speed": {"source": ["u10", "v10"], "derivation": "hypot(u10,v10)", "units": "m/s"},
+    "wave_height": {"source": ["swh"], "internal_name": "hs", "units": "m"}
+  },
+  "reference": {
+    "dataset": "reanalysis-era5-single-levels",
+    "known_variants": ["ERA5", "ERA5T"],
+    "use": "contemporaneous_reanalysis_reference",
+    "evidence_required": ["provider_and_release_variant", "retrieval_time_utc", "exact_request",
+                          "file_path_and_sha256", "decoded_time_axes", "decoded_grid_axes",
+                          "variable_units_and_validity", "expver_or_equivalent_provider_evidence"]
+  },
+  "validity": {
+    "wind_pairs": "both sides have finite wind components and satisfy wind validity",
+    "wave_pairs": "both sides have finite valid Hs and satisfy the frozen ocean support policy",
+    "compound_pairs": "wind_pair AND wave_pair AND both positive finite matching monthly P95 thresholds",
+    "threshold_month": "valid_time_utc_calendar_month",
+    "comparison": ">=",
+    "event_rule_version": "forecast-compound-p95-v1.0.0",
+    "missing_policy": "unknown with explicit reason",
+    "area_denominator": "publish pair-specific comparable area and its total support"
+  },
+  "admission": {
+    "p4_03b": "verified forecast and reference file hashes, exact common UTC timestamps and original grid centres, units and independent field masks; unmatched positions reported",
+    "p4_03c": "validated pointwise pairs; report forecast minus reference, Bias, MAE, RMSE, counts and coverage by variable and lead band",
+    "p4_03d": "verified joint support and reference rules plus P4-02R per-metric eligibility; any matching and coverage gates frozen after development samples and before scoring",
+    "independence": "split by storm/process groups before seeing verification outcomes; previously inspected cycles are not independent scoring cases"
+  }
+}

@@ -1,0 +1,2173 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="global_event_catalog.css">
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:#071922;color:#eaf5f8;font:14px system-ui,"Microsoft YaHei",sans-serif}#map{height:746px;border-radius:14px;overflow:hidden}.panel{position:absolute;z-index:3;background:rgba(7,25,34,.92);border:1px solid #345262;box-shadow:0 8px 24px #0003;border-radius:10px;padding:12px}.head{top:14px;left:14px;max-width:calc(100% - 70px)}.title{font-size:18px;font-weight:650;margin-bottom:5px}.sub{color:#a9c9d6;font-size:12px;line-height:1.7}.controls{left:14px;top:112px;width:192px}button{background:#153442;border:1px solid #466472;color:#eaf5f8;padding:7px 9px;border-radius:6px;cursor:pointer;margin:3px 2px}button:hover{background:#285668}label{display:block;margin:9px 0;font-size:13px}input{accent-color:#5fdad1}input[type=range]{width:100%}.legend{bottom:42px;left:14px;width:250px}.gradient{height:10px;border-radius:5px;margin:8px 0}.scale{display:flex;justify-content:space-between;font-size:12px}.location{right:12px;bottom:42px;max-width:310px;font-size:12px;color:#c7e2e9}.place{color:#eafcff;text-shadow:0 1px 3px #000,0 0 6px #000;font-weight:650;letter-spacing:2px;pointer-events:none;white-space:nowrap}.sea{color:#b7d9ee;font-size:16px}.maplibregl-popup-content{background:#102b39;color:#edfaff;border:1px solid #54737f;border-radius:8px;padding:14px;font-size:13px}.maplibregl-popup-close-button{color:white}.error{color:#ffcd85}#status{max-width:290px}@media(max-width:600px){.controls{width:158px}.title{font-size:14px}.location{bottom:120px;max-width:180px}.legend{width:215px}}
+#point-panel{padding:14px;background:#102b39;border-top:1px solid #345262}
+.maplibregl-popup{z-index:4}
+.event-hover-popup{pointer-events:none}
+.event-card{line-height:1.65;max-width:310px}
+.event-card strong{display:block;font-size:15px;color:#fff4c8}
+.event-card .event-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.event-candidates{max-height:290px;overflow:auto}
+.event-candidates .event-card+.event-card{border-top:1px solid #466472;margin-top:10px;padding-top:10px}
+#event-details-title{margin-bottom:5px}
+#point-panel h3,#point-panel h4{margin:8px 0}
+#point-curves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#point-curves[data-mode]:not([data-mode="both"]){grid-template-columns:1fr}
+@media(max-width:600px){#point-curves{grid-template-columns:1fr}}
+#chart-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:0 14px;background:#102b39}
+#chart-controls label,#point-panel label{display:flex;gap:8px;align-items:center}
+#chart-controls select,#point-panel select,.peak-options select{background:#0c2330;color:#edf9fb;border:1px solid #466472;border-radius:5px;padding:4px 6px}
+.panel-download{display:inline-block;margin:8px 0;color:#8ce6df}
+.chart-seek{cursor:crosshair}
+ .chart-hover-line{stroke:#70dbd5;stroke-width:1.25;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;pointer-events:none}
+ #chart-tooltip{
+  position:fixed;z-index:8;pointer-events:none;max-width:calc(100vw - 16px);padding:8px 10px;
+  background:#071922;border:1px solid #54737f;border-radius:8px;box-shadow:0 4px 16px #0005;
+  font-size:12px;font-variant-numeric:tabular-nums;line-height:1.5;
+ }
+ #chart-tooltip-time{font-weight:650;margin-bottom:4px}
+ .chart-tooltip-row{display:flex;justify-content:space-between;gap:8px 16px;color:#c8e0e9}
+ .chart-tooltip-row strong{color:#eaf5f8;white-space:nowrap}
+#point-panel svg{display:block;width:100%;height:auto;max-height:140px;background:#0c2632}
+#point-panel .point-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:8px}
+#point-panel .point-cards>div{border:1px solid #345262;border-radius:8px;padding:8px}
+#point-segments{max-height:94px;overflow:auto}
+#region-process{padding:10px 14px;background:#102b39;border-top:1px solid #345262}
+#region-process summary{cursor:pointer;font-weight:650}
+#region-process svg{display:block;width:100%;height:auto;max-height:126px;background:#0c2632}
+#region-charts,#event-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}
+#region-charts figure,#event-charts figure{margin:0}
+.peak-options{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.peak-options select{max-width:100%}
+.peak-pin{width:18px;height:18px;border:3px solid #ffed91;border-radius:50%;box-shadow:0 0 0 2px #173848;pointer-events:none}
+.grid-reading{margin-top:13px;padding:3px 6px;border-radius:5px;background:#071922ef;color:#eaf5f8;font:12px system-ui;white-space:nowrap;pointer-events:none}
+#map-toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:6px 9px;padding:8px 10px;background:#102b39;border-radius:12px 12px 0 0;border:1px solid #345262}
+#map-toolbar label{margin:0;display:grid;gap:4px;min-width:0;font-size:12px;color:#c8e0e9}
+#map-toolbar .dataset-tool{flex:2 1 230px;min-width:160px}
+#map-toolbar .event-tool{flex:1 1 175px;min-width:130px}
+#map-toolbar .field-tool{flex:0 1 92px}
+#map-toolbar select,#map-toolbar input{width:100%;min-width:0;height:32px;border:1px solid #466472;border-radius:6px;background:#0c2330;color:#edf9fb;padding:4px 7px;font:inherit}
+#map-toolbar button{height:32px;margin:0}
+.toolbar-meta{display:flex;flex:1 0 100%;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+#map-coverage summary,.map-home .home-disclosure{color:#c8e0e9;cursor:pointer;font-size:12px;line-height:1.7}
+#map-coverage[open]{flex:1 0 100%}
+.map-search-tools{display:flex;flex-wrap:wrap;gap:8px 12px;margin:6px 0}
+.map-search-tools label{flex:0 1 220px}
+#toolbar-notice{flex-basis:100%}
+.map-home #map{height:580px;border-radius:0}
+.map-home .controls{top:98px;max-height:calc(100% - 326px);overflow:auto}
+#map-layer-panel>summary{display:none}
+.map-home #map-layer-panel>summary{display:list-item;cursor:pointer}
+.map-home #event,.map-home #region{display:none}
+.map-home #panel-rotation{display:none}
+#replay-controls{padding:10px 14px;background:#102b39}
+.map-home #replay-controls{padding:6px 12px}
+.map-home #replay-controls button{padding:6px 8px;margin:2px 1px}
+.home-disclosure{display:none}
+.map-home .home-disclosure{display:list-item}
+.map-home .legend,.map-home #wind-controls{padding:8px 10px}
+.legend{width:288px;padding:10px 12px}
+.legend strong{font-size:14px}
+.legend .scale{font-variant-numeric:tabular-nums}
+.legend .scale.stepped{display:block;position:relative;height:17px;font-size:11px}
+.scale.stepped span{position:absolute;transform:translateX(-50%)}
+.scale.stepped span:first-child{transform:none}
+.scale.stepped span:last-child{transform:translateX(-100%)}
+#legend-symbols{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;margin:7px 0}
+.legend-row{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;line-height:1.4}
+.swatch{width:23px;height:10px;flex:none;border-top:2px solid var(--symbol-color);margin-top:7px}
+.swatch.selected{border-top-width:4px;filter:drop-shadow(0 1px #051822)}
+.swatch.dashed,.swatch.long{margin-top:0;border:0;height:2px;background:repeating-linear-gradient(90deg,var(--symbol-color) 0 5px,transparent 5px 9px)}
+.swatch.long{background:repeating-linear-gradient(90deg,var(--symbol-color) 0 9px,transparent 9px 14px)}
+.swatch.dotted{border-top-style:dotted}
+.swatch.land{margin-top:0;border:0;border-bottom:1px solid #c1c9ce;background:var(--symbol-color)}
+.swatch.missing{margin-top:0;border:0;background:repeating-linear-gradient(135deg,var(--symbol-color) 0 4px,#9ba8b3 4px 5px)}
+.swatch.threshold{margin-top:0;border:1px dashed var(--symbol-color)}
+.swatch.point{border:0;margin-top:0;height:13px;color:var(--symbol-color);text-align:center;font-size:13px;font-weight:800;line-height:1}
+#scale-overflow,#track-time{font-variant-numeric:tabular-nums}
+#scale-overflow{color:#ffdfaa}
+.place{color:#adbec7;text-shadow:0 1px 3px #102630;font-weight:500;letter-spacing:.5px}
+.place.sea{color:#9eb7c5;font-size:13px}
+.selected-event-label{background:#101a24f5;border:1px solid #eef5f8;border-radius:5px;color:#fff;padding:3px 6px;font:600 12px system-ui, sans-serif;pointer-events:none;white-space:nowrap}
+@media(max-width:600px){.legend{width:222px}#legend-symbols{gap:3px}.legend-row{font-size:10px}}
+@media(max-width:600px){.map-home #map{height:590px}}
+ #map-stage{position:relative}
+ #map-demo-exit{display:none}
+ #map-presentation:fullscreen{
+  --demo-panel-width:min(264px,38%);
+  position:relative;width:100%;height:100%;overflow:hidden;background:#071922;
+ }
+ #map-presentation:fullscreen #map-stage{position:absolute;inset:0}
+ #map-presentation:fullscreen #map{height:100%!important;border-radius:0}
+ #map-presentation:fullscreen #map-demo-exit{display:block;position:absolute;top:14px;right:14px;z-index:5;margin:0}
+ #map-presentation:fullscreen .head{width:var(--demo-panel-width);overflow-wrap:anywhere}
+ #map-presentation:fullscreen .controls,#map-presentation:fullscreen #wind-controls,
+ #map-presentation:fullscreen .location,#map-presentation:fullscreen .maplibregl-ctrl-top-right,
+ #map-presentation:fullscreen #legend-details,#map-presentation:fullscreen #replay-summary,
+ #map-presentation:fullscreen #replay-chart,#map-presentation:fullscreen #replay-point{display:none}
+ #map-presentation:fullscreen .legend{bottom:14px;width:var(--demo-panel-width)}
+ #map-presentation:fullscreen #replay-controls{
+  position:absolute;left:14px;top:50%;z-index:4;transform:translateY(-50%);
+  width:var(--demo-panel-width);background:rgba(7,25,34,.92);border:1px solid #345262;border-radius:10px;padding:8px 12px;
+ }
+ #map-presentation:fullscreen #replay-controls label{white-space:nowrap}
+ #map-presentation:fullscreen #replay-time{
+  display:block;margin-top:4px;font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+ }
+</style></head><body>
+<div id="map-toolbar" role="group" aria-label="地图工具条" hidden>
+ <label class="dataset-tool">资料窗<select id="map-dataset"></select></label>
+ <label class="event-tool">复合事件<select id="map-event"></select></label>
+ <label class="field-tool">主变量<select id="map-field"><option>风速</option><option>有效波高</option></select></label>
+ <button type="button" id="map-reset">复位到资料范围</button>
+ <button type="button" id="map-locate-event">定位到当前事件</button>
+ <button type="button" id="map-rotation">旋转地球</button>
+ <button type="button" id="map-demo" disabled>全屏演示</button>
+ <button type="button" id="map-projection">切换三维</button>
+ <div class="toolbar-meta">
+  <div id="toolbar-status" class="sub" role="status"></div>
+  <details id="map-coverage">
+   <summary>资料与筛选</summary>
+   <div class="map-search-tools">
+    <label>查找资料<input id="map-dataset-search" type="search" placeholder="台风名、编号或起报" autocomplete="off"></label>
+    <label id="map-storm-filter" hidden>按关联台风筛事件<input id="map-storm-search" type="search" autocomplete="off"></label>
+    <label id="map-association-control" hidden>台风路径资料模式<select id="map-association-mode"></select></label>
+   </div>
+   <div id="map-coverage-text" class="sub"></div>
+  </details>
+  <div id="toolbar-notice" class="sub" role="status" hidden></div>
+   <div id="map-demo-error" class="error" role="status" hidden></div>
+ </div>
+</div>
+<div id="map-presentation">
+<div id="map-stage"><div id="map"></div>
+<div class="panel head"><div class="title" id="title"></div><div class="sub" id="subtitle"></div></div>
+<div class="panel controls"><details id="map-layer-panel" open><summary>地图图层与视角</summary><button id="event">定位事件</button><button id="region">研究区</button><button id="global">全球</button><button id="projection">切换二维</button><button id="panel-rotation">旋转地球</button><button id="basemap">本地底图</button>
+<label><input type="checkbox" checked data-layers="field"> 风浪格点场</label>
+<label><input type="checkbox" checked data-layers="event-fill,event-halo,event-line,event-hover-halo,event-hover-line,centers,comparison-old-halo,comparison-old"> <span id="outline-label">当前事件范围</span></label>
+<label><input type="checkbox" checked data-layers="track-halo,track-line,track-nodes,track-interpolated,current"> 台风路径与定位</label>
+<label><input type="checkbox" checked data-layers="peaks"> <span id="peaks-label">全事件风峰 / 全事件浪峰</span></label>
+<label id="cumulative-control" hidden><input type="checkbox" id="cumulative-toggle"> 全过程累计覆盖</label>
+<label>风浪图层透明度 <span id="opacity-value">86%</span><input id="opacity" type="range" min="0" max="100" value="86"></label>
+<div class="sub">拖动旋转 · 滚轮缩放<br><span id="map-click-hint">移入事件区域查看编号，点击选择详情或格点</span><span id="map-time-hint"><br>使用 UTC 时间轴查看时次</span></div></details></div>
+<div class="panel legend" aria-label="地图图例">
+ <strong id="legend-title"></strong>
+ <div class="gradient" id="gradient"></div><div class="scale" id="scale-ticks"></div>
+ <details id="legend-details" open>
+  <summary class="home-disclosure">图例说明</summary>
+  <div class="sub" id="scale-limit"></div><div class="sub" id="scale-overflow" hidden></div>
+  <div id="legend-symbols"></div>
+  <div class="sub" id="track-time" hidden></div>
+  <div class="sub" id="source-note"></div>
+ </details>
+</div>
+<details class="panel" id="wind-controls" style="right:14px;top:115px;max-width:210px" open hidden>
+<summary class="home-disclosure">风场设置</summary>
+<label><input type="checkbox" id="show-land-wind"> 显示陆地风</label>
+<div id="wind-vector-controls" hidden>
+<label><input type="checkbox" id="show-wind" checked> 风矢量箭头</label>
+<label>箭头疏密 <select id="wind-density"><option value="4">稀疏</option><option value="2" selected>标准</option><option value="1">密集</option></select></label>
+<div id="wind-legend" hidden>10 m 风的去向 · 长度上限 30 m/s
+<div id="wind-scale"></div></div></div></details>
+<div class="panel location"><div id="coords">移动鼠标查看经纬度</div><div id="status">正在加载地图…</div></div>
+</div>
+<section id="replay-controls" hidden>
+<button id="replay-prev" aria-label="上一帧">上一步</button>
+<button id="replay-play">播放</button>
+<button id="replay-next" aria-label="下一帧">下一步</button>
+<label style="display:inline">速度 <select id="replay-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+<output id="replay-time"></output>
+<input id="replay-range" type="range" aria-label="回放时次" min="0" step="1">
+ <div id="replay-summary" class="sub">研究区逐时峰值 <span id="replay-wind-label">风速（实线）</span> · <span id="replay-wave-label">有效波高（虚线）</span></div>
+<svg id="replay-chart" viewBox="0 0 400 38" preserveAspectRatio="none" style="width:100%;height:38px" aria-label="研究区逐时峰值与当前时刻游标">
+<path id="replay-wind" fill="none"/><path id="replay-wave" stroke-dasharray="5 3" fill="none"/>
+ <line id="replay-hover-cursor" class="chart-hover-line" y1="0" y2="38" visibility="hidden" aria-hidden="true"/>
+<line id="replay-cursor" stroke="white" y1="0" y2="38"/>
+</svg>
+<div id="replay-point" class="sub"></div>
+</section>
+<button type="button" id="map-demo-exit">退出全屏</button>
+</div>
+<div id="chart-controls" hidden>
+ <label>分析图表<select id="map-chart"><option value="">资料覆盖区</option><option value="event-process">所选事件</option><option value="point-panel">点位</option></select></label>
+</div>
+<details id="region-process" open hidden>
+<summary>区域过程与区域 / 事件峰值</summary>
+<div id="region-window" class="sub"></div>
+<div class="sub">区域峰值覆盖整个研究域和资料窗。事件峰值仅统计所选事件的逐时成员格点。累计覆盖用紫色虚线显示。</div>
+<div id="process-plots">
+ <section id="coverage-process">
+  <h4>区域逐时过程</h4>
+  <div id="region-now" class="sub" aria-live="off"></div>
+  <div id="region-peaks"></div>
+ <div id="region-charts"></div>
+  <a id="region-download" class="panel-download" hidden></a>
+ </section>
+ <section id="event-process" hidden>
+  <h4 id="event-details-title">所选事件逐时过程</h4>
+  <div id="event-details-summary" class="sub"></div>
+   <button type="button" id="event-report" aria-haspopup="dialog" hidden>查看分析报告</button>
+  <div id="event-now" class="sub" aria-live="off"></div>
+ <div id="event-peaks"></div>
+ <div id="event-charts"></div>
+  <a id="event-download" class="panel-download" hidden></a>
+ </section>
+</div>
+</details>
+<section id="point-panel" hidden aria-label="点位诊断">
+<h3 id="point-heading">点位诊断</h3>
+<div id="point-coordinates" class="sub"></div>
+<div id="point-now" class="sub"></div>
+<label>显示变量 <select id="point-view"><option value="both">风速与有效波高</option><option value="wind">仅风速</option><option value="wave">仅有效波高</option></select></label>
+<div class="sub">实线为物理量 · 虚线为对应 UTC 月 P95 · 白点为峰值 · 白线为当前时刻</div>
+<div id="point-curves" data-mode="both">
+ <div id="point-wind-curve"><h4>风速 (m/s)</h4><svg id="point-wind" viewBox="0 0 640 100" aria-label="点位风速与 P95"></svg></div>
+ <div id="point-wave-curve"><h4>有效波高 (m)</h4><svg id="point-wave" viewBox="0 0 640 100" aria-label="点位有效波高与 P95"></svg></div>
+</div>
+<h4>逐时复合状态</h4><svg id="point-states" viewBox="0 0 640 20" aria-label="复合状态时间带"></svg>
+<div id="point-state-legend" class="sub"></div>
+<div class="sub">点位复合片段</div><svg id="point-segment-band" viewBox="0 0 640 20" aria-label="点位复合片段时间带"></svg>
+<div class="sub">区域事件归属 · 紫色表示有归属</div><svg id="point-events" viewBox="0 0 640 20" aria-label="区域事件归属时间带"></svg>
+<div id="point-window" class="sub"></div>
+<div id="point-cards" class="point-cards"></div>
+<div id="point-peaks"></div>
+<div id="point-segments" class="sub"></div>
+<div id="point-source" class="sub"></div>
+<a id="point-download" class="panel-download" hidden></a>
+</section>
+ <div id="chart-tooltip" role="tooltip" hidden>
+  <div id="chart-tooltip-time"></div><div id="chart-tooltip-values"></div>
+ </div>
+ <script src="vendor/maplibre-gl.js"></script><script src="vis_protocol.js"></script><script src="frame_transition.js"></script><script src="wind_land_mask.js"></script><script src="viewport_grid.js"></script><script src="native_grid_overview.js"></script><script src="globe_rotation.js"></script><script src="global_event_catalog.js"></script><script>
+let activeMap, activeResizeObserver, activeUpdate, activeProtocol, activeTransition, stopPlayback, fieldsReady, viewportResponse, stopViewport, stopGlobe;
+const collection=features=>({type:'FeatureCollection',features});
+const $=id=>document.getElementById(id);
+const mapColors={
+ ocean:'#1a2e3d',land:'#626971',coast:'#c1c9ce',halo:'#121a22',
+ missing:'#475562',threshold:'#f2bfd7',extent:'#b0c2cc',event:'#f6fafc',
+ cumulative:'#e3a7ff',old:'#87dcff',track:'#ffda80',interpolated:'#93e7ff',
+ center:'#f7b6ee',point:'#79f7d8'
+};
+const fieldPaint=scale=>scale.mode==='step'
+ ? ['step',['get','value'],scale.stops[0][1],...scale.stops.slice(1,-1).flat()]
+ : ['interpolate',['linear'],['get','value'],...scale.stops.flat()];
+const eventWidth=d=>d.event&&!d.comparison_mode?3.5:2.1;
+const coastDetailZoom=4.5;
+const includeLandWind=()=>$('show-land-wind').checked;
+const marineWindField=frame=>frame.field==='风速'&&!includeLandWind();
+const landGridPoint=coords=>coords&&WindLandMask.isLand(...coords)===true;
+function displayPointSelection(frame){
+ const point=frame.point_diagnostic?.statistics;
+ const coords=point?[point.longitude,point.latitude]:frame.selected_grid?.features[0]?.geometry.coordinates;
+ return !marineWindField(frame)||!landGridPoint(coords);
+}
+function displayWindVectors(vectors){
+ if(!vectors)return collection([]);
+ if(includeLandWind())return vectors;
+ return collection(vectors.features.filter(f=>!landGridPoint(f.geometry?.coordinates)));
+}
+function missingPattern(){
+ const size=8,data=new Uint8Array(size*size*4);
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  data.set((x+y)%size<2?[155,168,179,255]:[71,85,98,255],(y*size+x)*4);
+ }
+ return {width:size,height:size,data};
+}
+function legendRow(label,color,shape,glyph=''){
+ const row=document.createElement('div');
+ row.className='legend-row';
+ const sample=document.createElement('span');
+ sample.className='swatch '+shape;
+ sample.setAttribute('style','--symbol-color:'+color);
+ sample.setAttribute('aria-hidden','true');
+ sample.textContent=glyph;
+ row.append(sample,document.createTextNode(label));
+ return row;
+}
+function updateLegend(d,detail=null,detailState='overview'){
+ const scale=d.palette[d.field];
+ const max=scale.stops.at(-1)[0];
+ $('legend-title').textContent=(d.field==='有效波高'?'有效波高 Hs':d.field)+' · '+scale.unit;
+ const stepped=scale.mode==='step';
+ const boundaries=scale.stops.length-1;
+ const colors=stepped
+  ? scale.stops.slice(0,-1).map(([,color],index)=>`${color} ${100*index/boundaries}% ${100*(index+1)/boundaries}%`)
+  : scale.stops.map(([value,color])=>color+' '+(value/max*100)+'%');
+ $('gradient').style.background='linear-gradient(90deg in srgb,'+colors.join(',')+')';
+ $('scale-ticks').className=stepped?'scale stepped':'scale';
+ const ticks=stepped?scale.stops.map(([value])=>value):scale.ticks;
+ $('scale-ticks').replaceChildren(...ticks.map((value,index)=>{
+  const tick=document.createElement('span');tick.textContent=scale.markOverflow&&index===ticks.length-1?value+'+':value;
+  if(stepped)tick.style.left=100*index/boundaries+'%';
+  return tick;
+ }));
+ $('scale-limit').textContent=(stepped?'固定分档':'固定色标')+' · 超过 '+max+' '+scale.unit+' 沿用顶色';
+ $('scale-overflow').hidden=!d.clipped_cell_count;
+ if(d.clipped_cell_count)$('scale-overflow').textContent='本帧 '+d.clipped_cell_count+' 个原格点超上限，读数保留原值';
+ const note=d.grid?.native_overview?[
+  detail?'0.5° 原始格点':detailState==='native-overview'?'0.5° 原始格点概览':'0.5° 概览暂不可用 · 当前为 2° 抽样',
+  d.grid.wind_display_stride>1&&d.field==='风速'&&!detail&&d.wind_vectors?'风矢量按 2° 抽样':null,
+  d.comparison_mode?d.legend_note:null,
+  detailState==='loading'?'正在加载局部格点':detailState==='unavailable'?'局部格点暂不可用':null,
+  d.diagnostic_scope==='physical_only'?'本窗共同 P95 不可用。':null,
+ ].filter(Boolean).join(' · '):(d.legend_note||'原始格点');
+ $('source-note').textContent=(d.field==='风速'?(includeLandWind()?'海陆风':'海上风')+' · ':'')+note;
+ const rows=[legendRow('陆地 / 海岸线',mapColors.land,'land'),legendRow('资料覆盖边界',mapColors.extent,'dotted')];
+ if(d.comparison_mode){
+  rows.push(legendRow('新版 · 实线',mapColors.event,'solid'),
+            legendRow('上版 · 长虚线',mapColors.old,'long'));
+ }else{
+  rows.push(legendRow(d.event?'所选事件 · 粗实线':'当前事件 · 实线',mapColors.event,d.event?'selected':'solid'));
+  if(d.replay?.cumulative?.features.length)rows.push(legendRow('累计覆盖 · 短虚线',mapColors.cumulative,'dashed'));
+ }
+ const native=detailState==='native-overview'?d.native_overview_data:null;
+ if(native?native.includes(65535):d.missing?.features.length)rows.push(legendRow('物理量缺测',mapColors.missing,'missing'));
+ const unavailable=native?d.diagnostic_scope!=='physical_only'&&native.some(code=>code<65534&&(code&32768)):d.unavailable?.features.length;
+ if(unavailable)rows.push(legendRow('共同分析不足',mapColors.threshold,'threshold'));
+ if(d.selected_grid?.features.length&&displayPointSelection(d))rows.push(legendRow('所选格点',mapColors.point,'point','◎'));
+ if(d.comparison_mode&&d.targets?.features.some(f=>f.geometry.type==='Point')){
+  rows.push(legendRow('对比位置','#36e5db','point','●'));
+ }
+ const peakKinds=new Set(d.peaks.features.map(f=>f.properties.peak_key));
+ if(peakKinds.has('wind_peak'))rows.push(legendRow('风速峰值',d.palette['风速'].curve,'point','▲'));
+ if(peakKinds.has('wave_peak'))rows.push(legendRow('Hs 峰值',d.palette['有效波高'].curve,'point','■'));
+ const track=d.show_track_layer||d.track?.features.length||d.current?.features.length;
+ if(track){
+  rows.push(legendRow('路径 / 源定位',mapColors.track,'point','●'),
+            legendRow('当前台风中心',mapColors.center,'point','✚'));
+  if([...d.track.features,...d.current.features].some(f=>f.properties?.point_status==='interpolated')){
+   rows.push(legendRow('有界插值定位',mapColors.interpolated,'point','◇'));
+  }
+ }
+ $('legend-symbols').replaceChildren(...rows);
+ $('track-time').hidden=!track;
+ if(track){
+  const fixes=d.current.features;
+  const kinds=new Set(fixes.map(f=>f.properties.point_status==='interpolated'?'有界插值':'源时刻'));
+  $('track-time').textContent=fixes.length?'台风中心 · '+d.time+' · '+[...kinds].join(' / '):'当前帧无台风定位';
+ }
+}
+function symbolImage(shape,color){
+ const size=24;
+ const data=new Uint8Array(size*size*4);
+ const fill=color.slice(1).match(/../g).map(value=>parseInt(value,16));
+ const edge=[9,25,35];
+ const inside=(x,y)=>shape==='triangle'?y>=-0.95&&y<=.76&&Math.abs(x)<(y+.95)*.63:
+  shape==='square'?Math.max(Math.abs(x),Math.abs(y))<.78:
+  shape==='cross'?(Math.abs(x)<.31&&Math.abs(y)<.94)||(Math.abs(y)<.31&&Math.abs(x)<.94):
+  Math.abs(x)+Math.abs(y)<.93&&Math.abs(x)+Math.abs(y)>.45;
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const u=(x+.5-size/2)/(size/2),v=(y+.5-size/2)/(size/2);
+  if(!inside(u,v))continue;
+  const inner=[[.17,0],[-.17,0],[0,.17],[0,-.17]].every(([a,b])=>inside(u+a,v+b));
+  data.set([...(inner?fill:edge),255],(y*size+x)*4);
+ }
+ return {width:size,height:size,data};
+}
+const windArrowPath = 'M8 31V2 M2 9L8 2L14 9';
+const windLimit = 30;
+function windArrowImage() {
+ const canvas=document.createElement('canvas');
+ canvas.width=16;
+ canvas.height=32;
+ const ctx=canvas.getContext('2d');
+ const arrow=new Path2D(windArrowPath);
+ ctx.lineCap='round';
+ ctx.lineJoin='round';
+ ctx.strokeStyle='#14262f';
+ ctx.lineWidth=3.5;
+ ctx.stroke(arrow);
+ ctx.strokeStyle='#f3fffa';
+ ctx.lineWidth=1.7;
+ ctx.stroke(arrow);
+ return ctx.getImageData(0,0,16,32);
+}
+$('wind-scale').innerHTML=[10,20,30].map(speed=>
+ `<span style="display:inline-flex;align-items:center;margin-right:8px"><svg width="${32*speed/windLimit}" height="16" viewBox="0 0 32 16" aria-hidden="true"><path d="${windArrowPath}" transform="translate(32 0) rotate(90)" fill="none" stroke="#f3fffa" stroke-width="1.7"/></svg> ${speed}</span>`
+).join('')+'m/s';
+window.addEventListener('error',e=>{$('status').textContent='地图错误：'+e.message;});
+function updateUI(d,detail=null,detailState='overview'){
+$('title').textContent=d.case_label+(d.comparison_mode?'':' · '+d.field+'空间回放');
+$('subtitle').textContent=d.subtitle||(d.event+' | '+d.time);
+document.querySelector('[data-layers="track-halo,track-line,track-nodes,track-interpolated,current"]').parentElement.style.display=d.mode==='forecast'&&!d.show_track_layer?'none':'';
+$('peaks-label').textContent='所选事件窗口峰值';
+document.querySelector('[data-layers="peaks"]').parentElement.style.display=d.comparison_mode?'none':'';
+$('outline-label').textContent=d.comparison_mode?'上版 / 新版事件范围':'当前事件范围';
+$('map-click-hint').textContent=d.comparison_selection?'点击地图选择对比位置':'移入事件区域查看编号，点击选择详情或格点';
+$('map-time-hint').hidden=Boolean(d.comparison_selection);
+updateLegend(d,detail,detailState);
+for(const [id,field] of [['replay-wind','风速'],['replay-wave','有效波高']]){
+ $(id).setAttribute('stroke',d.palette[field].curve);
+ $(id+'-label').style.color=d.palette[field].curve;
+}
+}
+function dispose(){stopGlobe?.(true);stopGlobe=null;stopPlayback?.();stopPlayback=null;stopViewport?.();stopViewport=null;viewportResponse=null;fieldsReady=null;activeResizeObserver?.disconnect();activeProtocol?.dispose();activeTransition?.dispose();activeMap?.remove();activeMap=null;activeUpdate=null;activeProtocol=null;activeTransition=null;}
+window.addEventListener('pagehide',dispose);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopGlobe?.();stopPlayback?.();}});
+function reportFrameHeight(replay) {
+ if(document.fullscreenElement===$('map-presentation'))return;
+ const bottom=id=>{const panel=$(id);return panel.hidden===false?panel.offsetTop+panel.offsetHeight+8:0;};
+ const height=Math.max($('map-toolbar').hidden?(replay?920:760):bottom('replay-controls'),bottom('chart-controls'),bottom('point-panel'),bottom('region-process'));
+ window.parent.postMessage({isStreamlitMessage:true,type:'streamlit:setFrameHeight',height},'*');
+}
+function render(d){
+if(activeMap){activeUpdate(d);return;}
+const mapStarted=performance.now();
+if(d.toolbar){
+ document.body.classList.add('map-home');
+ const toolbar=$('map-toolbar');
+ toolbar.hidden=false;
+ $('toolbar-status').textContent=d.toolbar.status||'';
+ $('toolbar-status').hidden=!d.toolbar.status;
+ // Fit the globe and playback controls above the fold; charts continue below.
+ try{
+  const viewportHeight=window.parent.innerHeight;
+  const frameTop=window.frameElement?.getBoundingClientRect().top;
+  const reserved=frameTop>=0?frameTop+toolbar.offsetHeight+68:235;
+  if(Number.isFinite(viewportHeight)&&viewportHeight>0){
+   $('map').style.height=`${Math.max(430,Math.min(840,viewportHeight-reserved))}px`;
+  }
+ }catch{ /* The default canvas also works when the parent viewport is inaccessible. */ }
+}
+updateUI(d);
+let ready=false;
+const key='windwave-map:'+VisProtocol.identity(d)+':view-v3'+(d.toolbar?':'+d.interaction?.session_id:'');
+let globe=true;
+const expandedGrid=Number.isFinite(d.grid?.longitude_wrap_center);
+let initialOffline=Boolean(d.toolbar||d.comparison_mode);
+try{initialOffline=JSON.parse(sessionStorage.getItem(key))?.offline??initialOffline;}catch(e){}
+function globeOverviewCenter(){
+ const [west,south,east,north]=d.view_bounds||d.bounds;
+ return east-west>=300?[155,15]:[(west+east)/2,(south+north)/2];
+}
+function globeOverviewPose(){
+ const width=$('map').clientWidth||580;
+ const height=$('map').clientHeight||580;
+ // Use the homepage sizing on every map, with room for side panels on wider canvases.
+ const enlargement=Math.min(1,Math.max(0,(width-940)/140));
+ const wideEnlargement=Math.min(1,Math.max(0,(width-1080)/150));
+ const scale=Math.min(width/530,height/580);
+ return {center:globeOverviewCenter(),zoom:1.25+Math.log2(scale)+.47*enlargement+.25*wideEnlargement,
+  bearing:0,pitch:0,padding:{top:36*enlargement+20*wideEnlargement,bottom:0,left:0,right:0}};
+}
+let overviewPose=globeOverviewPose();
+let overviewZoomLimit=Math.max(2,overviewPose.zoom)+1e-6;
+const map=new maplibregl.Map({container:'map',center:overviewPose.center,zoom:overviewPose.zoom,bearing:0,pitch:0,
+style:{version:8,projection:{type:'globe'},sources:{
+satellite:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'},
+reference:{type:'raster',tiles:['https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Labels © Esri'}},
+layers:[{id:'background',type:'background',paint:{'background-color':mapColors.ocean}},{id:'satellite',type:'raster',source:'satellite',layout:{visibility:'none'}}]},attributionControl:true});
+activeMap=map;$("map").dataset.instanceId=String(Date.now())+":"+Math.random();
+const rotation=GlobeRotation.create(map,{onChange:updateViewButtons});
+ const presentation=$('map-presentation');
+ let demo=null;
+const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+const motionChanged=event=>{if(event.matches)pauseGlobe();};
+reducedMotion?.addEventListener('change',motionChanged);
+stopGlobe=dispose=>{
+ pauseGlobe();
+  if(dispose){
+   reducedMotion?.removeEventListener('change',motionChanged);
+   presentation.onfullscreenchange=null;
+  }
+};
+function isGlobeOverview(){return globe&&map.getZoom()<=overviewZoomLimit;}
+function updateViewButtons(){
+ const running=rotation.isRunning();
+ $('map').dataset.rotation=running?'running':'paused';
+ const label=globe?'切换二维':'切换三维';
+ $('projection').textContent=label;
+ $('map-projection').textContent=label;
+ const rotationLabel=running?'暂停旋转':isGlobeOverview()?'继续旋转':'旋转地球';
+ $('map-rotation').textContent=rotationLabel;
+ $('panel-rotation').textContent=rotationLabel;
+}
+function pauseGlobe(){
+ if(rotation.isRunning()){
+  rotation.stop();
+  recordCamera();
+  map.triggerRepaint();
+ }
+}
+const pauseForMapInput=()=>{if(demo)pause();else pauseGlobe();};
+for(const name of ['pointerdown','wheel','keydown']){
+ map.getContainer().addEventListener(name,pauseForMapInput,{capture:true,passive:true});
+}
+updateViewButtons();
+const transition=new VisFrameTransition.FrameTransition(map.getCanvas(),map.getCanvasContainer(),document);
+activeTransition=transition;
+const protocol=new VisProtocol.Controller();activeProtocol=protocol;
+let updating=false,pending=null,generation=0,offline=initialOffline,currentPopup=null,commitPending=null;
+let hoverPopup=null,hoverKey='',eventPopupContext=null,pendingEventDetails=null;
+let timer, playing=false, committed=null, frameStarted=0, chartBundle=null, scrubbing=false, sentSeek=null;
+let comparisonSequence=0;
+const frameSources=['wind_vectors','cells','footprint','study','track','current','peaks','centers','missing','unavailable','targets','comparison_footprint'];
+const viewportSources=['cells','missing','unavailable','wind_vectors'];
+const detailCache=[];
+let renderedDetail=null, stagedDetail=null, detailRequest=null, detailTimer=null, detailTimeout=null, failedDetail=null, detailSequence=0;
+let nativeGrid=null,nativeGridFailed=false,pendingNativeFrame=null;
+let captureNextFrame=true;
+function useNativeGrid(frame=committed||d){return Boolean(nativeGrid&&!nativeGridFailed&&frame?.native_overview_data&&!renderedDetail);}
+function syncNativeGridVisibility(frame=committed||d){
+ if(!nativeGrid)return;
+ const native=useNativeGrid(frame);
+ const checked=document.querySelector('[data-layers="field"]').checked;
+ nativeGrid.setVisible(native&&checked);
+ for(const id of ['field','missing','unavailable']){
+  map.setLayoutProperty(id,'visibility',native||(id==='field'&&!checked)?'none':'visible');
+ }
+}
+function paintNativeGrid(frame){
+ nativeGrid.setFrame(NativeGridOverview.worldAtlas(frame.native_overview_data,frame.grid),
+  frame.palette[frame.field],frame.diagnostic_scope==='physical_only');
+}
+function nativeGridFailure(error){
+ console.warn('0.5° overview:',error);
+ nativeGridFailed=true;
+ queueMicrotask(()=>{
+  if(!ready||activeMap!==map)return;
+  if(!renderedDetail){
+   for(const id of ['cells','missing','unavailable'])map.getSource(id)?.setData(d[id]||collection([]));
+  }
+  syncNativeGridVisibility();
+  updateViewportLegend(committed);
+ });
+}
+function commitReady(){
+ if(commitPending&&frameSources.every(name=>map.isSourceLoaded(name))){
+  if(pendingNativeFrame){
+   const frame=pendingNativeFrame;
+   pendingNativeFrame=null;
+   if(nativeGrid&&!nativeGridFailed){paintNativeGrid(frame);map.triggerRepaint();return;}
+  }
+  const commit=commitPending;commitPending=null;commit();
+  captureNextFrame=true;
+ }
+ // A render event is fired after drawing; it is safe to copy the WebGL buffer here.
+ if(ready&&!updating&&(captureNextFrame||!rotation.isRunning())){
+  transition.remember();
+  captureNextFrame=false;
+ }
+}
+map.on('render',commitReady);
+let detailCoastFailed=false;
+const localStatus=()=>detailCoastFailed?'本地底图 · 精细海岸线暂不可用，显示全球岸线':'本地全球海岸线底图';
+const landTint=frame=>marineWindField(frame)?1:offline?(frame.field==='有效波高'?1:.68):0;
+function updateLandTint(frame){
+ for(const id of ['land-overview-tint','land-detail-tint']){
+  if(map.getLayer(id))map.setPaintProperty(id,'fill-opacity',landTint(frame));
+ }
+}
+function baseMode(local){offline=local;for(const id of ['satellite','reference'])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',local?'none':'visible');updateLandTint(d);$('basemap').textContent=local?'卫星底图':'本地底图';$('map').dataset.basemap=local?'local':'satellite';$('status').textContent=local?localStatus():(d.status_note||'当前帧已同步');$('status').className='';try{sessionStorage.setItem(key,JSON.stringify({offline}));}catch(e){}}
+$('basemap').onclick=()=>baseMode(!offline);
+function updateWindControls(refresh=true){
+ const available=Boolean(d.wind_vectors);
+ $('wind-controls').hidden=!available&&d.field!=='风速';
+ $('wind-vector-controls').hidden=!available;
+ const enabled=available&&$('show-wind').checked;
+ $('wind-legend').hidden=!enabled;
+ map.setLayoutProperty('wind-arrows','visibility',enabled?'visible':'none');
+ const density=['>=',['get','spacing'],Number($('wind-density').value)];
+ const detail=updating?stagedDetail:renderedDetail;
+ if(expandedGrid&&d.replay_fields_id&&!detail){
+  map.setFilter('wind-arrows',replayReady(d)?null:density);
+ }else map.setFilter('wind-arrows',density);
+ if(refresh){
+  const vectors=detail?ViewportGrid.vectors(detail,d.grid,d.interaction.frame_index):replayVectors(d);
+  map.getSource('wind_vectors').setData(displayWindVectors(vectors));
+ }
+}
+function updateLandWind(){
+ updateLandTint(d);
+ updateWindControls();
+ currentPopup?.remove();
+ if(committed&&!updating){updateViewportLegend(committed);showReplay(committed);}
+}
+$('show-land-wind').onchange=updateLandWind;
+function selection(response){if(response&&protocol.accept(response)){
+ if(response.status==='selected'){
+  map.getSource('selection').setData({type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Point',coordinates:[response.sample_coordinates.longitude,response.sample_coordinates.latitude]},properties:{label:'实际取值格点'}}]});
+  $('status').textContent='所选格点 '+latLabel(response.sample_coordinates.latitude)+', '+response.sample_coordinates.longitude+'°E';
+  chartPanel='point-panel';
+  if(pendingPointTiming?.id===response.request_id)$('point-panel').dataset.queryMs=String(performance.now()-pendingPointTiming.start);
+  $('point-panel').dataset.requestId=response.request_id;
+ }
+ else if(response.status==='out_of_domain')$('status').textContent='超出资料覆盖范围，未移动原选点';
+ pendingPointTiming=null;
+}}
+function viewportWindows(frame){
+ const limits=frame.viewport_detail_limits;
+ if(!limits||!frame.replay||map.getZoom()<coastDetailZoom)return null;
+ const bounds=map.getBounds();
+ const view={west:bounds.getWest(),east:bounds.getEast(),south:bounds.getSouth(),north:bounds.getNorth()};
+ const fits=window=>window&&window.cellCount<=limits.max_cells&&window.cellCount*frame.replay.times.length<=limits.max_samples;
+ const visible=ViewportGrid.plan(frame.grid,view,0);
+ if(!fits(visible))return null;
+ const padded=ViewportGrid.plan(frame.grid,view);
+ return {visible,load:fits(padded)?padded:visible};
+}
+function detailBinding(frame){
+ return JSON.stringify([VisProtocol.identity(frame),frame.interaction?.session_id]);
+}
+function detailWindowKey(window){return JSON.stringify([window.rows,window.columns]);}
+function detailFor(frame,windows=viewportWindows(frame)){
+ if(!windows)return null;
+ const binding=detailBinding(frame);
+ return detailCache.find(detail=>detail.binding===binding&&ViewportGrid.contains(detail.window,windows.visible))||null;
+}
+function updateViewportLegend(frame){
+ const element=$('map');
+ const native=useNativeGrid(frame);
+ let state=renderedDetail?'detail':native?'native-overview':'overview';
+ const windows=frame.viewport_detail_limits?viewportWindows(frame):null;
+ if(windows&&!renderedDetail&&!native){
+  const key=detailBinding(frame)+detailWindowKey(windows.load);
+  state=failedDetail===key?'unavailable':'loading';
+ }
+ element.dataset.displayResolution=renderedDetail||native||!(frame.grid?.display_stride>1)?'0.5':'2';
+ element.dataset.viewportDetailState=state;
+ if(renderedDetail)element.dataset.viewportDetailWindow=JSON.stringify(renderedDetail.window);
+ else delete element.dataset.viewportDetailWindow;
+ updateLegend(frame,renderedDetail,state);
+}
+function refreshViewport(){
+ if(!ready||updating||!committed?.viewport_detail_limits||map.isMoving())return;
+ const windows=viewportWindows(committed);
+ const detail=detailFor(committed,windows);
+ if(detail!==renderedDetail){activeUpdate(committed,true,false,true);return;}
+ updateViewportLegend(committed);
+ if(windows&&!detail&&!detailRequest&&detailTimer===null){
+  detailTimer=setTimeout(requestViewport,150);
+ }
+}
+function requestViewport(){
+ detailTimer=null;
+ const frame=committed;
+ if(!ready||updating||toolbarBusy||pendingPointTiming||!frame||!replayReady(frame)||map.isMoving())return;
+ const windows=viewportWindows(frame);
+ if(!windows||detailRequest||detailFor(frame,windows))return;
+ const binding=detailBinding(frame);
+ const {rows,columns}=windows.load;
+ const requestWindow={rows,columns};
+ const key=binding+detailWindowKey(requestWindow);
+ if(failedDetail===key)return;
+ const request={id:`${Date.now()}-${++detailSequence}`,window:requestWindow,key,binding,context:frame.interaction,frameCount:frame.replay.times.length};
+ detailRequest=request;
+ detailTimeout=setTimeout(()=>failViewport(request),15000);
+ send({...request.context,action:'load_viewport_detail',detail_request_id:request.id,detail_window:requestWindow});
+}
+function failViewport(request){
+ if(detailRequest!==request)return;
+ clearTimeout(detailTimeout);
+ detailRequest=null;
+ failedDetail=request.key;
+ refreshViewport();
+}
+viewportResponse=async response=>{
+ const request=detailRequest;
+ if(!request||response?.request_id!==request.id)return;
+ try{
+  if(response.error||!VisProtocol.same(response.context,request.context)||
+     detailWindowKey(response.window)!==detailWindowKey(request.window)||response.frame_count!==request.frameCount){
+   failViewport(request);
+   return;
+  }
+  const data=await unpackViewportDetail(response);
+  if(detailRequest!==request)return;
+  clearTimeout(detailTimeout);
+  detailRequest=null;
+  if(committed&&detailBinding(committed)===request.binding){
+   detailCache.unshift({...data,binding:request.binding});
+   if(detailCache.length>4)detailCache.pop();
+  }
+  refreshViewport();
+ }catch(error){failViewport(request);}
+};
+stopViewport=()=>{
+ clearTimeout(detailTimer);
+ clearTimeout(detailTimeout);
+ detailTimer=null;
+ detailRequest=null;
+};
+function viewportMoved(){
+ failedDetail=null;
+ refreshViewport();
+}
+function send(value) {
+ if(detailRequest&&value.action!=='load_viewport_detail'){
+  clearTimeout(detailTimeout);
+  detailRequest=null;
+ }
+ window.parent.postMessage({isStreamlitMessage:true,type:'streamlit:setComponentValue',
+  value:{...value,replay_fields_id:replayReady(d)?d.replay_fields_id:undefined},dataType:'json'},'*');
+}
+function stop() {
+ clearTimeout(timer);
+ playing=false;
+ $('replay-play').textContent='播放';
+  if(demo)pauseGlobe();
+}
+stopPlayback=stop;
+
+function syncFrame() {
+  if(demo||!committed?.replay)return;
+ sentSeek={...committed.interaction,action:'replay_seek',sequence:++protocol.sequence,field:committed.field,event:committed.event};
+ send(sentSeek);
+}
+let toolbarBusy=false, toolbarSnapshot=null;
+const searchText=value=>value.normalize('NFKC').trim().toLowerCase();
+function showDatasets(config){
+ const picker=$('map-dataset');
+ const query=searchText($('map-dataset-search').value);
+ const datasets=config.datasets;
+  const results=datasets.filter(row=>searchText(row.label+' '+row.id).includes(query));
+ const groups=new Map();
+ picker.replaceChildren();
+ if(!results.some(row=>row.id===config.dataset)){
+  const prompt=new Option(results.length?'选择搜索结果':'没有匹配资料','');
+  prompt.disabled=true;
+  picker.append(prompt);
+ }
+ for(const row of results){
+  if(!groups.has(row.group)){
+   const group=document.createElement('optgroup');
+   group.label=row.group;
+   groups.set(row.group,group);
+   picker.append(group);
+  }
+  groups.get(row.group).append(new Option(row.label,row.id));
+ }
+ picker.value=results.some(row=>row.id===config.dataset)?config.dataset:'';
+ return results;
+}
+function showToolbar(frame){
+ const config=frame.toolbar;
+ if(!config)return;
+ const serialized=JSON.stringify(config);
+ if(serialized!==toolbarSnapshot){
+  toolbarSnapshot=serialized;
+  showDatasets(config);
+  if(!config.has_event_storm_filter)$('map-storm-search').value='';
+  showEvents(config);
+  $('map-association-mode').replaceChildren(...Object.entries(config.association_modes||{}).map(([value,label])=>new Option(label,value)));
+  const coverage=config.coverage;
+  if(coverage){
+   const [west,south,east,north]=coverage.bounds;
+   const thresholds=coverage.thresholds.map(([month,id])=>`${month} 月 P95 ${id}`).join(' · ');
+   $('map-coverage-text').textContent=[coverage.window.start_utc+' 至 '+coverage.window.end_utc,
+    `原格点中心 ${latLabel(south)}–${latLabel(north)}，${west}–${east}°E`,thresholds||'当前窗无已接入月 P95',
+    frame.grid?.coverage_note||(coverage.domain_coverage?.shape==='L'?'覆盖北太平洋与西南太平洋；南纬且 180°E 以东尚未接入':''),
+    coverage.reference_note,coverage.details,config.association_note,'资料版本 '+coverage.version].filter(Boolean).join(' · ');
+  }
+ }
+ $('map-storm-filter').hidden=!config.has_event_storm_filter;
+ $('map-field').value=frame.field;
+ $('map-dataset').disabled=toolbarBusy;
+ $('map-event').disabled=toolbarBusy||config.events.length<2;
+ $('map-field').disabled=toolbarBusy;
+ $('map-association-control').hidden=!config.association_mode;
+ $('map-association-mode').value=config.association_mode||'';
+ $('map-association-mode').disabled=toolbarBusy;
+ $('map-locate-event').disabled=toolbarBusy||!replayReady(frame)||(!config.event&&!frame.footprint.features.length);
+  $('map-demo').hidden=!frame.replay||frame.replay.times.length<2;
+  $('map-demo').disabled=!ready||toolbarBusy||!replayReady(frame);
+ $('event-report').hidden=!(frame.event&&config.event_report);
+ $('event-report').disabled=toolbarBusy;
+ const point=frame.point_diagnostic?.rows[frame.interaction.frame_index];
+ const missing=point&&point.wind_valid!==1&&point.wave_valid!==1?'当前时刻该格点无风浪资料。':'';
+ $('toolbar-status').textContent=toolbarBusy?'正在加载所选资料…':config.status||'';
+ $('toolbar-status').hidden=!(toolbarBusy||config.status);
+ const notice=[frame.carry_note,missing].filter(Boolean).join(' · ');
+ $('toolbar-notice').textContent=notice;
+ $('toolbar-notice').hidden=!notice;
+}
+function showEvents(config){
+ const query=searchText($('map-storm-search').value);
+ const selected=config.events.find(row=>row.id===config.event);
+ const rows=config.events.filter(row=>!row.id||!query||searchText(row.storm_terms||'').includes(query));
+ if(selected&&!rows.includes(selected))rows.push(selected);
+ $('map-event').replaceChildren(...rows.map(row=>new Option(row.label+(row.storm_terms?' · '+row.storm_terms:''),row.id)));
+ $('map-event').value=config.event;
+}
+function requestToolbar(control,value){
+ if(toolbarBusy||!committed?.toolbar)return;
+ if(control==='dataset'&&(!value||value===committed.toolbar.dataset))return;
+ pauseGlobe();
+ stop();
+ clearEventFeedback(true);
+ pendingPointTiming=null;
+ toolbarBusy=true;
+ showToolbar(committed);
+ send({...committed.interaction,action:'map_control',sequence:++protocol.sequence,
+       field:committed.field,event:committed.event,control,value});
+}
+if(d.toolbar){
+ $('map-layer-panel').open=false;
+ $('legend-details').open=false;
+ $('wind-controls').open=false;
+ $('map-dataset-search').oninput=()=>showDatasets((committed||d).toolbar);
+ $('map-storm-search').oninput=()=>showEvents((committed||d).toolbar);
+ $('map-dataset-search').onkeydown=event=>{
+  if(event.key!=='Enter')return;
+  event.preventDefault();
+  const results=showDatasets((committed||d).toolbar);
+  if(results.length===1)requestToolbar('dataset',results[0].id);
+ };
+ for(const control of ['dataset','event','field','association-mode']){
+  $('map-'+control).onchange=event=>requestToolbar(control,event.target.value);
+ }
+ $('event-report').onclick=()=>{
+  if(committed?.event&&committed.toolbar?.event_report&&!pendingPointTiming&&sameEventFrame(committed)){
+   requestToolbar('event-report',committed.event);
+  }
+ };
+ $('map-coverage').ontoggle=()=>reportFrameHeight(committed?.replay);
+ $('map-reset').onclick=()=>fit(d.bounds,{bearing:0,pitch:0});
+ $('map-locate-event').onclick=locateEvent;
+ $('map-projection').onclick=toggleProjection;
+  $('map-demo').onclick=enterDemo;
+  $('map-demo-exit').onclick=()=>document.exitFullscreen();
+  presentation.onfullscreenchange=finishDemo;
+ showToolbar(d);
+}
+$('map-rotation').onclick=$('panel-rotation').onclick=()=>{
+ if(rotation.isRunning()){pauseGlobe();return;}
+ pause();
+ const pose=globeOverviewPose();
+ if(map.isMoving()||!matchesGlobeOverview(pose))showGlobeOverview(false,pose);
+ if(!document.hidden)rotation.start();
+};
+function locateEvent(){
+ const frame=committed||d;
+ if(toolbarBusy||pendingPointTiming)return;
+ pause();
+ if(frame.footprint.features.length){fit(eventBounds(frame.footprint.features));return;}
+ const bundle=frame.replay;
+ if(!frame.event||!bundle){fit(eventBounds());return;}
+ if(!replayReady(frame))return;
+ const active=new Set(bundle.times.map((time,index)=>(bundle.objects[time]||[]).length?index:null).filter(index=>index!==null));
+ const peaks=bundle.process?.event;
+ const candidates=['wave_peak','wind_peak'].flatMap(name=>(peaks?.[name]?.occurrences||[]).map(row=>row.frame_index));
+ const target=candidates.find(index=>active.has(index))??active.values().next().value;
+ if(target===undefined)return;
+ seek(target,true);
+ fit(eventBounds(bundle.objects[bundle.times[target]]));
+}
+const stateLabels=['资料不足','均未超阈','仅风超阈','仅浪超阈','同时超阈'];
+const stateColors=['#657682','#30656c','#e8a858','#5ec9f3','#f57c99'];
+let shownPoint=null, shownProcess=null, processCursors=[], peakPin=null, peakPinTime=null, pendingPeak=null, gridReading=null;
+let chartPanel='';
+let pendingPointTiming=null;
+let pointCursors=[];
+ let activeChartHover=null;
+const numberText=(v,digits=2)=>Number.isFinite(v)?v.toFixed(digits):'缺测';
+function svgNode(parent,tag,attrs,text){
+ const element=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [name,value] of Object.entries(attrs))element.setAttribute(name,value);
+ if(text!==undefined)element.textContent=text;
+ parent.append(element);
+ return element;
+}
+function pointX(index,count){return 34+592*(index+.5)/count;}
+ function clearChartHover(cursor=activeChartHover){
+  if(!cursor||cursor!==activeChartHover)return;
+  cursor.setAttribute('visibility','hidden');
+  activeChartHover=null;
+  $('chart-tooltip').hidden=true;
+ }
+ function positionChartTooltip(tooltip,x,y){
+  const inset=8,gap=12;
+  const width=tooltip.offsetWidth,height=tooltip.offsetHeight;
+  let top=0,bottom=window.innerHeight;
+  try{
+   const frame=window.frameElement?.getBoundingClientRect();
+   if(frame){top=Math.max(top,-frame.top);bottom=Math.min(bottom,window.parent.innerHeight-frame.top);}
+  }catch{ /* An embedded chart can still position the tooltip within its own viewport. */ }
+  const left=x+gap+width<=window.innerWidth-inset?x+gap:x-gap-width;
+  const above=y-gap-height;
+  tooltip.style.left=Math.max(inset,left)+'px';
+  tooltip.style.top=Math.max(top+inset,Math.min(above>=top+inset?above:y+gap,bottom-height-inset))+'px';
+ }
+ function bindChart(svg,count,left,width,{centered=true,hover}={}){
+  const canSeek=Boolean(committed?.replay||d.replay);
+  if(!count||(!canSeek&&!hover))return;
+ svg.classList.add('chart-seek');
+  const sampleAt=event=>{
+   const matrix=svg.getScreenCTM();
+   if(!matrix)return null;
+   const point=new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
+   const ratio=(point.x-left)/width;
+   const index=centered?Math.floor(ratio*count):Math.round(ratio*(count-1));
+   return {index:Math.max(0,Math.min(count-1,index)),matrix,y:point.y};
+  };
+  if(hover){
+   const {cursor,time,values}=hover;
+   const tooltip=$('chart-tooltip');
+   let shownIndex=-1;
+   svg.onpointermove=event=>{
+    if(event.pointerType==='touch')return;
+    const sample=sampleAt(event);
+    if(!sample){clearChartHover(cursor);return;}
+    const {index,matrix,y}=sample;
+    const x=left+width*(centered?index+.5:index)/(centered?count:Math.max(count-1,1));
+    if(activeChartHover!==cursor||shownIndex!==index){
+     clearChartHover();
+     activeChartHover=cursor;
+     shownIndex=index;
+     for(const attr of ['x1','x2'])cursor.setAttribute(attr,x);
+     cursor.setAttribute('visibility','visible');
+     $('chart-tooltip-time').textContent=time(index).replace('T',' ').replace(/Z$/,' UTC');
+     $('chart-tooltip-values').replaceChildren(...values(index).map(([label,value,unit])=>{
+      const row=document.createElement('div');
+      row.className='chart-tooltip-row';
+      const name=document.createElement('span');
+      name.textContent=label;
+      const reading=document.createElement('strong');
+      reading.textContent=Number.isFinite(value)?numberText(value,unit==='个'?0:2)+' '+unit:'缺测';
+      row.append(name,reading);
+      return row;
+     }));
+     tooltip.hidden=false;
+    }
+    positionChartTooltip(tooltip,new DOMPoint(x,y).matrixTransform(matrix).x,event.clientY);
+   };
+   svg.onpointerleave=svg.onpointercancel=()=>clearChartHover(cursor);
+  }
+  if(!canSeek)return;
+ svg.setAttribute('tabindex',0);
+ svg.onclick=event=>{
+   const sample=sampleAt(event);
+   if(sample)seek(sample.index,true);
+ };
+ svg.onkeydown=event=>{
+  if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
+  event.preventDefault();
+  seek(committed.interaction.frame_index+(event.key==='ArrowLeft'?-1:1),true);
+ };
+}
+function showDownload(id,entry){
+ const link=$(id);
+ link.hidden=!entry;
+ if(entry){link.href=entry.url;link.download=entry.name;link.textContent=entry.label;}
+ else link.removeAttribute('href');
+}
+function updateCharts(frame){
+ const process=(frame.replay||frame.diagnostic_process)?.process;
+ const picker=$('map-chart');
+ $('chart-controls').hidden=!process&&!frame.point_diagnostic;
+ if((chartPanel==='point-panel'&&!frame.point_diagnostic)||(chartPanel==='event-process'&&!process?.event_series))chartPanel='';
+ picker.value=chartPanel;
+ if(picker.options){
+  picker.options[1].disabled=!process?.event_series;
+  picker.options[2].disabled=!frame.point_diagnostic;
+ }
+ $('point-panel').hidden=chartPanel!=='point-panel';
+ $('region-process').hidden=!process||chartPanel==='point-panel';
+ $('coverage-process').hidden=chartPanel==='event-process';
+ $('event-process').hidden=chartPanel!=='event-process';
+  if(activeChartHover?.ownerSVGElement?.getClientRects().length===0)clearChartHover();
+ // Preserve both series and their cursors when the user switches panels.
+ reportFrameHeight(frame.replay);
+}
+function eventInfo(frame,id){
+ const metadata=frame.event_catalog?.[id];
+ const choice=frame.toolbar?.events.find(row=>row.id===id);
+ if(!metadata&&!choice)return null;
+ return {...metadata,id,short_label:choice?.short_label||metadata?.short_label||choice?.label,
+  time_label:choice?.time_label||metadata?.time_label};
+}
+let selectedEventMarker=null;
+function updateSelectedEventLabel(frame){
+ const info=frame.event&&!frame.comparison_mode?eventInfo(frame,frame.event):null;
+ const showOutline=document.querySelector('[data-layers*="event-fill"]').checked;
+ let largest=null;
+ if(info&&showOutline){
+  for(const {properties} of frame.footprint.features){
+   const center=properties?.centroid;
+   if(properties?.event_id!==info.id||!Array.isArray(center)||center.length!==2||!center.every(Number.isFinite))continue;
+   if(!largest||(properties.area_km2||0)>(largest.area_km2||0))largest=properties;
+  }
+ }
+ if(!largest){selectedEventMarker?.marker.remove();selectedEventMarker=null;return;}
+ if(!selectedEventMarker){
+  const element=document.createElement('div');
+  element.className='selected-event-label';
+  const marker=new maplibregl.Marker({element,anchor:'bottom-left',offset:[7,-5]});
+  selectedEventMarker={element,marker};
+  marker.setLngLat(largest.centroid).addTo(map);
+ }else selectedEventMarker.marker.setLngLat(largest.centroid);
+ selectedEventMarker.element.textContent=info.short_label||info.id;
+}
+function eventCard(frame,id){
+ const info=eventInfo(frame,id),card=document.createElement('div');
+ card.className='event-card';
+ const title=document.createElement('strong');title.textContent=info.short_label;card.append(title);
+ const lines=['当前有效时刻（UTC）：'+frame.time,
+  info.time_label?'本版采样时段：'+info.time_label:'',
+  '本版事件风峰 '+numberText(info.wind_peak_ms)+' m/s · 浪峰 '+numberText(info.wave_peak_m)+' m'];
+ for(const text of lines.filter(Boolean)){const row=document.createElement('div');row.textContent=text;card.append(row);}
+ return card;
+}
+function clearEventFeedback(closePopup=false){
+ hoverPopup?.remove();hoverPopup=null;hoverKey='';
+ map.getCanvas().style.cursor='';
+ for(const layer of ['event-hover-halo','event-hover-line']){
+  if(map.getLayer(layer))map.setFilter(layer,['==',['get','event_id'],'']);
+ }
+ if(closePopup&&eventPopupContext){currentPopup?.remove();currentPopup=null;eventPopupContext=null;}
+}
+function eventHits(point,frame){
+ if(!ready||updating||toolbarBusy||!point||frame.comparison_mode)return [];
+ const layers=['event-fill','event-line'].filter(id=>map.getLayer(id));
+ if(!layers.length)return [];
+ // Use the rendered geometry, including wrapped world copies; never infer an event from a bounding box.
+ const hits=map.queryRenderedFeatures(point,{layers});
+ return [...new Set(hits.map(hit=>hit.properties?.event_id))].filter(id=>eventInfo(frame,id));
+}
+function sameEventFrame(frame,restoring=false){
+ return (!updating||restoring)&&!toolbarBusy&&committed&&VisProtocol.identity(frame)===VisProtocol.identity(committed)&&
+  VisProtocol.same(frame.interaction,committed.interaction)&&frame.event===committed.event&&frame.field===committed.field;
+}
+function allowWindPoint(frame,coords,screenPoint){
+ if(!marineWindField(frame))return true;
+ const detail=!detailCoastFailed&&map.getZoom()>=coastDetailZoom;
+ const source=detail?'land-detail':'world-land';
+ const layer=detail?'land-detail-tint':'land-overview-tint';
+ const onLand=map.queryRenderedFeatures(screenPoint||map.project(coords),{layers:[layer]}).length>0;
+ const cell=frame.grid?VisProtocol.gridCell(coords.lng,coords.lat,frame.grid):null;
+ const sampledLand=cell&&landGridPoint([frame.grid.longitude[cell.x],frame.grid.latitude[cell.y]]);
+ if(!onLand&&!sampledLand&&map.isSourceLoaded(source))return true;
+ clearEventFeedback(true);currentPopup?.remove();
+ const content=document.createElement('div');
+ if(onLand||sampledLand){
+  content.textContent=(onLand?'此处位于陆地。':'此处对应的原始格点位于陆地。')+'开启「显示陆地风」后可点选原始格点。';
+  const enable=document.createElement('button');
+  enable.type='button';enable.textContent='显示陆地风';
+  enable.onclick=()=>{$('show-land-wind').checked=true;updateLandWind();};
+  content.append(document.createElement('br'),enable);
+ }else content.textContent='海岸线正在加载，请稍后点选格点。';
+ currentPopup=new maplibregl.Popup({focusAfterOpen:false}).setLngLat(coords).setDOMContent(content).addTo(map);
+ return false;
+}
+function queryPoint(frame,coords,restoring=false,screenPoint){
+ if(!sameEventFrame(frame,restoring)||!frame.interaction||!frame.grid)return;
+ if(!allowWindPoint(frame,coords,screenPoint))return;
+ clearEventFeedback(true);currentPopup?.remove();
+ const request=protocol.request(coords.lng,coords.lat,frame.grid);
+ if(request){pendingPointTiming={id:request.request_id,start:performance.now()};send(request);}
+}
+function openEventDetails(frame,id){
+ if(!sameEventFrame(frame)||pendingPointTiming||!frame.event_navigation_enabled||!eventInfo(frame,id))return;
+ pauseGlobe();clearEventFeedback(true);currentPopup?.remove();stop();
+ pendingEventDetails={id,identity:VisProtocol.identity(frame)};
+ if(frame.event===id){showReplay(frame);return;}
+ toolbarBusy=true;
+ $('status').textContent='正在打开'+eventInfo(frame,id).short_label+'详情…';
+ showToolbar(frame);
+ send({...frame.interaction,action:'map_control',sequence:++protocol.sequence,
+  field:frame.field,event:frame.event,control:'event',value:id});
+}
+function eventPopup(frame,ids,coords){
+ clearEventFeedback(true);currentPopup?.remove();
+ const content=document.createElement('div');content.className='event-candidates';
+ if(ids.length>1){const note=document.createElement('div');note.textContent='此处命中多个事件，请选择：';content.append(note);}
+ for(const id of ids){
+  const card=eventCard(frame,id),actions=document.createElement('div');actions.className='event-actions';
+  const details=document.createElement('button');details.type='button';details.textContent='查看事件详情';
+  details.disabled=!frame.event_navigation_enabled;
+  if(details.disabled)details.title='请在风浪事件地图入口查看事件详情';
+  details.onclick=()=>openEventDetails(frame,id);
+  const point=document.createElement('button');point.type='button';point.textContent='查看此处格点';
+  point.onclick=()=>queryPoint(frame,coords);
+  actions.append(details,point);card.append(actions);content.append(card);
+ }
+ eventPopupContext=frame;
+ currentPopup=new maplibregl.Popup({maxWidth:'350px',focusAfterOpen:false}).setLngLat(coords).setDOMContent(content).addTo(map);
+ currentPopup.on('close',()=>{if(eventPopupContext===frame)eventPopupContext=null;});
+}
+$('map-chart').onchange=event=>{
+ if(!committed)return;
+ chartPanel=event.target.value;
+ updateCharts(committed);
+ if(chartPanel!=='point-panel')$('region-process').open=true;
+};
+$('point-view').onchange=event=>{
+  clearChartHover();
+ const mode=event.target.value;
+ $('point-curves').dataset.mode=mode;
+ $('point-wind-curve').hidden=mode==='wave';
+ $('point-wave-curve').hidden=mode==='wind';
+ reportFrameHeight(committed?.replay);
+};
+function pointCursor(svg,height,cursors=pointCursors){
+ cursors.push(svgNode(svg,'line',{y1:0,y2:height,stroke:'#fff','stroke-width':1.5}));
+}
+ function seriesChart(svg,rows,physical,threshold,peakIndices,color,{label,unit,cursors=pointCursors,samples=false}){
+  if(activeChartHover?.ownerSVGElement===svg)clearChartHover();
+ svg.replaceChildren();
+ const limit=Math.max(1,...rows.flatMap(row=>[row[physical],row[threshold]]).filter(Number.isFinite));
+ const y=value=>90-80*value/limit;
+ for(const value of [0,limit/2,limit]){
+  svgNode(svg,'line',{x1:34,x2:626,y1:y(value),y2:y(value),stroke:'#345262'});
+  svgNode(svg,'text',{x:2,y:y(value)+4,fill:'#bed8e0','font-size':10},numberText(value,1));
+ }
+ for(const name of [physical,threshold].filter(Boolean)){
+  let connected=false;
+  const path=rows.map((row,i)=>{
+   if(!Number.isFinite(row[name])){connected=false;return '';}
+   const command=connected?'L':'M';
+   connected=true;
+    if(command==='M'||samples)svgNode(svg,'circle',{cx:pointX(i,rows.length),cy:y(row[name]),r:samples?2.4:1.7,fill:color});
+   return command+pointX(i,rows.length)+','+y(row[name]);
+  }).join(' ');
+  const attrs={d:path,fill:'none',stroke:color,'stroke-width':1.8};
+  if(name===threshold)attrs['stroke-dasharray']='5 4';
+  svgNode(svg,'path',attrs);
+ }
+ for(const i of peakIndices){
+   svgNode(svg,'circle',{cx:pointX(i,rows.length),cy:y(rows[i][physical]),r:3,fill:'#fff'});
+ }
+  const hoverCursor=svgNode(svg,'line',{class:'chart-hover-line',y1:10,y2:90,visibility:'hidden','aria-hidden':'true'});
+ pointCursor(svg,100,cursors);
+  bindChart(svg,rows.length,34,592,{hover:{
+   cursor:hoverCursor,time:index=>rows[index].valid_time_utc,
+   values:index=>{
+    const values=[[label,rows[index][physical],unit]];
+    if(threshold)values.push(['对应 UTC 月 P95',rows[index][threshold],unit]);
+    return values;
+   }
+  }});
+}
+function pointBand(id,rows,describe){
+ const svg=$(id);
+ svg.replaceChildren();
+ const width=592/rows.length;
+ rows.forEach((row,i)=>{
+  const [fill,label]=describe(row,i);
+  const block=svgNode(svg,'rect',{x:34+i*width,y:2,width:width+.1,height:16,fill});
+  svgNode(block,'title',{},row.valid_time_utc+' · '+label);
+ });
+ pointCursor(svg,20);
+ bindChart(svg,rows.length,34,592);
+}
+function peakControls(parent,heading,peaks,replay=true){
+ const title=document.createElement('h4');
+ title.textContent=heading;
+ parent.append(title);
+ for(const [label,peak] of peaks){
+  const row=document.createElement('div');
+  row.className='peak-options';
+  const value=document.createElement('span');
+  value.textContent=label+' · '+(peak?.occurrences.length?numberText(peak.value)+' '+peak.unit:'缺测');
+  row.append(value);
+  parent.append(row);
+  if(!peak?.occurrences.length)continue;
+  const positionLabel=position=>position.valid_time_utc+' · '+latLabel(position.latitude)+', '+position.longitude+'°E';
+  const choices=document.createElement('select');
+  if(peak.occurrences.length>1){
+   const ties=document.createElement('details');
+   const summary=document.createElement('summary');
+   summary.textContent='并列峰值 '+peak.occurrences.length+' 处';
+   choices.setAttribute('aria-label',heading+' '+label+' 峰值时空位置');
+   choices.replaceChildren(...peak.occurrences.map((position,i)=>new Option(positionLabel(position),String(i))));
+   ties.append(summary,choices);
+   row.append(ties);
+  }else{
+   const position=document.createElement('span');
+   position.className='sub';
+   position.textContent=positionLabel(peak.occurrences[0]);
+   row.append(position);
+  }
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=replay?'定位并跳转':'定位峰值格点';
+  button.setAttribute('aria-label',heading+' '+label+' '+button.textContent);
+  button.onclick=()=>jumpToPeak(peak.occurrences[Number(choices.value)||0],heading,replay);
+  row.append(button);
+ }
+}
+function jumpToPeak(position,scope,replay){
+ if(toolbarBusy||pendingPointTiming)return;
+ if(!replay){showPeakPin(position,scope);return;}
+ pendingPeak={position,scope};
+ stop();
+ seek(position.frame_index,true,true);
+}
+function showPeakPin(position,scope){
+ peakPin?.remove();
+ const element=document.createElement('div');
+ element.className='peak-pin';
+ element.title=scope+' · '+position.valid_time_utc;
+ element.dataset.longitude=position.longitude;
+ element.dataset.latitude=position.latitude;
+ peakPinTime=position.valid_time_utc;
+ peakPin=new maplibregl.Marker({element}).setLngLat([position.longitude,position.latitude]).addTo(map);
+ map.easeTo({center:[position.longitude,position.latitude],zoom:Math.max(5,map.getZoom())});
+ $('map').scrollIntoView({block:'start'});
+}
+const processMetrics=[
+ ['wind_peak','区域最大风速','m/s','风速'],
+ ['wave_peak','区域最大有效波高','m','有效波高'],
+ ['joint_exceedance_area_km2','区域共同超阈面积','km²','#f57c99'],
+ ['analysis_area_km2','共同可分析面积','km²','#80dbc0'],
+ ['analysis_coverage_fraction','共同可分析面积占研究域','%','#80dbc0'],
+ ['joint_exceedance_fraction','共同超阈面积占共同可分析面积','%','#f57c99'],
+ ['formal_event_union_area_km2','正式区域事件面积（并集）','km²',mapColors.cumulative],
+ ['active_event_family_count','活动事件族数量','个','#f1dc93'],
+];
+const eventMetrics=[
+ ['area_km2','所选事件面积','km²',mapColors.cumulative],
+ ['wind_peak_ms','所选事件最大风速','m/s','风速'],
+ ['wave_peak_m','所选事件最大有效波高 Hs','m','有效波高'],
+];
+const eventStateLabels={active:'本时刻有该事件成员',no_event:'本时刻无该事件成员',insufficient_support:'资料不足'};
+function processCharts(container, metrics, rows, times, sample){
+  if(activeChartHover&&container.contains(activeChartHover))clearChartHover();
+ container.replaceChildren();
+ for(const [key,label,unit,color] of metrics){
+  const figure=document.createElement('figure');
+  const caption=document.createElement('figcaption');
+  caption.textContent=label+'（'+unit+'）';
+  figure.append(caption);
+  const svg=svgNode(figure,'svg',{viewBox:'0 0 640 100',role:'img','aria-label':caption.textContent});
+  const values=rows.map((row,i)=>{
+   const value=sample(row,i,key);
+   return {value:unit==='%'&&value!==null?value*100:value,valid_time_utc:times[i]};
+  });
+   seriesChart(svg,values,'value',null,[],d.palette[color]?.curve||color,{label,unit,cursors:processCursors,samples:true});
+  container.append(figure);
+ }
+}
+function showProcess(frame,index){
+ const bundle=frame.replay||frame.diagnostic_process;
+ const process=bundle?.process;
+ $('cumulative-control').hidden=!frame.replay?.cumulative?.features.length;
+ if(!process)return;
+ const metrics=process.diagnostic_scope==='physical_only'?processMetrics.slice(0,2):processMetrics;
+ const eventRows=process.event_series?.rows;
+ const selected=eventInfo(frame,frame.event);
+ $('event-details-title').textContent=selected?selected.short_label+' · 事件详情与逐时过程':'所选事件逐时过程';
+ $('event-details-summary').textContent=selected?[
+  selected.time_label?'本版采样时段：'+selected.time_label:'',
+  '本版事件风峰 '+numberText(selected.wind_peak_ms)+' m/s · 浪峰 '+numberText(selected.wave_peak_m)+' m',
+  '跨度不表示中间每个时刻均有事件成员。',
+ ].filter(Boolean).join(' · '):'';
+ const regionValue=(row,i,key)=>bundle[key]?.[i]??row[key]??null;
+ if(shownProcess!==process){
+  shownProcess=process;
+  processCursors=[];
+  if(bundle.cumulative)map.getSource('cumulative')?.setData(bundle.cumulative);
+  const bounds=frame.bounds;
+  $('region-window').textContent=bundle.times[0]+' 至 '+bundle.times.at(-1)+
+   ' · '+(frame.grid?.coverage_note||('研究域 '+bounds[0]+'–'+bounds[2]+'°E，'+latLabel(bounds[1])+'–'+latLabel(bounds[3])));
+  $('region-peaks').replaceChildren();
+  $('event-peaks').replaceChildren();
+  const labeled=scope=>[['最大风速',scope.wind_peak],['最大有效波高 Hs',scope.wave_peak]];
+  peakControls($('region-peaks'),'资料覆盖区峰值',labeled(process.domain),Boolean(frame.replay));
+  if(process.event){
+   peakControls($('event-peaks'),'所选事件峰值 · '+(selected?.short_label||frame.event),labeled(process.event),Boolean(frame.replay));
+   const areas=eventRows.filter(row=>row.event_status==='active');
+   const largest=areas.length?Math.max(...areas.map(row=>row.area_km2)):null;
+   if(largest!==null){
+    const row=document.createElement('div');
+    row.className='peak-options';
+    const value=document.createElement('span');
+    value.textContent='最大面积 · '+numberText(largest)+' km²';
+    row.append(value);
+    for(const sample of areas.filter(item=>item.area_km2===largest)){
+     const button=document.createElement('button');
+     button.type='button';
+     button.textContent=sample.valid_time_utc;
+     button.disabled=!frame.replay;
+     button.onclick=()=>{seek(sample.frame_index,true);$('map').scrollIntoView({block:'start'});};
+     row.append(button);
+    }
+    $('event-peaks').append(row);
+   }
+  }
+  showDownload('region-download',frame.process_downloads?.region);
+  showDownload('event-download',frame.process_downloads?.event);
+  const regionPlots=eventRows?[metrics[2],...metrics.slice(0,2),...metrics.slice(3)]:metrics;
+  processCharts($('region-charts'),regionPlots,process.rows,bundle.times,regionValue);
+  if(eventRows)processCharts($('event-charts'),eventMetrics,eventRows,bundle.times,(row,i,key)=>row[key]);
+  reportFrameHeight(frame.replay);
+ }
+ const x=pointX(index,bundle.times.length);
+ for(const cursor of processCursors){cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);}
+ const row=process.rows[index];
+ $('region-now').textContent=bundle.times[index]+' · '+metrics.map(([key,label,unit])=>{
+  const value=regionValue(row,index,key);
+  return label+' '+(value===null?(key==='wind_peak'||key==='wave_peak'?'缺测':'资料不足'):
+   numberText(unit==='%'?value*100:value,unit==='个'?0:2)+' '+unit);
+ }).join(' · ');
+ if(eventRows){
+  const event=eventRows[index];
+  $('event-now').textContent=bundle.times[index]+' · '+eventStateLabels[event.event_status]+' · '+eventMetrics.map(
+   ([key,label,unit])=>label+' '+(event[key]===null?'—':numberText(event[key])+' '+unit)).join(' · ');
+ }
+}
+ $('region-process').ontoggle=()=>{
+  if(!$('region-process').open&&activeChartHover&&$('region-process').contains(activeChartHover))clearChartHover();
+  reportFrameHeight(committed?.replay);
+ };
+$('cumulative-toggle').onchange=event=>{
+ for(const layer of ['cumulative-line','cumulative-halo'])map.setLayoutProperty(layer,'visibility',event.target.checked?'visible':'none');
+};
+function showPoint(frame,index){
+ const point=frame.point_diagnostic;
+ if(!point){shownPoint=null;return;}
+ const {rows,statistics:s}=point;
+ if(shownPoint!==point){
+  shownPoint=point;
+  pointCursors=[];
+  $('point-heading').textContent='点位诊断 · '+latLabel(s.latitude)+', '+s.longitude+'°E';
+   seriesChart($('point-wind'),rows,'u10_speed','wind_threshold_ms',s.wind.peak_frame_indices,frame.palette['风速'].curve,{label:'风速',unit:'m/s'});
+   seriesChart($('point-wave'),rows,'hs','hs_threshold_m',s.wave.peak_frame_indices,frame.palette['有效波高'].curve,{label:'有效波高 Hs',unit:'m'});
+  const pointPeak=(stats,unit)=>({value:stats.maximum,unit,occurrences:stats.peak_frame_indices.map(i=>({
+   frame_index:i,valid_time_utc:rows[i].valid_time_utc,latitude:s.latitude,longitude:s.longitude,
+  }))});
+  const peaks=$('point-peaks');
+  peaks.replaceChildren();
+  peakControls(peaks,'该点峰值',[
+   ['最大风速',pointPeak(s.wind,'m/s')],['最大有效波高 Hs',pointPeak(s.wave,'m')],
+  ],Boolean(frame.replay));
+  pointBand('point-states',rows,row=>[stateColors[row.compound_state],stateLabels[row.compound_state]]);
+  pointBand('point-segment-band',rows,(_,i)=>{
+   const segment=s.segments.find(item=>i>=item.start_index&&i<=item.end_index);
+   if(rows[i].compound_state===0)return ['#657682','点位复合片段资料不足'];
+   return segment?['#ee7797','点位复合片段']:['#263e49','无已发布片段'];
+  });
+  pointBand('point-events',rows,row=>{
+   const ids=row.regional_event_ids;
+   if(ids===null)return ['#657682','归属资料不足'];
+   return ids.length?['#aa8be8',ids.join('、')]:['#263e49','无区域事件归属'];
+  });
+  $('point-state-legend').replaceChildren();
+  stateLabels.forEach((label,i)=>{
+   const tag=document.createElement('span');
+   tag.style.color=stateColors[i];
+   tag.textContent='■ '+label+'　';
+   $('point-state-legend').append(tag);
+  });
+  $('point-window').textContent=rows[0].valid_time_utc+' 至 '+rows.at(-1).valid_time_utc+' · UTC';
+  $('point-cards').replaceChildren();
+  const card=(heading,lines)=>{
+   const box=document.createElement('div');
+   const title=document.createElement('strong');
+   title.textContent=heading;
+   box.append(title);
+   for(const line of lines){
+    const text=document.createElement('div');
+    text.className='sub';
+    text.textContent=line;
+    box.append(text);
+   }
+   $('point-cards').append(box);
+  };
+  const supportLines=[
+   '总时次 '+s.n_total+' · 风有效 '+s.n_wind_valid+' · 浪有效 '+s.n_wave_valid,
+   '共同可分析 '+s.n_analysis_valid+' · 未知 '+s.n_unknown,
+  ];
+  if(s.compound_count===null) supportLines.push('共同超阈与复合片段 · 资料不足');
+  else supportLines.push(
+   '共同超阈 '+s.compound_count+' 次 · 占共同可分析 '+(s.compound_fraction===null?'—':numberText(100*s.compound_fraction,1)+'%'),
+   '复合片段 '+s.segments.length+' 段 · 最长跨度 '+Math.max(0,...s.segments.map(item=>item.span_hours))+' h',
+  );
+  card('资料覆盖与共同超阈',supportLines);
+  for(const [label,stats,unit] of [['风速',s.wind,'m/s'],['有效波高',s.wave,'m']]){
+   card(label+'统计',[
+    '均值 '+numberText(stats.mean)+' '+unit+' · 中位数 '+numberText(stats.median)+' '+unit,
+    '总体标准差 '+numberText(stats.std_ddof0)+' '+unit,
+   ]);
+  }
+  $('point-segments').replaceChildren();
+  for(const segment of s.segments){
+   const text=document.createElement('div');
+   text.textContent=rows[segment.start_index].valid_time_utc+' → '+rows[segment.end_index].valid_time_utc+
+    ' · '+segment.n+' 时次 · 跨度 '+segment.span_hours+' h';
+   $('point-segments').append(text);
+  }
+  $('point-source').textContent='资料版本 '+point.version+' · '+point.context_id+' · 格点 '+point.grid.join(':');
+  $('point-source').title='Manifest SHA-256 '+point.manifest_sha256;
+  reportFrameHeight(frame.replay);
+ }
+ const selection=frame.point_selection;
+ if(selection){
+  const click=selection.click_coordinates;
+  $('point-coordinates').textContent=`点击坐标：${latLabel(click.latitude,4)}，${click.longitude.toFixed(4)}°E · 实际取值格点：${latLabel(s.latitude)}，${s.longitude}°E · 距点击 ${selection.selection_distance_km.toFixed(2)} km`;
+ }
+ showDownload('point-download',frame.point_download);
+ const x=pointX(index,rows.length);
+ for(const cursor of pointCursors){cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);}
+ const row=rows[index];
+ $('point-now').textContent=row.valid_time_utc+' · 风速 '+numberText(row.u10_speed)+' m/s · 气象来向 '+
+  (row.wind_from_deg===null?'—':numberText(row.wind_from_deg,1)+'°')+' · Hs '+(row.hs===null?'缺测':numberText(row.hs)+' m')+' · '+
+  stateLabels[row.compound_state]+' · 区域事件 '+(row.regional_event_ids?.join('、')|| (row.regional_event_ids===null?'资料不足':'无'));
+}
+function showReplay(frame) {
+ const showSelection=displayPointSelection(frame);
+ const visibility=showSelection?'visible':'none';
+ for(const id of ['selected-grid','selected-grid-halo']){
+  if(map.getLayoutProperty(id,'visibility')!==visibility)map.setLayoutProperty(id,'visibility',visibility);
+ }
+ if(!showSelection)frame={...frame,point_diagnostic:null};
+ const bundle=frame.replay;
+ $('replay-controls').hidden=!bundle;
+ if(frame.interaction?.request_sequence>=protocol.sequence)toolbarBusy=false;
+ if(frame.toolbar){
+  showToolbar(frame);
+ }
+ if(pendingEventDetails&&pendingEventDetails.identity!==VisProtocol.identity(frame))pendingEventDetails=null;
+ const opened=pendingEventDetails&&frame.event===pendingEventDetails.id;
+ if(opened){chartPanel='event-process';$('region-process').open=true;}
+ showProcess(frame,frame.interaction?.frame_index);
+ showPoint(frame,frame.interaction?.frame_index);
+ updateCharts(frame);
+ if(opened){
+  pendingEventDetails=null;
+  $('event-process').scrollIntoView({block:'nearest',behavior:'smooth'});
+ }
+ if(!bundle)return;
+ const index=frame.interaction.frame_index;
+ const loaded=replayReady(frame);
+ $('replay-play').disabled=!loaded;
+ if(pendingPeak?.position.frame_index===index){
+  showPeakPin(pendingPeak.position,pendingPeak.scope);
+  pendingPeak=null;
+ }
+ if(peakPin&&peakPinTime!==frame.time){peakPin.remove();peakPin=null;}
+ const last=bundle.times.length-1;
+ $('replay-range').max=last;
+ if(!scrubbing)$('replay-range').value=index;
+ const forecastTime=bundle.init_time?'起报 '+bundle.init_time+' · 有效 '+frame.time+
+  ' · +'+bundle.lead_hours[index]+' h':frame.time;
+ $('replay-time').textContent=forecastTime+' · '+(index+1)+' / '+bundle.times.length;
+ $('replay-prev').disabled=!loaded||index===0;
+ $('replay-next').disabled=!loaded||index===last;
+ $('replay-range').disabled=!loaded;
+ $('map').dataset.replayReady=String(loaded);
+ const x=i=>400*i/Math.max(last,1);
+ if(chartBundle!==bundle){
+  chartBundle=bundle;
+   const hoverCursor=$('replay-hover-cursor');
+   clearChartHover(hoverCursor);
+   bindChart($('replay-chart'),bundle.times.length,0,400,{centered:false,hover:{
+    cursor:hoverCursor,time:index=>bundle.times[index],
+    values:index=>[['区域最大风速',bundle.wind_peak[index],'m/s'],['区域最大有效波高',bundle.wave_peak[index],'m']]
+   }});
+  for(const [id,series,unit] of [['replay-wind',bundle.wind_peak,'m/s'],['replay-wave',bundle.wave_peak,'m']]){
+   const maximum=Math.max(1,...series.filter(Number.isFinite));
+   let start=true;
+   const path=series.map((value,i)=>{
+    if(value===null){start=true;return '';}
+    const command=start?'M':'L';
+    start=false;
+    return command+x(i)+','+(36-34*value/maximum);
+   }).join(' ');
+   $(id).setAttribute('d',path);
+   $(id).setAttribute('aria-label',unit+' · 0–'+maximum.toFixed(2));
+  }
+ }
+ for(const attr of ['x1','x2'])$('replay-cursor').setAttribute(attr,x(index));
+ const point=frame.point_diagnostic?.rows[index];
+ const reading=(value,unit)=>Number.isFinite(value)?numberText(value)+' '+unit:'缺测';
+ $('replay-point').textContent=point?'所选格点 · 风速 '+reading(point.u10_speed,'m/s')+
+  ' · Hs '+reading(point.hs,'m')+' · '+stateLabels[point.compound_state]:'';
+ if(point&&frame.grid?.display_stride>1){
+  const grid=frame.point_diagnostic.statistics;
+  if(!gridReading){
+   const element=document.createElement('div');
+   element.className='grid-reading';
+   gridReading=new maplibregl.Marker({element,anchor:'top'}).setLngLat([grid.longitude,grid.latitude]).addTo(map);
+  }
+  gridReading.setLngLat([grid.longitude,grid.latitude]);
+  gridReading.getElement().textContent=latLabel(grid.latitude)+', '+grid.longitude+'°E · '+
+   (frame.field==='风速'?reading(point.u10_speed,'m/s'):reading(point.hs,'m'));
+ }else if(gridReading){
+  gridReading.remove();gridReading=null;
+ }
+}
+function localFrame(index) {
+ const base=committed;
+ const bundle=base.replay;
+ const time=bundle.times[index];
+ const isWind=base.field==='风速';
+ const physical=d.replay_fields_id?replayFields.get(d.replay_fields_id)?.data:null;
+ const values=physical?(isWind?physical.wind:physical.wave):(isWind?bundle.wind:bundle.wave)[index];
+ const sampledWidth=Math.ceil(base.grid.longitude.length/(base.grid.display_stride||1));
+ const sampledOffset=index*sampledWidth*Math.ceil(base.grid.latitude.length/(base.grid.display_stride||1));
+ const cells=[],missing=[],unavailable=[],wind=[];
+ const feature=(geometry,properties)=>({type:'Feature',geometry,properties});
+ const {latitude,longitude,bounds}=base.grid;
+ const stride=base.grid.display_stride||1, halfStep=.25*stride;
+ for(let y=0;y<latitude.length;y+=stride){
+  const lat=latitude[y];
+  const bottom=Math.max(bounds[1],lat-halfStep), top=Math.min(bounds[3],lat+halfStep);
+  for(let x=0;x<longitude.length;x+=stride){
+   const lon=longitude[x], offset=y*longitude.length+x;
+   if(base.grid.coverage_tiles&&!base.grid.coverage_tiles.some(([n,w,s,e])=>lat<=n&&lat>=s&&lon>=w&&lon<=e))continue;
+   const left=base.grid.periodic_longitude?lon-halfStep:Math.max(bounds[0],lon-halfStep), right=Math.min(bounds[2],lon+halfStep);
+   const geometry={type:'Polygon',coordinates:[[[left,bottom],[right,bottom],[right,top],[left,top],[left,bottom]]]};
+   const sample=sampledOffset+(y/stride)*sampledWidth+x/stride;
+   const value=values[physical?sample:offset];
+   if(!Number.isFinite(value))missing.push(feature(geometry,{label:'所选物理量无有效资料'}));
+   else{
+    cells.push(feature(geometry,{value,lat,lon}));
+    const analysis=physical?physical.analysis[sample]:bundle.analysis[index][offset];
+    if(base.diagnostic_scope!=='physical_only'&&analysis!==1)unavailable.push(feature(geometry,{label:'气候共同分析不可用'}));
+   }
+   if(!physical){
+    const speed=bundle.wind[index][offset], to=bundle.to[index][offset], from=bundle.from[index][offset];
+    if(speed>0&&to!==null&&from!==null){
+    const dy=y/stride, dx=x/stride;
+    const spacing=dy%4===0&&dx%4===0?4:dy%2===0&&dx%2===0?2:1;
+    wind.push(feature({type:'Point',coordinates:[lon,lat]},{speed,to_deg:to,from_deg:from,spacing}));
+    }
+   }
+  }
+ }
+ const cellCount=latitude.length*longitude.length;
+ const nativeOffset=(2*index+(isWind?0:1))*cellCount;
+ const next={...base,time,subtitle:time+base.subtitle.slice(base.time.length),
+  native_overview_data:physical?.native?.subarray(nativeOffset,nativeOffset+cellCount),
+  clipped_cell_count:(physical?.clipped||bundle.clipped)?.[base.field]?.[index]||0,
+  interaction:{...base.interaction,frame_index:index,valid_time:time},
+  payload_identity:base.payload_identity.replace(/:[0-9]+:/,':'+index+':'),
+  cells:collection(cells),missing:collection(missing),unavailable:collection(unavailable),
+  wind_vectors:collection(wind),footprint:collection(bundle.objects[time]||[]),
+  current:collection((base.association_tracks_by_time||bundle.tracks)[time]||[]),selection_response:null};
+ if(physical)next.wind_vectors=replayVectors(next);
+ return next;
+}
+function replayVectors(frame){
+ const physical=replayFields.get(frame.replay_fields_id)?.data;
+ if(!physical)return frame.wind_vectors;
+ const {latitude,longitude}=frame.grid;
+ const windStride=frame.grid.wind_display_stride||1;
+ const windWidth=Math.ceil(longitude.length/windStride);
+ const offset=frame.interaction.frame_index*Math.ceil(latitude.length/windStride)*windWidth;
+ const density=Number($('wind-density').value);
+ const bounds=expandedGrid&&!isGlobeOverview()?map.getBounds():null;
+ const zoom=map.getZoom();
+ let stride=expandedGrid?Math.max(1,density*(zoom<4?4:zoom<5.5?2:zoom<6.5?1:.5)):1;
+ if(windStride>1)stride=Math.max(windStride,Math.ceil(stride/windStride)*windStride);
+ const center=bounds?(bounds.getWest()+bounds.getEast())/2:0;
+ const features=[];
+ for(let y=0;y<latitude.length;y+=stride){
+  const lat=latitude[y];
+  if(bounds&&(lat<bounds.getSouth()-2||lat>bounds.getNorth()+2))continue;
+  for(let x=0;x<longitude.length;x+=stride){
+   const lon=longitude[x];
+   if(bounds){
+    const visibleLon=lon+360*Math.round((center-lon)/360);
+    if(visibleLon<bounds.getWest()-2||visibleLon>bounds.getEast()+2)continue;
+   }
+   const i=offset+(y/windStride)*windWidth+x/windStride;
+   const speed=physical.speed[i], to=physical.direction[i];
+   if(!(speed>0)||!Number.isFinite(to))continue;
+   const spacing=y%4===0&&x%4===0?4:y%2===0&&x%2===0?2:1;
+   features.push({type:'Feature',geometry:{type:'Point',coordinates:[lon,lat]},properties:{speed,to_deg:to,spacing}});
+  }
+ }
+ return collection(features);
+}
+function replayReady(frame){return !frame.replay_fields_id||Boolean(replayFields.get(frame.replay_fields_id)?.data);}
+fieldsReady=id=>{
+ if(d.replay_fields_id!==id||!ready||updating)return;
+ updateWindControls();
+ showReplay(committed);
+ if(pendingPeak)seek(pendingPeak.position.frame_index,true,true);
+ const info=JSON.parse($('map').dataset.timing||'{}');
+ $('map').dataset.timing=JSON.stringify({...info,decode_ms:replayFields.get(id).ms});
+ refreshViewport();
+};
+function schedule() {
+ clearTimeout(timer);
+ if(!playing||updating)return;
+ const index=committed.interaction.frame_index;
+ if(index+1===committed.replay.times.length){stop();syncFrame();return;}
+  if(demo?.startRotation){
+   demo.startRotation=false;
+   if(!document.hidden&&!reducedMotion?.matches)rotation.start();
+  }
+ timer=setTimeout(()=>seek(index+1,false),1000/Number($('replay-speed').value));
+}
+function seek(index, report, peak=false) {
+ if(!committed?.replay||!replayReady(committed)||toolbarBusy||pendingPointTiming)return;
+  if(!demo||report)pauseGlobe();
+ if(!peak)pendingPeak=null;
+ if(report)stop();
+ const target=Math.max(0,Math.min(index,committed.replay.times.length-1));
+ if(target===committed.interaction.frame_index&&!updating){showReplay(committed);if(report)syncFrame();return;}
+ frameStarted=performance.now();
+ activeUpdate(localFrame(target),true,report);
+}
+function pause(restore=true) {
+ const started=performance.now();
+ stop();
+ if(updating&&committed?.replay&&restore)activeUpdate(committed,true);
+ $('map').dataset.pauseMs=String(performance.now()-started);
+}
+stopPlayback=()=>pause();
+ function startPlayback() {
+  playing=true;
+  $('replay-play').textContent='暂停';
+  if(demo)demo.startRotation=true;
+  schedule();
+ }
+ function demoGlobePose() {
+  const {clientWidth:width,clientHeight:height}=presentation;
+  const controls=$('replay-controls');
+  const left=controls.offsetLeft+controls.offsetWidth+12;
+  const radius=Math.min(width-left,height)/2-12;
+  // Invert the perspective projection of the sphere's silhouette to get the globe zoom.
+  const focalLength=height/(2*Math.tan(map.getVerticalFieldOfView()*Math.PI/360));
+  const ratio=radius/focalLength;
+  const worldRadius=radius*(ratio+Math.hypot(1,ratio));
+  const center=globeOverviewCenter();
+  const latitude=center[1]*Math.PI/180;
+  const zoom=Math.log2(worldRadius*2*Math.PI*Math.cos(latitude)/512);
+  return {center,zoom,bearing:0,pitch:0,padding:{top:0,bottom:0,left,right:0}};
+ }
+ async function enterDemo() {
+  if(demo||!ready||toolbarBusy||pendingPointTiming||!committed?.replay||!replayReady(committed))return;
+  const previous={globe,overviewPose,overviewZoomLimit,index:committed.interaction.frame_index,
+   camera:{center:map.getCenter(),zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch(),padding:map.getPadding()}};
+  $('map-demo-error').hidden=true;
+  try{await presentation.requestFullscreen();}
+  catch(error){
+   $('map-demo-error').textContent='浏览器未能进入全屏，请检查页面的全屏权限。';
+   $('map-demo-error').hidden=false;
+   reportFrameHeight(committed.replay);
+   return;
+  }
+  if(activeMap!==map||document.fullscreenElement!==presentation)return;
+  demo=previous;
+  stop();
+  transition.release();
+  scrubbing=false;
+  map.resize();
+  showGlobeOverview(false,demoGlobePose());
+  seek(0,false);
+  startPlayback();
+  $('map-demo-exit').focus({preventScroll:true});
+ }
+ function finishDemo() {
+  if(!demo||document.fullscreenElement===presentation)return;
+  pause();
+  const previous=demo;
+  demo=null;
+  globe=previous.globe;
+  overviewPose=previous.overviewPose;
+  overviewZoomLimit=previous.overviewZoomLimit;
+  map.resize();
+  map.setProjection({type:globe?'globe':'mercator'});
+  map.jumpTo(previous.camera);
+  updateViewButtons();
+  reportFrameHeight(committed.replay);
+  if(committed.interaction.frame_index!==previous.index)syncFrame();
+  $('map-demo').focus({preventScroll:true});
+ }
+$('replay-play').onclick=()=>{
+ if(!committed?.replay||!replayReady(committed)||toolbarBusy||pendingPointTiming)return;
+  if(!demo)pauseGlobe();
+ if(playing){pause();syncFrame();return;}
+  if(updating)return;
+  if(committed.interaction.frame_index===committed.replay.times.length-1){
+   if(!demo)return;
+   seek(0,false);
+  }
+  startPlayback();
+};
+$('replay-prev').onclick=()=>seek(committed.interaction.frame_index-1,true);
+$('replay-next').onclick=()=>seek(committed.interaction.frame_index+1,true);
+$('replay-range').oninput=()=>{if(!scrubbing){pauseGlobe();scrubbing=true;pause();}};
+$('replay-range').onchange=e=>{scrubbing=false;seek(Number(e.target.value),true);};
+$('replay-speed').onchange=schedule;
+
+function serverFrameKey(frame) {
+ return JSON.stringify([VisProtocol.identity(frame),frame.payload_identity,frame.time,frame.field,frame.event,
+  frame.interaction?.session_id,frame.interaction?.request_sequence,frame.selection_response?.request_id,frame.toolbar,
+  frame.comparison_selection]);
+}
+let lastServerFrame=serverFrameKey(d);
+activeUpdate=function(next, local=false, report=false, viewportOnly=false){
+ if(!ready){pending=next;return;}
+ if(!local){
+  const key=serverFrameKey(next);
+  if(key===lastServerFrame)return;
+  lastServerFrame=key;
+  // A newer click or seek can be in flight while the server returns an older frame.
+  if(next.replay&&next.interaction&&next.interaction.session_id===d.interaction?.session_id&&
+     next.field===d.field&&next.event===d.event&&VisProtocol.identity(next)===VisProtocol.identity(d)&&
+     next.interaction.request_sequence<protocol.sequence)return;
+  if((playing||updating)&&sentSeek&&VisProtocol.same(next.interaction,sentSeek)&&
+     next.interaction.request_sequence===sentSeek.sequence&&next.field===sentSeek.field&&next.event===sentSeek.event)return;
+  stop();
+ }
+ const changed=VisProtocol.identity(d)!==VisProtocol.identity(next);
+ const unchanged=!changed&&d.payload_identity===next.payload_identity&&d.time===next.time&&d.field===next.field&&d.event===next.event&&
+  d.comparison_selection?.view_id===next.comparison_selection?.view_id;
+ if(changed||d.event!==next.event){peakPin?.remove();peakPin=null;pendingPeak=null;}
+ const previous=d;
+ const focusEvent=!local&&next.toolbar&&next.event&&next.footprint.features.length&&
+  (committed?.event!==next.event||VisProtocol.identity(committed)!==VisProtocol.identity(next));
+ const detail=detailFor(next);
+ const replacingGrid=viewportOnly||detail!==renderedDetail;
+ const skipCoarseGrid=Boolean(nativeGrid&&!nativeGridFailed&&next.native_overview_data&&!detail);
+ d=next;
+ if(unchanged&&!updating&&!replacingGrid){
+  if(d.comparison_selection)map.getSource('targets')?.setData(d.targets||collection([]));
+  if(d.interaction)protocol.commit(d.interaction);selection(d.selection_response);updateViewportLegend(d);committed=d;showReplay(d);if(!local)$('map').dataset.timing=JSON.stringify(d.timing);refreshViewport();return;
+ }
+ const token=++generation;
+ updating=true;
+ stagedDetail=detail;
+ pendingNativeFrame=!viewportOnly&&nativeGrid&&!nativeGridFailed&&d.native_overview_data?d:null;
+ const sourcesStarted=performance.now();
+  if(!viewportOnly){clearEventFeedback(true);currentPopup?.remove();if(!demo)transition.hold();}
+ $('map').dataset.frameState='loading';
+ $('map').dataset.pendingFrameIndex=String(d.interaction?.frame_index??'');
+ $('status').textContent='正在同步当前帧，保留上一完整画面…';
+ const samePhysical=!replacingGrid&&!changed&&previous.time===d.time&&previous.field===d.field&&!local&&d.replay_fields_id&&replayReady(d)&&!commitPending;
+ const fine=detail&&!samePhysical?ViewportGrid.layers(detail,d.grid,d.interaction.frame_index,d.field,d.diagnostic_scope==='physical_only'):null;
+ for(const name of frameSources){
+  const gridSource=viewportSources.includes(name);
+  if(skipCoarseGrid&&gridSource&&name!=='wind_vectors')continue;
+  if(viewportOnly&&!gridSource)continue;
+  if(local&&previous[name]===d[name]&&!(gridSource&&replacingGrid))continue;
+  if(samePhysical&&['wind_vectors','cells','missing','unavailable','study'].includes(name))continue;
+  let sourceData=fine?.[name]||d[name];
+  if(name==='wind_vectors'){
+   const vectors=detail?ViewportGrid.vectors(detail,d.grid,d.interaction.frame_index):
+    ((!local||replacingGrid)&&d.replay_fields_id&&replayReady(d)?replayVectors(d):d[name]);
+   sourceData=displayWindVectors(vectors);
+  }
+  map.getSource(name)?.setData(sourceData||collection([]));
+ }
+ map.setPaintProperty('field','fill-color',fieldPaint(d.palette[d.field]));
+ updateLandTint(d);
+ map.setPaintProperty('event-line','line-width',eventWidth(d));
+ map.setPaintProperty('event-halo','line-width',eventWidth(d)+2.5);
+ if(changed)map.getSource('selection').setData({type:'FeatureCollection',features:[]});
+ commitPending=()=>{if(token!==generation)return;updating=false;renderedDetail=detail;updateWindControls(false);$('status').textContent=offline?localStatus():(d.status_note||'当前帧已同步');
+ if(!viewportOnly){
+  updateUI(d,detail);if(d.interaction)protocol.commit(d.interaction);selection(d.selection_response);
+  $('map').dataset.frameIndex=String(d.interaction?.frame_index??'');$('map').dataset.validTime=d.interaction?.valid_time||d.time;
+ }
+ committed=d;
+ syncNativeGridVisibility(d);
+ if(!viewportOnly){
+  if(changed)openGlobeOverview();
+  else if(focusEvent)focusSelectedEvent(d);
+  updateSelectedEventLabel(d);showReplay(d);
+ }
+ updateViewportLegend(d);
+ transition.release();$('map').dataset.frameState='ready';delete $('map').dataset.pendingFrameIndex;
+ if(!local)$('map').dataset.timing=JSON.stringify({...d.timing,source_commit_ms:performance.now()-sourcesStarted});
+ if(frameStarted){$('map').dataset.frameMs=String(performance.now()-frameStarted);frameStarted=0;}
+ if(report)syncFrame();
+ schedule();
+ refreshViewport();
+ };
+ map.triggerRepaint();
+};
+map.addControl(new maplibregl.NavigationControl(),'top-right');
+map.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-right');
+function recordCamera(){$('map').dataset.viewState=JSON.stringify({center:map.getCenter().toArray(),zoom:map.getZoom(),bearing:map.getBearing()});}
+map.on('moveend',event=>{
+ if(event?.overviewRotation)return;
+ recordCamera();updateViewButtons();viewportMoved();
+});
+map.on('resize',viewportMoved);
+map.on('sourcedata',e=>{if(e.sourceId==='cells')document.getElementById('map').dataset.gridLoaded=String(e.isSourceLoaded);});
+function latLabel(value,digits=null){const n=Number(value);return (digits===null?String(Math.abs(n)):Math.abs(n).toFixed(digits))+'°'+(n<0?'S':'N');}
+const fitPadding=d.toolbar?{top:80,bottom:75,left:132,right:116}:{top:130,bottom:160,left:220,right:65};
+function fit(bounds,options={}){
+ pauseGlobe();
+ if(map.getContainer().clientWidth<300)return;
+ map.fitBounds([[bounds[0],bounds[1]],[bounds[2],bounds[3]]],{padding:fitPadding,maxZoom:6,duration:800,...options});
+}
+function eventBounds(features=[...d.footprint.features,...(d.comparison_footprint?.features||[])]){let points=[];const center=d.grid?.longitude_wrap_center;function visit(c){if(typeof c[0]==='number'){const lon=Number.isFinite(center)?c[0]+360*Math.round((center-c[0])/360):c[0];points.push([lon,c[1]]);}else c.forEach(visit)}features.forEach(f=>visit(f.geometry.coordinates));if(d.grid?.periodic_longitude&&points.length){const xs=[...new Set(points.map(p=>((p[0]%360)+360)%360))].sort((a,b)=>a-b);let gap=-1,start=xs[0];xs.forEach((x,i)=>{const next=xs[(i+1)%xs.length]+(i+1===xs.length?360:0);if(next-x>gap){gap=next-x;start=next%360;}});points=points.map(([x,y])=>{x=((x%360)+360)%360;return [x<start?x+360:x,y];});}return points.length?[Math.min(...points.map(p=>p[0])),Math.min(...points.map(p=>p[1])),Math.max(...points.map(p=>p[0])),Math.max(...points.map(p=>p[1]))]:d.bounds;}
+function focusSelectedEvent(frame){
+ const features=frame.footprint.features;
+ const [west,south,east,north]=eventBounds(features);
+ const cameraLongitude=map.getCenter().toArray()[0];
+ const shift=frame.grid?.periodic_longitude?360*Math.round((cameraLongitude-(west+east)/2)/360):0;
+ const bounds=[west+shift,south,east+shift,north];
+ const camera=frame.viewport_detail_limits&&map.cameraForBounds(
+  [[bounds[0],south],[bounds[2],north]],{padding:fitPadding,maxZoom:6});
+ if(camera&&camera.zoom<coastDetailZoom){
+  const center=features.reduce((largest,feature)=>{
+   const item=feature.properties;
+   if(!Array.isArray(item?.centroid)||item.centroid.length!==2||!item.centroid.every(Number.isFinite))return largest;
+   return !largest||item.area_km2>largest.area_km2?item:largest;
+  },null)?.centroid;
+  if(center){
+   pauseGlobe();
+   const [lon,lat]=center;
+   const worldLon=frame.grid?.periodic_longitude?lon+360*Math.round((cameraLongitude-lon)/360):lon;
+   map.flyTo({center:[worldLon,lat],zoom:5.2,duration:800,padding:fitPadding});
+   return;
+  }
+ }
+ fit(bounds);
+}
+activeResizeObserver=new ResizeObserver(()=>{
+ const atOverview=ready&&!demo&&!document.fullscreenElement&&matchesGlobeOverview(overviewPose);
+ map.resize();
+ if(atOverview){
+  const pose=globeOverviewPose();
+  if(!matchesGlobeOverview(pose)){
+   const rotating=rotation.isRunning();
+   showGlobeOverview(false,{...pose,center:map.getCenter().toArray(),bearing:map.getBearing(),pitch:map.getPitch()});
+   if(rotating)rotation.start();
+  }
+ }
+ if(ready)reportFrameHeight(d.replay);
+});
+activeResizeObserver.observe(map.getContainer());
+function toggleProjection(){
+ if(!globe){openGlobeOverview();return;}
+ pauseGlobe();
+ globe=false;
+ map.setProjection({type:'mercator'});
+ updateViewButtons();recordCamera();viewportMoved();
+}
+function matchesGlobeOverview(pose){
+ if(!globe||Math.abs(map.getZoom()-pose.zoom)>1e-6)return false;
+ const padding=map.getPadding();
+ return Object.keys(pose.padding).every(side=>Math.abs(padding[side]-pose.padding[side])<=1e-6);
+}
+function showGlobeOverview(animated,pose=globeOverviewPose()){
+ pauseGlobe();
+ globe=true;
+ overviewPose=pose;
+ overviewZoomLimit=Math.max(2,pose.zoom)+1e-6;
+ map.setProjection({type:'globe'});
+ if(animated)map.flyTo(pose);
+ else {map.jumpTo(pose);updateViewButtons();recordCamera();}
+}
+function openGlobeOverview(){
+ showGlobeOverview(false);
+ if(!reducedMotion?.matches&&!document.hidden)rotation.start();
+}
+$('event').onclick=locateEvent;$('region').textContent=d.view_bounds?'扩域视图':'研究区';$('region').onclick=()=>fit(d.view_bounds||d.bounds);
+$('global').onclick=()=>showGlobeOverview(true);
+$('projection').onclick=toggleProjection;
+map.on('mousemove',e=>{$('coords').textContent=latLabel(e.lngLat.lat,2)+', '+e.lngLat.lng.toFixed(2)+'°E';});
+map.on('error',e=>{
+ if(e.sourceId==='land-detail'){
+  if(detailCoastFailed)return;
+  detailCoastFailed=true;
+  for(const id of ['world-land','land-overview-tint','coast-overview'])map.setLayerZoomRange(id,0,24);
+  for(const id of ['land-detail-base','land-detail-tint','coast-detail'])map.setLayoutProperty(id,'visibility','none');
+  if(offline)$('status').textContent=localStatus();
+ }else if(['satellite','reference'].includes(e.sourceId)||/arcgisonline/.test(e.error?.message||''))baseMode(true);
+ else {$('status').textContent='地图资料加载失败：'+(e.error?.message||'未知错误');$('status').className='error';}
+});
+map.on('load',()=>{
+ map.addSource('world-land',{type:'geojson',data:new URL('ne_110m_land.geojson',window.location.href).href,attribution:'Land © Natural Earth'});
+ map.addSource('land-detail',{type:'vector',tiles:[new URL('ne_10m_tiles/',window.location.href).href+'{z}/{x}/{y}.mvt'],minzoom:3,maxzoom:3,attribution:'Land & coastline © Natural Earth'});
+ const overviewLand={source:'world-land',maxzoom:coastDetailZoom};
+ const detailLand={source:'land-detail','source-layer':'land',minzoom:coastDetailZoom};
+ const landPaint={'fill-color':mapColors.land,'fill-antialias':false};
+ map.addLayer({id:'world-land',type:'fill',...overviewLand,paint:landPaint},'satellite');
+ map.addLayer({id:'land-detail-base',type:'fill',...detailLand,paint:landPaint},'satellite');
+ map.addSource('selection',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+ for(const name of ['cells','footprint','study','track','current','peaks','centers'])map.addSource(name,{type:'geojson',data:d[name]});
+ for(const name of ['missing','unavailable','targets','comparison_footprint'])map.addSource(name,{type:'geojson',data:d[name]||{type:'FeatureCollection',features:[]}});
+ map.addSource('cumulative',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+ map.addImage('field-missing',missingPattern());
+ map.addLayer({id:'missing',type:'fill',source:'missing',paint:{'fill-pattern':'field-missing','fill-opacity':.88,'fill-antialias':false}});
+ map.addLayer({id:'field',type:'fill',source:'cells',paint:{'fill-color':fieldPaint(d.palette[d.field]),'fill-opacity':.86,'fill-antialias':false}});
+ map.addLayer({id:'unavailable',type:'line',source:'unavailable',
+  paint:{'line-color':mapColors.threshold,'line-width':.95,'line-opacity':.72,'line-dasharray':[1.6,3.2]}});
+ if(d.native_overview_data){
+  nativeGrid=NativeGridOverview.create(nativeGridFailure);
+  paintNativeGrid(d);
+  map.addLayer(nativeGrid);
+  syncNativeGridVisibility(d);
+ }
+ const tintPaint={...landPaint,'fill-opacity':landTint(d)};
+ map.addLayer({id:'land-overview-tint',type:'fill',...overviewLand,paint:tintPaint});
+ map.addLayer({id:'land-detail-tint',type:'fill',...detailLand,paint:tintPaint});
+ map.addLayer({id:'target-area',type:'line',source:'targets',filter:['==',['geometry-type'],'Polygon'],paint:{'line-color':'#36e5db','line-width':3}});
+ map.addLayer({id:'target-point',type:'circle',source:'targets',filter:['==',['geometry-type'],'Point'],paint:{'circle-color':'#36e5db','circle-radius':7,'circle-stroke-width':2,'circle-stroke-color':'#fff'}});
+ map.addLayer({id:'reference',type:'raster',source:'reference',paint:{'raster-opacity':.42}});
+ const coastPaint={'line-color':mapColors.coast,'line-width':1.05,'line-opacity':.83};
+ map.addLayer({id:'coast-overview',type:'line',...overviewLand,paint:{...coastPaint,'line-width':.8}});
+ map.addLayer({id:'coast-detail',type:'line',...detailLand,'source-layer':'coastline',paint:coastPaint});
+ map.addLayer({id:'study',type:'line',source:'study',paint:{'line-color':mapColors.extent,'line-width':1.8,'line-dasharray':[1,2.6]}});
+ // Keep the polygon available for picking without painting over the field.
+ map.addLayer({id:'event-fill',type:'fill',source:'footprint',paint:{'fill-color':mapColors.event,'fill-opacity':0}});
+ const outlined=(id,halo,source,color,width,{dash,visibility='visible',filter}={})=>{
+  const layout={visibility,'line-join':'round'};
+  if(!dash)layout['line-cap']='round';
+  const line=(layer,ink,weight)=>{
+   const paint={'line-color':ink,'line-width':weight};
+   // MapLibre expresses dash lengths in line widths. Keep both strokes in phase.
+   if(dash)paint['line-dasharray']=dash.map(value=>value*width/weight);
+   map.addLayer({id:layer,type:'line',source,layout,...(filter?{filter}:{}),paint});
+  };
+  line(halo,mapColors.halo,width+2.5);
+  line(id,color,width);
+ };
+ outlined('cumulative-line','cumulative-halo','cumulative',mapColors.cumulative,2.4,{dash:[2.4,1.8],visibility:'none'});
+ outlined('event-line','event-halo','footprint',mapColors.event,eventWidth(d));
+ outlined('event-hover-line','event-hover-halo','footprint',mapColors.event,4.5,{filter:['==',['get','event_id'],'']});
+ outlined('comparison-old','comparison-old-halo','comparison_footprint',mapColors.old,2.8,{dash:[4.5,2.2]});
+ outlined('track-line','track-halo','track',mapColors.track,2.6,{filter:['==',['geometry-type'],'LineString']});
+ const exact=['!=',['get','point_status'],'interpolated'];
+ map.addLayer({id:'track-nodes',type:'circle',source:'track',filter:['all',['==',['geometry-type'],'Point'],exact],
+  paint:{'circle-radius':3.5,'circle-color':mapColors.track,'circle-stroke-color':mapColors.halo,'circle-stroke-width':1.5}});
+ map.addImage('track-interpolated',symbolImage('diamond',mapColors.interpolated));
+ map.addImage('track-center',symbolImage('cross',mapColors.center));
+ map.addImage('wind-peak',symbolImage('triangle',d.palette['风速'].curve));
+ map.addImage('wave-peak',symbolImage('square',d.palette['有效波高'].curve));
+ const symbolLayout=(icon,size)=>({'icon-image':icon,'icon-size':size,'icon-allow-overlap':true,'icon-ignore-placement':true});
+ map.addLayer({id:'track-interpolated',type:'symbol',source:'track',
+  filter:['all',['==',['geometry-type'],'Point'],['==',['get','point_status'],'interpolated']],
+  layout:symbolLayout('track-interpolated',.58)});
+ map.addLayer({id:'current',type:'symbol',source:'current',layout:symbolLayout('track-center',.95)});
+ map.addLayer({id:'peaks',type:'symbol',source:'peaks',layout:symbolLayout(
+  ['match',['get','peak_key'],'wind_peak','wind-peak','wave_peak','wave-peak','wind-peak'],.8)});
+ map.addLayer({id:'centers',type:'circle',source:'centers',paint:{'circle-color':mapColors.event,'circle-radius':3,
+  'circle-stroke-color':mapColors.halo,'circle-stroke-width':1.5}});
+ map.addSource('wind_vectors',{type:'geojson',data:displayWindVectors(d.wind_vectors)});
+ map.addImage('wind-arrow',windArrowImage());
+ map.addLayer({id:'wind-arrows',type:'symbol',source:'wind_vectors',layout:{
+  'icon-image':'wind-arrow',
+  'icon-rotate':['get','to_deg'],
+  'icon-rotation-alignment':'map',
+  'icon-pitch-alignment':'map',
+  'icon-allow-overlap':!expandedGrid,
+  'icon-padding':expandedGrid?3:2,
+  'icon-ignore-placement':true,
+  'icon-size':['interpolate',['linear'],['get','speed'],0,0,windLimit,1]
+ }},'cumulative-halo');
+ $('show-wind').onchange=updateWindControls;
+ $('wind-density').onchange=updateWindControls;
+ map.on('moveend',event=>{if(!event?.overviewRotation&&ready&&!updating&&expandedGrid&&d.replay_fields_id)updateWindControls();});
+ updateWindControls(false);
+ map.addLayer({id:'selected-grid-halo',type:'circle',source:'selection',
+  paint:{'circle-radius':7,'circle-opacity':0,'circle-stroke-color':mapColors.halo,'circle-stroke-width':4.5}});
+ map.addLayer({id:'selected-grid',type:'circle',source:'selection',paint:{'circle-radius':7,'circle-opacity':0,
+  'circle-stroke-color':mapColors.point,'circle-stroke-width':2.8}});
+ const places=[['东 海',125,28,true],['黄 海',123,34,true],['南 海',116,18,true],['西 北 太 平 洋',141,23,true],['台湾',121,23.7,false],['上海',121.47,31.23,false],['福建',118.3,26.4,false],['浙江',120,29,false],['九州',131,33,false],['冲绳',127.7,26.3,false]];
+ places.forEach(([name,lon,lat,sea])=>{const el=document.createElement('div');el.className='place'+(sea?' sea':'');el.textContent=name;new maplibregl.Marker({element:el}).setLngLat([lon,lat]).addTo(map);const visibility=()=>{el.style.visibility=map.getZoom()>=(sea?2.6:3.6)?'visible':'hidden';};map.on('zoom',visibility);visibility();});
+ function popup(coords,lines){const el=document.createElement('div');lines.forEach(t=>{const line=document.createElement('div');line.textContent=t;el.appendChild(line)});currentPopup?.remove();currentPopup=new maplibregl.Popup().setLngLat(coords).setDOMContent(el).addTo(map);}
+ map.on('mousemove',e=>{
+   if(demo)return;
+  const frame=committed;
+  if(!frame)return;
+  if(frame.comparison_mode&&frame.comparison_selection){
+   map.getCanvas().style.cursor=updating?'':'crosshair';
+   return;
+  }
+  if(eventPopupContext){clearEventFeedback();return;}
+  const ids=eventHits(e.point,frame);
+  if(!ids.length){clearEventFeedback();return;}
+  map.getCanvas().style.cursor='pointer';
+  const filter=['in',['get','event_id'],['literal',ids]];
+  for(const layer of ['event-hover-halo','event-hover-line'])map.setFilter(layer,filter);
+  const key=JSON.stringify(ids);
+  if(key!==hoverKey){
+   hoverPopup?.remove();const content=document.createElement('div');
+   for(const id of ids)content.append(eventCard(frame,id));
+   const hint=document.createElement('div');hint.className='sub';hint.textContent='点击区域，查看事件详情或此处格点';content.append(hint);
+   hoverPopup=new maplibregl.Popup({closeButton:false,closeOnClick:false,focusAfterOpen:false,className:'event-hover-popup',maxWidth:'340px'})
+    .setDOMContent(content).setLngLat(e.lngLat).addTo(map);hoverKey=key;
+  }else hoverPopup.setLngLat(e.lngLat);
+ });
+ map.on('mouseout',()=>clearEventFeedback());
+ map.on('movestart',event=>{if(!event?.overviewRotation)clearEventFeedback(true);});
+ function peakPopup(features){
+  const el=document.createElement('div');
+  for(const f of features){const p=f.properties;const pos=f.geometry.coordinates;
+   for(const text of [p.label,'位置：'+latLabel(pos[1],2)+'，'+Number(pos[0]).toFixed(2)+'°E',p.value!==undefined?'数值：'+Number(p.value).toFixed(2)+' '+p.unit:p.detail,p.time_utc?'峰值时间（UTC）：'+p.time_utc:'']){if(!text)continue;const line=document.createElement('div');line.textContent=text;el.appendChild(line);}
+   if(committed?.replay&&p.time_utc){
+    const frame_index=committed.replay.times.indexOf(p.time_utc);
+    if(frame_index>=0){
+     const button=document.createElement('button');
+     button.textContent='跳转到峰值时刻';
+     button.onclick=()=>jumpToPeak({frame_index,valid_time_utc:p.time_utc,longitude:pos[0],latitude:pos[1]},'所选事件峰值',true);
+     el.appendChild(button);
+    }
+   }
+  }
+  currentPopup?.remove();currentPopup=new maplibregl.Popup().setLngLat(features[0].geometry.coordinates).setDOMContent(el).addTo(map);
+ }
+ map.on('click',e=>{
+   if(demo||toolbarBusy)return;
+  const frame=committed;
+  const canHit=!updating;
+  if(frame?.replay){pendingPeak=null;pause();}
+  else if(updating)return;
+  clearEventFeedback(true);
+  if(frame?.comparison_mode&&frame.comparison_selection){
+   const {lng,lat}=e.lngLat;
+   if(!Number.isFinite(lng)||!Number.isFinite(lat)||Math.abs(lat)>90)return;
+   pauseGlobe();
+   currentPopup?.remove();
+   send({action:'select_comparison_point',view_id:frame.comparison_selection.view_id,
+    longitude:((lng+180)%360+360)%360-180,latitude:lat,request_id:Date.now()+':'+(++comparisonSequence)});
+   return;
+  }
+  const peakHits=canHit?map.queryRenderedFeatures(e.point,{layers:['peaks']}):[];
+  if(peakHits.length){
+   const unique=peakHits.filter((feature,i,all)=>all.findIndex(other=>
+    other.properties.peak_key===feature.properties.peak_key&&other.properties.time_utc===feature.properties.time_utc&&
+    other.geometry.coordinates.join(',')===feature.geometry.coordinates.join(','))===i);
+   peakPopup(unique);
+   return;
+  }
+  const ids=canHit?eventHits(e.point,frame):[];
+  if(ids.length){eventPopup(frame,ids,e.lngLat);return;}
+  if(frame?.interaction&&frame.grid){
+   queryPoint(frame,e.lngLat,true,e.point);
+   return;
+  }
+  if(frame&&!allowWindPoint(frame,e.lngLat,e.point))return;
+  const hits=map.queryRenderedFeatures(e.point,{layers:['target-point','target-area','current','track-nodes','centers','field','missing','unavailable']});
+  if(!hits.length)return;
+  const f=hits[0],p=f.properties;
+  if(f.layer.id==='field')popup(e.lngLat,[d.field+': '+Number(p.value).toFixed(2)+' '+d.unit,'格点中心 '+latLabel(p.lat)+', '+p.lon+'°E',d.time]);
+  else popup(e.lngLat,[p.label||'台风真实源定位',p.detail||p.time||d.time]);
+ });
+ committed=d;
+ ready=true;$('map').dataset.frameState='ready';$('map').dataset.frameIndex=String(d.interaction?.frame_index??'');$('map').dataset.validTime=d.interaction?.valid_time||d.time;map.getSource('selection').setData(d.selected_grid||{type:'FeatureCollection',features:[]});if(d.interaction)protocol.commit(d.interaction);baseMode(offline);selection(d.selection_response);document.querySelectorAll('[data-layers]').forEach(input=>{input.onchange=()=>{
+  const layers=input.dataset.layers.split(',');
+  if(nativeGrid&&input.dataset.layers==='field')syncNativeGridVisibility();
+  else layers.forEach(id=>map.setLayoutProperty(id,'visibility',input.checked?'visible':'none'));
+  if(layers.includes('event-fill'))updateSelectedEventLabel(committed);
+ };input.onchange();});
+ if(d.toolbar?.open_event_details&&d.event){
+  chartPanel='event-process';
+  $('region-process').open=true;
+ }else if(d.point_diagnostic)chartPanel='point-panel';
+ showReplay(d);
+ updateViewportLegend(d);
+ $('map').dataset.timing=JSON.stringify({...d.timing,source_commit_ms:performance.now()-mapStarted});
+ $('opacity').oninput=()=>{
+  const value=$('opacity').value;
+  $('opacity-value').textContent=value+'%';
+  map.setPaintProperty('field','fill-opacity',Number(value)/100);
+  nativeGrid?.setOpacity(Number(value)/100);
+ };$('opacity').oninput();
+ if(!offline&&!d.selection_response)$('status').textContent=d.status_note||(d.current.features.length?'台风定位与图层使用同一 UTC 时次':'当前时次无台风源定位，未补点');
+ openGlobeOverview();
+ if(pending){const next=pending;pending=null;activeUpdate(next);}else refreshViewport();
+});
+}
+let lastReplayWire, lastReplayDecode, renderSequence=0;
+const replayFields=new Map();
+async function unpackWire(wire){
+ const bytes=Uint8Array.fromBase64?.(wire)??Uint8Array.from(atob(wire),char=>char.charCodeAt(0));
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ return new Response(stream).arrayBuffer();
+}
+async function unpackNativeOverview(wire,grid){
+ const buffer=await unpackWire(wire);
+ if(buffer.byteLength!==grid.latitude.length*grid.longitude.length*2)throw new Error('Unexpected native overview length');
+ return new Uint16Array(buffer);
+}
+async function unpackReplayFields(wire, grid, frameCount){
+ const buffer=await unpackWire(wire);
+ const stride=grid.display_stride||1;
+ const samples=frameCount*Math.ceil(grid.latitude.length/stride)*Math.ceil(grid.longitude.length/stride);
+ const windStride=grid.wind_display_stride||1;
+ const full=frameCount*Math.ceil(grid.latitude.length/windStride)*Math.ceil(grid.longitude.length/windStride);
+ const coarseBytes=samples*17+full*8;
+ const nativeCount=grid.native_overview?frameCount*grid.latitude.length*grid.longitude.length*2:0;
+ const nativeOffset=coarseBytes+(nativeCount?coarseBytes%2:0);
+ if(buffer.byteLength!==nativeOffset+nativeCount*2)throw new Error('Unexpected replay field length');
+ const native=nativeCount?new Uint16Array(buffer,nativeOffset,nativeCount):null;
+ return {native,wind:new Float64Array(buffer,0,samples),wave:new Float64Array(buffer,samples*8,samples),
+  speed:new Float32Array(buffer,samples*16,full),direction:new Float32Array(buffer,samples*16+full*4,full),
+  analysis:new Uint8Array(buffer,samples*16+full*8,samples)};
+}
+async function unpackViewportDetail(response){
+ const {rows,columns}=response.window;
+ const cellCount=(rows[1]-rows[0])*columns.reduce((total,[start,stop])=>total+stop-start,0);
+ const frameCount=response.frame_count;
+ const samples=cellCount*frameCount;
+ const stream=new Blob([Uint8Array.from(atob(response.wire),char=>char.charCodeAt(0))]).stream()
+  .pipeThrough(new DecompressionStream('gzip'));
+ const buffer=await new Response(stream).arrayBuffer();
+ if(buffer.byteLength!==samples*21+cellCount)throw new Error('Unexpected viewport field length');
+ return {window:{rows,columns,cellCount},frameCount,
+  wind:new Float64Array(buffer,0,samples),wave:new Float64Array(buffer,samples*8,samples),
+  direction:new Float32Array(buffer,samples*16,samples),analysis:new Uint8Array(buffer,samples*20,samples),
+  coverage:new Uint8Array(buffer,samples*21,cellCount)};
+}
+function decodeReplay(wire){
+ if(wire!==lastReplayWire){
+  lastReplayWire=wire;
+  const bytes=Uint8Array.from(atob(wire),char=>char.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  lastReplayDecode=new Response(stream).json();
+ }
+ return lastReplayDecode;
+}
+window.addEventListener('message',async e=>{
+ if(e.source!==window.parent || e.data.type!=='streamlit:render')return;
+ const payload=e.data.args.payload;
+ if(payload.mode==='global_event_catalog'){GlobalEventCatalog.render(payload);return;}
+ if(payload.viewport_detail_only){viewportResponse?.(payload.viewport_detail);return;}
+ const sequence=++renderSequence;
+ const decodeStarted=performance.now();
+ let replay=payload.replay;
+ if(typeof replay==='string'){
+  try{replay=await decodeReplay(replay);}
+  catch(error){
+   if(sequence===renderSequence){
+    $('status').textContent='回放资料无法解码，请重新载入页面。';
+    $('status').className='error';
+   }
+   return;
+  }
+ }
+ if(sequence!==renderSequence)return;
+ let nativeData=null;
+ if(payload.native_overview_wire){
+  try{nativeData=await unpackNativeOverview(payload.native_overview_wire,payload.grid);}
+  catch(error){console.warn('0.5° overview:',error);}
+ }
+ if(sequence!==renderSequence)return;
+ const id=payload.replay_fields_id;
+ const previousEntry=replayFields.get(id);
+ if(id&&payload.replay_fields_wire&&!previousEntry?.loading&&!previousEntry?.data){
+  const wire=payload.replay_fields_wire;
+  const entry={loading:true};
+  replayFields.set(id,entry);
+  const start=performance.now();
+  // Let the server-provided first frame reach the map before preparing playback.
+  setTimeout(async()=>{
+   try{
+    entry.data=await unpackReplayFields(wire,payload.grid,replay.times.length);
+    entry.data.clipped=replay.clipped;
+    entry.loading=false;
+    entry.ms=performance.now()-start;
+    fieldsReady?.(id);
+   }catch(error){
+    replayFields.delete(id);
+    if(sequence===renderSequence){$('status').textContent='回放资料无法解码，请重新载入页面。';$('status').className='error';}
+   }
+  },0);
+ }else if(id&&!replayFields.has(id)){
+  replayFields.set(id,{});
+  window.parent.postMessage({isStreamlitMessage:true,type:'streamlit:setComponentValue',dataType:'json',
+   value:{...payload.interaction,action:'load_replay_fields',replay_fields_id:id,request_id:Date.now()}},'*');
+ }
+ delete payload.replay_fields_wire;
+ delete payload.native_overview_wire;
+ render({...payload,replay,native_overview_data:nativeData,
+  timing:{...payload.timing,decode_ms:performance.now()-decodeStarted}});
+ reportFrameHeight(replay);
+});
+window.parent.postMessage({isStreamlitMessage:true,type:'streamlit:componentReady',apiVersion:1},'*');
+</script></body></html>

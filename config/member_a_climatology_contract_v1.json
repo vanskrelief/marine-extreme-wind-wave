@@ -1,0 +1,63 @@
+{
+  "contract_version": "1.0.0",
+  "status": "frozen_for_member_a_m2_step_1",
+  "dataset": "reanalysis-era5-single-levels",
+  "reference_start": "2001-01-01",
+  "reference_end": "2020-12-31",
+  "initial_delivery_months": [7],
+  "seasonality": "calendar_month",
+  "time_zone": "UTC",
+  "sample_interval_hours": 3,
+  "sample_hours_utc": [0, 3, 6, 9, 12, 15, 18, 21],
+  "variable_statistic": "instantaneous",
+  "area_north_west_south_east": [34.0, 118.0, 20.0, 132.0],
+  "grid": {
+    "spacing_degrees": 0.5,
+    "latitude_start": 34.0,
+    "latitude_end": 20.0,
+    "latitude_order": "descending",
+    "longitude_start": 118.0,
+    "longitude_end": 132.0,
+    "longitude_order": "ascending",
+    "latitude_count": 29,
+    "longitude_count": 29,
+    "spatial_method": "exact_coordinate_selection_to_existing_wave_grid_no_interpolation"
+  },
+  "source_variables": {
+    "wind_u": "10m_u_component_of_wind",
+    "wind_v": "10m_v_component_of_wind",
+    "wave": "significant_height_of_combined_wind_waves_and_swell"
+  },
+  "standard_variables": {
+    "wind_u": "u10",
+    "wind_v": "v10",
+    "wind_speed": "u10_speed",
+    "wind_speed_formula": "sqrt(u10**2 + v10**2) after exact coordinate selection",
+    "wave": "hs",
+    "wind_unit": "m/s",
+    "wave_unit": "m"
+  },
+  "validity": {
+    "wind_valid": "isfinite(u10) and isfinite(v10)",
+    "wave_valid": "isfinite(hs); negative finite hs is a batch quality error",
+    "joint_valid": "wind_valid and wave_valid",
+    "missing_value_policy": "retain NaN; never fill with zero or an interpolated climatological value",
+    "ocean_mask_policy": "validity flags are not an independently verified land-sea mask"
+  },
+  "baseline": {
+    "first_release_id_pattern": "era5clim-2001_2020-3h-0p5-calendar_month-m07-v1-r01",
+    "release_id_rule": "immutable; increment revision for any changed inputs, method, or output",
+    "threshold_quantile": 0.95,
+    "additional_quantile": 0.99,
+    "quantile_method": "linear",
+    "sample_pool": "all valid weather samples for each grid cell and calendar month across reference years",
+    "sample_archive_required": true
+  },
+  "paths": {
+    "case_grid_reference": "data/processed/era5/bavi_2026/case_cube.nc",
+    "raw_pattern": "data/raw/era5/climatology_2001_2020/YYYY/MM/{wind,wave}/",
+    "standardized_pattern": "data/processed/era5/climatology_2001_2020/standardized/YYYY/MM/",
+    "published_pattern": "data/processed/era5/climatology_2001_2020/baselines/<baseline_id>/",
+    "contract_document": "成员A第二阶段数据口径_v1.md"
+  }
+}

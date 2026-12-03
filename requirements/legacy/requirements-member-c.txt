@@ -1,0 +1,2 @@
+# P4 页面依赖统一从根目录安装。
+-r ../../requirements.txt

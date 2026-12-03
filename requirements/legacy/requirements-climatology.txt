@@ -1,0 +1,7 @@
+# 成员 A 第二阶段 ERA5 试下载与核查，在 Python 3.12 环境已检查安装版本。
+cdsapi==0.7.7
+numpy==2.5.3
+pandas==3.0.6
+xarray==2026.7.0
+h5netcdf==1.8.1
+netCDF4==1.7.4

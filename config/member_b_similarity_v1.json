@@ -1,0 +1,102 @@
+{
+  "version": "similarity-v1.0",
+  "catalog_json_sha256": "c3cc6b0236b356ae9ceeb71815851ce8c10e6fcaea0990179ac47615fb6c8c54",
+  "development_catalog_ids": [
+    "WWF-2022-2317156ef74d25d2",
+    "WWF-2022-3f5471122408f673",
+    "WWF-2024-b9cb510de45ae0ca"
+  ],
+  "development_event_count": 3,
+  "development_selection": "associated regional P95 families, final track, no time-window censoring, valid peak queries",
+  "quality_filter_version": "quality-v1.0",
+  "candidate_exclusion_policy": [
+    "self",
+    "different_sea_area_grid",
+    "different_meteorological_season",
+    "different_rule_version",
+    "different_threshold_mode",
+    "quality_time_window_truncated",
+    "quality_typhoon_association_unconfirmed",
+    "quality_track_not_final",
+    "quality_status_unrecognized",
+    "quality_peak_percentile_unavailable"
+  ],
+  "allowed_quality_caveats": [
+    "spatial_boundary_touched",
+    "invalid_boundary_touched"
+  ],
+  "season_definition": "meteorological season of wave-peak UTC month: DJF/MAM/JJA/SON",
+  "sea_area_definition": "exact ordered latitude/longitude grid coordinate signature",
+  "distance_definition": "sqrt(sum(weight * ((candidate - query) / development_scale)^2))",
+  "scale_source": "frozen development catalog only; no per-query or holdout refit",
+  "features": {
+    "wind_peak_ms": {
+      "unit": "m/s",
+      "mean": 22.587753295898438,
+      "scale": 4.127131395777679,
+      "scale_method": "sample_standard_deviation_ddof_1",
+      "weight": 0.25
+    },
+    "wave_peak_m": {
+      "unit": "m",
+      "mean": 6.16597843170166,
+      "scale": 2.49944963555573,
+      "scale_method": "sample_standard_deviation_ddof_1",
+      "weight": 0.25
+    },
+    "sampled_span_hours": {
+      "unit": "h",
+      "mean": 54.0,
+      "scale": 23.430749027719962,
+      "scale_method": "sample_standard_deviation_ddof_1",
+      "weight": 0.25
+    },
+    "maximum_instant_area_km2": {
+      "unit": "km2",
+      "mean": 120374.2101149498,
+      "scale": 80547.47552310205,
+      "scale_method": "sample_standard_deviation_ddof_1",
+      "weight": 0.25
+    }
+  },
+  "area_by_case": {
+    "BAVI202609": {
+      "sea_area_id": "sea-grid-bbfe8d3c05c0cda2",
+      "latitude_min": 20.0,
+      "latitude_max": 34.0,
+      "longitude_min": 118.0,
+      "longitude_max": 132.0,
+      "grid_degrees": 0.5,
+      "grid_shape": [
+        29,
+        29
+      ]
+    },
+    "MUIFA202212": {
+      "sea_area_id": "sea-grid-bbfe8d3c05c0cda2",
+      "latitude_min": 20.0,
+      "latitude_max": 34.0,
+      "longitude_min": 118.0,
+      "longitude_max": 132.0,
+      "grid_degrees": 0.5,
+      "grid_shape": [
+        29,
+        29
+      ]
+    },
+    "BEBINCA202413": {
+      "sea_area_id": "sea-grid-bbfe8d3c05c0cda2",
+      "latitude_min": 20.0,
+      "latitude_max": 34.0,
+      "longitude_min": 118.0,
+      "longitude_max": 132.0,
+      "grid_degrees": 0.5,
+      "grid_shape": [
+        29,
+        29
+      ]
+    }
+  },
+  "not_probability": true,
+  "similarity_cutoff": null
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "p4-03c-continuous-metric-policy-v1",
+  "algorithm": "p4-continuous-verification-1.0",
+  "error_sign": "forecast_minus_reference",
+  "fields": {"wind_speed": "m/s", "hs": "m"},
+  "lead_bands": ["0", "(0,24]", "(24,48]", "(48,72]"],
+  "primary_metrics": ["bias", "mae", "rmse"],
+  "primary_weighting": "one_equal_weight_per_valid_original_grid_time_pair",
+  "additional_metrics": ["area_weighted_bias", "area_weighted_mae", "area_weighted_rmse"],
+  "area_policy": "spherical_original_0p5_degree_cells_R6371.0088km",
+  "denominator": "full_requested_grid_times_for_this_cycle_and_lead_group",
+  "area_denominator_units": "km2_samples_not_time_integrated_area",
+  "invalid_partition": ["forecast_invalid", "reference_invalid_given_valid_forecast"],
+  "reference_versions": "never_combine_ERA5_and_ERA5T_metrics_without_separate_results",
+  "empty_pairs": "null_metrics_with_no_pairs_status",
+  "wind_wave_masks": "independent_physical_pair_eligibility_no_threshold_gate",
+  "regional_event_ocean_support_gate": "separate_not_established_by_finite_wave_data",
+  "partial_reference": "development_pilot_only_not_a_complete_cycle_evaluation",
+  "independent_scoring_enabled": false,
+  "aggregate_across_cycles": false
+}

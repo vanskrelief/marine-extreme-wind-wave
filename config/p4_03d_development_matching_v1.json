@@ -1,0 +1,21 @@
+{
+  "schema_version": "p4-development-event-matching-policy-v1",
+  "status": "development_algorithm_frozen_not_scoring_admission",
+  "support": "both sides reidentified on exact common physical, positive monthly threshold and same reference version support",
+  "forecast_identity": "new common-support objects; retain published forecast event identities separately",
+  "reference_rule": "forecast-compound-p95-v1.0.0 physical rules reused without typhoon track inference",
+  "overlap": "sum(cell_area over common event grid-times) / sum(cell_area over union event grid-times)",
+  "area_time_units": "km2_samples_not_time_integral",
+  "candidate_thresholds": [0.1, 0.2, 0.3],
+  "primary_development_threshold": 0.2,
+  "comparison": ">=",
+  "assignment": "maximum_eligible_pair_count_then_maximum_total_spacetime_iou",
+  "tie_handling": "sort identities before assignment; preserve alternative equal-objective ambiguity",
+  "ambiguity_total_iou_margin": 0.02,
+  "split_merge": "retain all eligible edges and degrees; primary assignment does not merge identities",
+  "unmatched": "development_unassigned_only_no_false_alarm_or_miss_claim",
+  "ocean_eligibility_adopted": false,
+  "human_metric_admission_inherited": false,
+  "event_scores_generated": false,
+  "independent_process_count": 0
+}

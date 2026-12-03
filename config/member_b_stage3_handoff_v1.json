@@ -1,0 +1,13 @@
+{
+  "version": "member-b-stage3-handoff-v1.0.0",
+  "scope": "retrospective_four_cycle_comparison",
+  "sections": {
+    "events": {"path": "outputs/member_B_stage3/step4/releases/3fafda37f69b427818c015797839af1223c83f1c4a9cfa48e05f5839559dcd7d/manifest.json", "sha256": "085c978b64179a6da0e2081acada0cf9272d5e20760f5be0d589397900640dab"},
+    "matching": {"path": "outputs/member_B_stage3/step6/releases/96502298833daf56fba4152e6dfd0d47883f42efd345f8843910752b2a905cb3/manifest.json", "sha256": "853ea619ad4d865fbb6e1f1733068b16bfdc77f4d25006fb10757b8ca0d9ef0b"},
+    "revisions": {"path": "outputs/member_B_stage3/step7/releases/d0f0a098540316cab72ea10a5b68b3d3ad87cfb21de2879477faf708208ed1e4/manifest.json", "sha256": "74b6baeabcf511caa8392f1e6a711593255007a404e45bcc2661ce1812c0a560"},
+    "point": {"path": "outputs/member_B_stage3/step8/releases/c78b229ffa29e7ee80f7eaed6582df338f7a1754727e2e9f8c53c556beb284d9/manifest.json", "sha256": "2f5157a2e9ee04ded8575f63cf489d322b4cbd39a6c4d564514e318a6d2abf4b"},
+    "area": {"path": "outputs/member_B_stage3/step9/releases/cb382cae84212a1a68c202b1b795963eed1f5dae5e4e238772e3551c6a997d17/manifest.json", "sha256": "86dba88edd6cd3b343d483e51289b6368de76dc912d7c9cae959e28b9340d44f"}
+  },
+  "consumer_policy": "validate complete bundle; display frozen values only; separate review records; never overwrite numerical results",
+  "raw_archive_policy": "numeric results and field snapshots copied; original GRIB and upstream archives remain external hash-addressed provenance"
+}

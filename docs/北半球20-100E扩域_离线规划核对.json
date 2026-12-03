@@ -1,0 +1,86 @@
+{
+  "status": "planning_checks_passed",
+  "date_local": "2026-11-20",
+  "scope": "offline geometry, baseline identity, local archive inventory and three first-lead decodes; no downloads or publication",
+  "current_domain": "s60_n60_e020_e280_lshape",
+  "current_config_sha256": "9ed39dd22fc3b6c391405d948771e50a3087ad698571d11fa8e7d9f8e49941b6",
+  "baseline_manifest_sha256": "4cd65214129858820f736a16a8cd7ae95d98e76d6f377fbbfa6919fc42c8eb8f",
+  "thresholds_sha256": "b98b2c28cb7941bea4bca8f4aca7ba8ab93725d4b6fbca3d893d22a2160457f8",
+  "current_covered_grid_cells": 106361,
+  "planned_added_grid_cells": 19200,
+  "shared_grid_cells": 281,
+  "planned_joint_shape": [
+    241,
+    521
+  ],
+  "planned_joint_grid_cells": 125561,
+  "existing_monthly_cubes": 40,
+  "existing_monthly_cubes_bytes": 10477780611,
+  "monthly_cube_hashes_rechecked": false,
+  "archive_inventory": {
+    "2026102812": {
+      "manifest_status": "complete",
+      "fields_present": 75,
+      "all_source_hashes_rechecked": false
+    },
+    "2026102818": {
+      "manifest_status": "complete",
+      "fields_present": 75,
+      "all_source_hashes_rechecked": false
+    },
+    "2026102900": {
+      "manifest_status": "complete",
+      "fields_present": 75,
+      "all_source_hashes_rechecked": false
+    },
+    "2026102906": {
+      "manifest_status": "complete",
+      "fields_present": 75,
+      "all_source_hashes_rechecked": false
+    },
+    "2026112000": {
+      "manifest_status": "complete",
+      "fields_present": 75,
+      "all_source_hashes_rechecked": false
+    }
+  },
+  "first_lead_decode": {
+    "cycle": "2026112000",
+    "lead_hours": 0,
+    "fields": {
+      "10u": {
+        "shape": [
+          121,
+          161
+        ],
+        "finite_count": 19481,
+        "missing_count": 0,
+        "source_sha256": "eb0e4740ed0ab3c017033a7751be1731d110b525cd68ddbfc20d938d05a53faf",
+        "point_15n_90e": -4.3032073974609375
+      },
+      "10v": {
+        "shape": [
+          121,
+          161
+        ],
+        "finite_count": 19481,
+        "missing_count": 0,
+        "source_sha256": "9cb20330d04fa0c8ed355bca19543c2c18e6a6c7843715a7dee7560182da1742",
+        "point_15n_90e": 5.3308563232421875
+      },
+      "swh": {
+        "shape": [
+          121,
+          161
+        ],
+        "finite_count": 4964,
+        "missing_count": 14517,
+        "source_sha256": "083651ccac062288495d10702fd2978eb3f11752d9b7b7efcd8173df021cd6fb",
+        "point_15n_90e": 1.4887807369232178
+      }
+    }
+  },
+  "disk_free_bytes_snapshot": 146326568960,
+  "track_NI_present": false,
+  "proposed_raw_archive_exists": false
+}

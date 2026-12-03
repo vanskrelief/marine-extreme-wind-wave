@@ -1,0 +1,9 @@
+-r requirements.txt
+scipy==1.18.1
+matplotlib==3.11.2
+requests==2.34.2
+beautifulsoup4==4.15.0
+cdsapi==0.7.7
+netCDF4==1.7.4
+eccodes==2.48.0
+ecmwf-opendata==0.3.34

@@ -1,0 +1,49 @@
+{
+  "contract_version": "expanded-forecast-pilot-v1.0.0",
+  "domain_id": "n00_n60_e100_e180",
+  "purpose": "physical forecast samples for an expanded-domain pilot",
+  "area_north_west_south_east": [60.0, 100.0, 0.0, 180.0],
+  "grid": {
+    "spacing_degrees": 0.5,
+    "latitude_order": "descending",
+    "longitude_order": "ascending",
+    "latitude_count": 121,
+    "longitude_count": 161,
+    "longitude_convention": "degrees_east_0_to_360",
+    "east_endpoint_included_once": true,
+    "spatial_method": "exact coordinate selection from global GRIB; no interpolation"
+  },
+  "sample_cycles": ["2026102812", "2026102818", "2026102900", "2026102906"],
+  "sample_selection": "latest four consecutive complete local archives available at preparation; includes October-to-November valid times",
+  "sample_interval_hours": 3,
+  "lead_hours": [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72],
+  "timezone": "UTC",
+  "source": {
+    "provider": "ECMWF Open Data",
+    "model": "ifs",
+    "forecast_type": "fc",
+    "resolution": "0p25",
+    "raw_grid_shape": [721, 1440],
+    "parameters": {"10u": "oper", "10v": "oper", "swh": "wave"},
+    "archive_root": "data/forecast/ecmwf_ifs",
+    "acquisition_policy": "reuse checked local global GRIB; no network requests"
+  },
+  "output_variables": ["u10", "v10", "u10_speed", "hs", "wind_valid", "wave_valid", "joint_valid"],
+  "validity": {
+    "wind_valid": "isfinite(u10) and isfinite(v10)",
+    "wave_valid": "isfinite(hs)",
+    "joint_valid": "wind_valid and wave_valid; not an independently validated ocean mask",
+    "missing_value_policy": "GRIB bitmap missing values retained as NaN; no filling",
+    "quality_errors": ["infinite values", "finite negative hs", "empty supported field"]
+  },
+  "output_root": "data/processed/forecast/expanded_domain_pilot/n00_n60_e100_e180/v1",
+  "audit_root": "outputs/member_A_expanded_forecast_pilot_20261030",
+  "scope": {
+    "physical_forecast_samples": true,
+    "expanded_domain_climatology_available": false,
+    "extreme_event_identification": false,
+    "independent_ocean_mask_prepared": false,
+    "production_activation": false
+  },
+  "publication_policy": "new isolated sample directory; preserve original archives, baselines and production configuration"
+}

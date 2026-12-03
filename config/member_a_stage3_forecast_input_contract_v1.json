@@ -1,0 +1,70 @@
+{
+  "contract_version": "1.0.0",
+  "status": "member_a_stage3_step1_published_for_member_b_review",
+  "scope": "one ECMWF IFS deterministic forecast cycle; source archive is immutable",
+  "source": {
+    "provider": "ECMWF Open Data",
+    "model": "IFS",
+    "forecast_type": "fc",
+    "product_resolution": "0p25",
+    "streams": {"oper": ["10u", "10v"], "wave": ["swh"]},
+    "standard_variables": {"10u": "u10", "10v": "v10", "swh": "hs", "derived_wind_speed": "u10_speed"}
+  },
+  "cycle": {
+    "id_format": "YYYYMMDDHH",
+    "init_hours_utc": [0, 6, 12, 18],
+    "timezone": "UTC",
+    "lead_hours": [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72],
+    "valid_time_rule": "valid_time = init_time + lead_hours",
+    "field_count_required": 75,
+    "sample_interval_hours": 3,
+    "variable_statistic": "instantaneous"
+  },
+  "grid": {
+    "latitude_start": 34.0,
+    "latitude_end": 20.0,
+    "latitude_order": "descending",
+    "longitude_start": 118.0,
+    "longitude_end": 132.0,
+    "longitude_order": "ascending",
+    "spacing_degrees": 0.5,
+    "shape": [29, 29],
+    "selection": "exact coordinate selection; no interpolation"
+  },
+  "cube": {
+    "path_pattern": "data/forecast/ecmwf_ifs/<cycle_id>/forecast_cube.nc",
+    "dimension_order": ["lead_hours", "latitude", "longitude"],
+    "scalar_coordinate": "init_time",
+    "time_coordinate": "valid_time(lead_hours)",
+    "fields": {
+      "u10": {"unit": "m s**-1", "meaning": "10 m eastward wind component"},
+      "v10": {"unit": "m s**-1", "meaning": "10 m northward wind component"},
+      "u10_speed": {"unit": "m s**-1", "formula": "hypot(u10, v10)"},
+      "hs": {"unit": "m", "meaning": "significant height of combined wind waves and swell"},
+      "wind_valid": {"dtype": "uint8", "formula": "isfinite(u10) and isfinite(v10)"},
+      "wave_valid": {"dtype": "uint8", "formula": "isfinite(hs)"},
+      "joint_valid": {"dtype": "uint8", "formula": "wind_valid and wave_valid"}
+    },
+    "missing_policy": "retain NaN; never fill with zero or interpolate",
+    "invalid_policy": "reject infinity and finite negative hs",
+    "mask_limit": "validity flags are not an independently verified land-sea mask"
+  },
+  "publication": {
+    "cycle_manifest_pattern": "data/forecast/ecmwf_ifs/<cycle_id>/manifest.json",
+    "manifest_statuses": ["failed", "partial", "pending_verification", "complete"],
+    "complete_gate": "75 unique source fields, source/index hashes, GRIB metadata, cube hash, coordinates, time, units, values and masks verified",
+    "consumer_gate": "read only complete cycles and verify manifest/cube SHA-256",
+    "version_rule": "never overwrite a published cycle result with changed bytes; publish a new processing revision and preserve the old release",
+    "schema_rule": "changes to this input contract require a new contract version",
+    "cycle_id_is_not_version": true
+  },
+  "member_b_input": {
+    "required_a_reference_fields": ["source_id", "cycle_id", "init_time", "valid_time_start", "valid_time_end", "lead_hours", "status", "cube_path", "cube_sha256", "manifest_path", "manifest_sha256", "input_contract_version"],
+    "required_cube_fields": ["u10", "v10", "u10_speed", "hs", "wind_valid", "wave_valid", "joint_valid"],
+    "adapter_output_dimension_order": ["valid_time", "latitude", "longitude"],
+    "adapter_preserves": ["init_time", "lead_hours", "cycle_id", "source_id", "cube_sha256"],
+    "baseline_lookup": "by valid_time UTC calendar month; missing month is unavailable, not another month's threshold",
+    "track_status": "separate evidence input; absent track means unknown association, not no event",
+    "forecast_event_rule": "B must publish its own versioned rule; this contract does not change historical rule 0.1"
+  }
+}

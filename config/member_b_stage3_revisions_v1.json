@@ -1,0 +1,18 @@
+{
+  "version": "forecast-revisions-v1.0.0",
+  "status": "engineering_trial_not_scientifically_calibrated",
+  "matching_ref": {
+    "path": "outputs/member_B_stage3/step6/releases/96502298833daf56fba4152e6dfd0d47883f42efd345f8843910752b2a905cb3/manifest.json",
+    "sha256": "853ea619ad4d865fbb6e1f1733068b16bfdc77f4d25006fb10757b8ca0d9ef0b"
+  },
+  "minimum_common_samples": 3,
+  "minimum_support_fraction": 0.8,
+  "stability_consecutive_cycles": 3,
+  "maximum_wave_peak_range_m": 0.3,
+  "maximum_wave_peak_time_range_hours": 3,
+  "minimum_all_pair_spacetime_iou": 0.6,
+  "stability_window": "fixed intersection of all four cycles; intersection of all four analysis masks",
+  "peak_ties": "retain all exact maxima; report min/max time shift; scalar only for unique peak times",
+  "delta_convention": "new minus old; positive time shift means later",
+  "scope": "event footprints on sampled grid; no whole-storm completeness or forecast accuracy claim"
+}

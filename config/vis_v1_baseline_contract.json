@@ -1,0 +1,315 @@
+{
+  "schema_version": "vis-v1.0-baseline-contract-1.0.0",
+  "status": "frozen_specification_for_VIS_01_to_08",
+  "date_local": "2026-11-02",
+  "plan_thread_id": "01a19c75-54cb-7ab1-b670-1e2c75441ad8",
+  "scope": {
+    "development_root": ".",
+    "history_first": true,
+    "forecast_mode": "one_locked_init_cycle",
+    "statistics_window": "declared_full_case_window_unchanged_by_pause",
+    "publication": "B_precomputes_all_grid_diagnostics_C_reads_verified_immutable_results",
+    "automatic_production_adoption": false
+  },
+  "units": {
+    "u10": "m/s",
+    "v10": "m/s",
+    "u10_speed": "m/s",
+    "hs": "m",
+    "wind_threshold_ms": "m/s",
+    "hs_threshold_m": "m",
+    "area": "km2",
+    "direction": "degrees_clockwise_from_north",
+    "time": "UTC"
+  },
+  "axes": {
+    "required": [
+      "valid_time",
+      "latitude",
+      "longitude"
+    ],
+    "forecast_extra": [
+      "init_time",
+      "lead_hours"
+    ],
+    "time_policy": "unique_strictly_increasing_real_timestamps_no_interpolation",
+    "expected_step_hours": 3,
+    "coordinates": "source_exact_no_silent_regrid",
+    "frame_scope": "all_physical_case_times_not_selected_event_nodes"
+  },
+  "validity": {
+    "wind_valid": "provider_flag AND finite(u10) AND finite(v10) AND finite(u10_speed)",
+    "wave_valid": "provider_flag AND finite(hs) AND hs>=0",
+    "joint_valid": "wind_valid AND wave_valid",
+    "threshold_valid": "finite(wind_threshold_ms) AND wind_threshold_ms>0 AND finite(hs_threshold_m) AND hs_threshold_m>0",
+    "analysis_valid": "joint_valid AND threshold_valid AND published_analysis_support_if_present",
+    "missing_value": "null_in_JSON_NaN_in_NetCDF_never_zero_or_neighbour_substitution",
+    "no_wave": "retain_wind_do_not_snap_to_another_cell_do_not_infer_land"
+  },
+  "wind": {
+    "speed_formula": "hypot(u10,v10)",
+    "arrow_direction": "to",
+    "text_direction": "from",
+    "to_degrees": "degrees(atan2(u10,v10)) modulo 360",
+    "from_degrees": "(to_degrees+180) modulo 360",
+    "calm_definition": "speed_equals_zero",
+    "calm_direction": null,
+    "arrow_invalid": "omit_if_any_component_invalid",
+    "map_alignment": "geographic_map_rotation",
+    "scales": "fixed_within_case; thinning_for_display_only",
+    "official_wind_radius": "unavailable_without_agency_evidence; 800km_is_association_parameter_only"
+  },
+  "thresholds": {
+    "quantile": 0.95,
+    "reference_years": [
+      2001,
+      2020
+    ],
+    "seasonality": "UTC_valid_time_calendar_month",
+    "selection": "exact_grid_from_frozen_baseline_refs",
+    "missing": "retain_physical_series; compound_state=insufficient_data; expose_missing_month_or_cell",
+    "no_case_quantile": true,
+    "no_adjacent_month": true
+  },
+  "point_query": {
+    "method": "nearest_original_grid_center_by_each_regular_latitude_longitude_axis",
+    "domain": "union_of_original_half_spacing_cell_footprints_clipped_to_explicit_analysis_domain_if_present",
+    "domain_boundary": "outside_declared_bounds_rejected; boundary_included",
+    "tie_break": "smallest_original_latitude_index_then_smallest_original_longitude_index",
+    "distance": "great_circle_distance_R6371km_between_click_and_sample_center",
+    "return_both_coordinates": true,
+    "sample_marker": "actual_grid_center",
+    "server_revalidates_indices": true,
+    "out_of_domain": "return_status_out_of_domain_with_null_grid_indices; do_not_move_previous_selection"
+  },
+  "statistics": {
+    "scope_ids": [
+      "point_window",
+      "domain_window",
+      "event_mask_window"
+    ],
+    "point_descriptive": "each_variable_uses_own_physical_valid_samples",
+    "metrics": [
+      "n_total",
+      "n_wind_valid",
+      "n_wave_valid",
+      "n_joint_valid",
+      "n_analysis_valid",
+      "n_unknown",
+      "maximum",
+      "mean",
+      "median",
+      "population_standard_deviation",
+      "all_peak_times",
+      "compound_count",
+      "compound_fraction",
+      "point_segments"
+    ],
+    "std_ddof": 0,
+    "empty": "count=0; numerical_stats=null; peaks=[]",
+    "one_sample_std": 0,
+    "compound_denominator": "n_analysis_valid; null_if_zero",
+    "unknown_count": "n_total-n_analysis_valid",
+    "peak_ties": "all_equal_values_at_full_stored_precision_not_display_rounding",
+    "domain_peak": "all_variable_valid_cells_x_full_window_with_all_time_and_location_ties",
+    "event_peak": "only_published_selected_event_per_time_mask",
+    "wind_wave_peak_independence": true,
+    "area": "reuse_published_cell_area; otherwise_B_publishes_versioned_area_array_before_C_use",
+    "compound_area_denominator": "sum(cell_area where analysis_valid) at same time; null if zero",
+    "coverage_denominator": "sum(cell_area over declared represented domain)",
+    "current_footprint_vs_union": "separate_layers",
+    "no_full_typhoon_lifecycle_claim": true,
+    "no_automatic_typhoon_causal_attribution": true
+  },
+  "compound": {
+    "comparison": ">=",
+    "state_enum": [
+      "insufficient_data",
+      "neither",
+      "wind_only",
+      "wave_only",
+      "compound"
+    ],
+    "state_precedence": "insufficient_data_if_not_analysis_valid_before_comparison",
+    "point_segment_min_nodes": 3,
+    "point_segment_min_span_hours": 6,
+    "step_hours": 3,
+    "break_on": [
+      "non_compound",
+      "unknown",
+      "missing_timestamp",
+      "time_gap"
+    ],
+    "span": "last_timestamp-first_timestamp_no_extra_step",
+    "rejected_short_runs": "retain_as_instantaneous_compound_not_formal_point_segment",
+    "regional_membership": "list_of_published_event_ids_at_each_cell_time; empty_list_is_no_membership; unavailable_mapping_is_unknown; no_C_redetection",
+    "layers": [
+      "instantaneous_joint_exceedance",
+      "qualified_point_segment",
+      "published_regional_event_membership"
+    ]
+  },
+  "publication_required": {
+    "context_fields": [
+      "dataset_version",
+      "manifest_sha256",
+      "case_id",
+      "mode",
+      "source_run_id",
+      "storm_candidates",
+      "associated_storm_ids",
+      "time_window",
+      "spatial_domain",
+      "grid",
+      "units",
+      "baseline_refs",
+      "rule_version",
+      "censoring",
+      "evidence_status",
+      "init_time_if_forecast"
+    ],
+    "artifacts": [
+      "context",
+      "coordinates_once",
+      "frame_fields_u10_v10_speed_hs_validity",
+      "all_grid_point_series_and_thresholds",
+      "all_grid_point_statistics_and_segments",
+      "published_event_membership",
+      "domain_timeseries",
+      "domain_and_event_peak_records",
+      "manifest_with_input_and_output_hashes"
+    ],
+    "frame_fields": [
+      "frame_index",
+      "valid_time",
+      "u10",
+      "v10",
+      "u10_speed",
+      "hs",
+      "wind_valid",
+      "wave_valid",
+      "analysis_valid",
+      "current_track_evidence_or_unknown",
+      "current_event_geometry",
+      "selected_point_current",
+      "curve_cursor"
+    ],
+    "provenance": "case_label_is_not_storm_identity; history_source_track_and_P4_v2_candidates_separately_retained"
+  },
+  "interaction_protocol": {
+    "component_identity_fields": [
+      "dataset_version",
+      "case_id",
+      "mode",
+      "cycle_id_or_null"
+    ],
+    "component_identity_excludes": [
+      "frame_index",
+      "valid_time",
+      "variable",
+      "basemap",
+      "selected_point"
+    ],
+    "session_fields": [
+      "session_id",
+      "dataset_version",
+      "manifest_sha256",
+      "case_id",
+      "cycle_id",
+      "frame_index",
+      "valid_time",
+      "playing",
+      "speed",
+      "variable",
+      "basemap",
+      "view_state",
+      "selected_grid",
+      "latest_request_id"
+    ],
+    "point_request_required": [
+      "session_id",
+      "request_id",
+      "dataset_version",
+      "manifest_sha256",
+      "case_id",
+      "cycle_id",
+      "frame_index",
+      "valid_time",
+      "click_longitude",
+      "click_latitude",
+      "grid_latitude_index",
+      "grid_longitude_index"
+    ],
+    "response_required": [
+      "session_id",
+      "request_id",
+      "dataset_version",
+      "manifest_sha256",
+      "case_id",
+      "cycle_id",
+      "frame_index",
+      "valid_time",
+      "grid_latitude_index",
+      "grid_longitude_index",
+      "sample_coordinates",
+      "selection_distance_km",
+      "status",
+      "published_diagnostic_locator"
+    ],
+    "accept_response": "all_context_fields_match_and_request_id_is_latest; discard_stale_or_invalid",
+    "frame_commit": "atomic_after_all_dynamic_layers_ready_single_frame_index_and_valid_time",
+    "pause": "last_completely_committed_frame",
+    "map_click": "pause_then_query_displayed_frame",
+    "drag": "pause_and_commit_existing_timestamp",
+    "step": "pause_then_one_real_frame",
+    "speed_choices": [
+      0.5,
+      1,
+      2
+    ],
+    "end": "stop_unless_explicit_loop",
+    "preserve_on_variable_or_basemap": [
+      "frame",
+      "selection",
+      "view_state"
+    ],
+    "case_or_cycle_change": "pause_and_reset_incompatible_state",
+    "version_change": "notify_user_then_explicit_whole_context_switch",
+    "unmount": "cancel_clock_and_listeners",
+    "frontend_clock": true,
+    "send_per_frame_to_streamlit": false,
+    "nullable_grid_indices": "request_and_response_indices_may_be_null_only_for_invalid_or_out_of_domain_selection"
+  },
+  "performance_budgets": {
+    "status": "frozen_acceptance_budgets_not_observed_new_feature_results",
+    "pause_ms": 200,
+    "cached_frame_ms": 300,
+    "cached_point_query_and_curve_ms": 1000,
+    "local_case_load_ms": 10000,
+    "measurement": "same_demo_host; real_browser; first_process_first_load_and_cached_separate; >=5_samples_median_mean_range; report_payload_size; network_basemap_separate; AppTest_not_browser_latency",
+    "current_unimplemented_metrics": "not_measurable_until_VIS_02_to_05"
+  },
+  "acceptance_requirements": [
+    "real_rotating_wind_history",
+    "real_UTC_cross_month_HINNAMNOR",
+    "real_boundary_or_multi_candidate",
+    "one_real_production_forecast_cycle",
+    "zero_event",
+    "missing_threshold",
+    "missing_wave",
+    "equal_threshold",
+    "missing_timestamp",
+    "tied_peak",
+    "cardinal_vectors",
+    "outside_domain",
+    "rapid_requests_and_version_change",
+    "export_provenance"
+  ],
+  "non_goals": [
+    "implement_VIS_01_to_08_in_VIS_00",
+    "change_existing_event_rule",
+    "change_active_forecast_pointer",
+    "expand_download_scope",
+    "claim_P4_02_scoring_or_forecast_accuracy"
+  ]
+}

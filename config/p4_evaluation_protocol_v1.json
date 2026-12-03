@@ -1,0 +1,53 @@
+{
+  "schema_version": "p4-evaluation-protocol-v1.0",
+  "version": "P4-02-v1.0",
+  "status": "frozen",
+  "group_scope": "conservative_leakage_dependency_groups_not_physical_event_merges",
+  "grouping": {
+    "duplicate_min_shared_times": 3,
+    "duplicate_min_containment": 0.8,
+    "possible_min_containment": 0.25,
+    "max_bridge_gap_hours": 24,
+    "max_bridge_distance_km": 250
+  },
+  "split_policy": {
+    "development_priority": true,
+    "original_catalog_ids_preserved": true,
+    "forecast_role": "forecast_unassigned",
+    "unresolved_cross_group_dependency": "union_and_quarantine",
+    "reference_unknown_alone_quarantines_entire_group": false,
+    "holdout_scope": "retrospective_structural_candidates_not_unseen_prospective_test",
+    "reason": "Existing case outputs were previously inspected; no fresh blind accuracy claim is authorized by this split."
+  },
+  "reference_policy": {
+    "actor_type": "human",
+    "required_fields": ["timing", "footprint", "typhoon_support", "event_type"],
+    "scope": "observed_window",
+    "human_and_program_records_separate": true,
+    "pending_is_approval": false,
+    "reference_data_kind": "human_interpretation_of_supplied_ERA5_and_JMA_evidence",
+    "independent_observation_ground_truth": false,
+    "controls_role": "development_diagnostic_never_independent_scoring"
+  },
+  "boundary_policy": {
+    "time_padding_hours": 48,
+    "initial_local_runs": "both_sides_fixed_48_hours",
+    "missing_input_revision": "flagged_side_fixed_48_hours_keep_unflagged_side_original",
+    "adaptive_until_closed": false,
+    "spatial_buffer_degrees": 2,
+    "spatial_representatives": ["MUIFA202212", "BEBINCA202413"],
+    "spatial_area_north_west_south_east": [36, 116, 18, 134],
+    "reference_years": [2001, 2020],
+    "threshold_method": "same_calendar_month_pooled_P95_linear_nanquantile",
+    "require_original_domain_values_and_P95_exactly_equal": true,
+    "missing_values": "block_no_fill_no_case_quantile_no_threshold_interpolation",
+    "buffer_still_touched": "retain_censored_do_not_claim_full_event"
+  },
+  "scoring_policy": {
+    "automatic_independent_scoring": false,
+    "required_gates": ["dependency_independence", "named_human_reference", "metric_specific_boundary_scope", "predeclared_evaluation_protocol"],
+    "observed_window_metrics": ["within_window_mask_overlap", "within_window_timing", "typhoon_spatiotemporal_support_review"],
+    "full_event_metrics_blocked_by_unresolved_boundaries": ["full_lifetime", "full_footprint", "full_event_peaks"],
+    "forecast_skill_requires_separate_P4_03_truth_pairing": true
+  }
+}

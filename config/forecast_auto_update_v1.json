@@ -1,0 +1,55 @@
+{
+  "schema_version": "wind-wave-automatic-update-v1",
+  "delivery_root": ".",
+  "analysis_config": "config/member_b_recent_forecasts_v1.json",
+  "display_template": "config/member_c_recent_forecasts_display_v1.json",
+  "output_root": "outputs/member_B_stage3/automatic_forecasts",
+  "publish_expanded_forecasts": true,
+  "expanded_forecast_domain": "s90_n90_global_lon",
+  "archive": {
+    "max_cycles": 2,
+    "attempts": 2,
+    "delay_hours": 8,
+    "lookback_hours": 48
+  },
+  "policy": "Expanded forecasts publish complete verified IFS archives over the configured domain. Composite diagnostics require monthly P95 at the valid UTC time. The small-domain analysis retains its existing month requirements.",
+  "typhoon_association_v2_config": "config/member_b_typhoon_association_v2.json",
+  "expanded_coverage_description": {
+    "shape": "global_0p5_complete",
+    "coverage_mask_variable": "domain_covered",
+    "bounding_grid_shape": [
+      361,
+      720
+    ],
+    "covered_grid_cells": 259920,
+    "bounding_grid_cells": 259920,
+    "new_grid_cells": 28800,
+    "uncovered_grid_cells": 0,
+    "periodic_longitude": true,
+    "longitude_convention": "unique 0..359.5 degrees east",
+    "tiles_nwse": [
+      [
+        90,
+        0,
+        -90,
+        359.5
+      ]
+    ],
+    "polar_source_east_longitude_half_open": {
+      "G1": [
+        0,
+        120
+      ],
+      "G2": [
+        120,
+        240
+      ],
+      "G3": [
+        240,
+        360
+      ]
+    },
+    "coverage_note": "全球 0.5° 格点，覆盖南北两极及全部经度",
+    "physical_missing_policy": "retain source NaN for missing wind or wave"
+  }
+}

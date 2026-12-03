@@ -1,0 +1,25 @@
+# Runtime snapshot and generated results
+/data/
+/outputs/
+/deliverables/
+/config/forecast_active_source.json
+/config/automatic_forecasts_inputs/
+/assets/map/overview_trials/
+
+# Local Python environments and caches
+/.venv*/
+/.work_*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+
+# Local configuration and temporary files
+.env
+.env.*
+!.env.example
+.cdsapirc
+/.streamlit/secrets.toml
+*.log
+Thumbs.db
+.DS_Store

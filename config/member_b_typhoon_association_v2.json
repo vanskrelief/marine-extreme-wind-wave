@@ -1,0 +1,23 @@
+{
+  "schema_version": "typhoon-association-policy-v2.0",
+  "version": "typhoon-association-v2.0",
+  "status": "frozen",
+  "default_method": "bounded_interpolation",
+  "comparison_method": "source_times_only",
+  "radius_km": 800,
+  "minimum_area_fraction": 0.5,
+  "minimum_consecutive_nodes": 3,
+  "max_source_gap_hours": 6,
+  "max_bulletin_age_hours": 24,
+  "operational_cutoff": "forecast_initialization_utc",
+  "operational_default_mode": "strict_operational",
+  "retrospective_mode": "retrospective_issued_as_of",
+  "missing_path_policy": "unknown_not_no_association",
+  "candidate_scope": "all_temporally_overlapping_storms_in_available_local_jma_sources",
+  "candidate_universe_complete": false,
+  "physical_causal_attribution": false,
+  "development_decision": {
+    "path": "outputs/p4_01_audit/method_decision_v1.json",
+    "sha256": "22801bf17c2962b4c1ffd13fee70b0b98495267d4dfc49c82a88261f2c27e964"
+  }
+}

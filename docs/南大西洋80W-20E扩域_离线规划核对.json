@@ -1,0 +1,80 @@
+{
+  "status": "passed_inventory_only",
+  "checked_at_local": "2026-11-21T11:14:16.648805+08:00",
+  "plan_sha256": "17dd2d29b9f22484a0fbc76196389b5ad572fae7fa81e19523d8f00b2935c967",
+  "baseline_manifest_sha256": "7e4776a8b998054dd8e96684e10fa3023bd88a356665fca65ab9eb0e57bfea4a",
+  "thresholds_hash_verified": true,
+  "monthly_cubes_exist": 40,
+  "monthly_cube_hashes_rechecked": false,
+  "current_coverage": 149640,
+  "block_cells": 24321,
+  "overlap": 441,
+  "net_added": 23880,
+  "union_cells": 173520,
+  "forecast_inventories": [
+    {
+      "cycle": "2026102812",
+      "manifest_sha256": "e80e486bbc2e18475b0bd10c939386acea8ee45132be5ffdd704e874a036fe5b",
+      "fields_present": 75
+    },
+    {
+      "cycle": "2026102818",
+      "manifest_sha256": "7bce97e07982af4829bed4d7fd2860d746d5925a609b141bb7057054b1098bef",
+      "fields_present": 75
+    },
+    {
+      "cycle": "2026102900",
+      "manifest_sha256": "82664b8ccad634e0c6442e50b3d73c1bca1d380d698d6d04bd24252702e6f481",
+      "fields_present": 75
+    },
+    {
+      "cycle": "2026102906",
+      "manifest_sha256": "a0ffe1a07a0e56b7d4deef91cbb5b7270beecd801acb66aa51ae54b73d097712",
+      "fields_present": 75
+    },
+    {
+      "cycle": "2026112018",
+      "manifest_sha256": "2a5a8698fce09f61ae6eb36d9cc782b04d63b3b112dc21d3700d5f4ced7f4612",
+      "fields_present": 75
+    }
+  ],
+  "first_lead_cycle": "2026112018",
+  "first_lead_decodes": [
+    {
+      "parameter": "10u",
+      "sha256": "b04829e372895b45944cbeb1e2a782bd76c21e94054b6e56d285457289c51756",
+      "shape": [
+        121,
+        201
+      ],
+      "finite_values": 24321,
+      "value_at_30s_30w": 2.2343292236328125
+    },
+    {
+      "parameter": "10v",
+      "sha256": "dc9b0f67710eceac64998d55ed1b71f8df100a9c472882f647656a860bba304b",
+      "shape": [
+        121,
+        201
+      ],
+      "finite_values": 24321,
+      "value_at_30s_30w": -5.7449188232421875
+    },
+    {
+      "parameter": "swh",
+      "sha256": "d3f685e06fab6cd37697ca6b6b551bb7d9d011a8c44ea74e0f05537ba2fd0e9d",
+      "shape": [
+        121,
+        201
+      ],
+      "finite_values": 18151,
+      "value_at_30s_30w": 1.6294061616063118
+    }
+  ],
+  "forecast_config_sha256": "2bc7b902d9ef452f947bc78cbb357726f60ee061a5479d0f69c82abcc7793b97",
+  "forecast_config_unchanged": true,
+  "new_source_files_present": 0,
+  "remote_data_accessed": false,
+  "scheduler_queried_or_modified": false,
+  "limitations": "No remote Zarr metadata/arrays, no full archive hash audit, no new thresholds or events produced."
+}

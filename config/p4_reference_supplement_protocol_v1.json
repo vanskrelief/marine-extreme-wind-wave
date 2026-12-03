@@ -1,0 +1,45 @@
+{
+  "schema_version": "p4-reference-supplement-protocol-v1.0",
+  "status": "frozen",
+  "selection": "only_prior_needs_revision_or_insufficient_data",
+  "context_padding_hours_each_side": 24,
+  "time_step_hours": 3,
+  "source_priority": "verified_fixed_window_extension_then_original_cube",
+  "missing_context": "explicitly_unavailable_never_inferred_from_event_endpoint_peak",
+  "grid_comparison": "same_grid_same_valid_time_against_local_same_calendar_month_P95",
+  "joint_rule": "wind_valid_AND_wave_valid_AND_wind_ge_wind_P95_AND_wave_ge_wave_P95",
+  "spatial_connectivity": 4,
+  "minimum_component_cells": 4,
+  "minimum_directed_path_nodes": 3,
+  "association": {
+    "method": "P4_01_frozen_bounded_interpolation_only",
+    "radius_km": 800,
+    "minimum_component_area_fraction": 0.5,
+    "minimum_consecutive_nodes": 3,
+    "minimum_first_to_last_span_hours": 6,
+    "unknown_position": "unknown_not_no_association",
+    "causal_attribution": false
+  },
+  "review_scope": "original_observed_window_with_supplementary_context",
+  "control_applicability": {
+    "POINT-WIND-ONLY-27N125E": {
+      "timing": true,
+      "footprint": false,
+      "typhoon_support": false,
+      "event_type": true,
+      "reason": "fixed_point_wind_without_wave_threshold_diagnostic_not_regional_or_causal_attribution"
+    },
+    "WAVE-20220923-24-CANDIDATE": {
+      "timing": true,
+      "footprint": true,
+      "typhoon_support": false,
+      "event_type": true,
+      "reason": "wave_threshold_candidate_only_forcing_remains_unresolved_not_a_non_typhoon_reference"
+    }
+  },
+  "prior_human_records": "retained_read_only_not_copied_as_new_approval",
+  "new_human_records": "pending_named_human_only_frozen_task_fingerprint_bound",
+  "full_event_reference_available": false,
+  "independent_scoring_enabled": false,
+  "old_event_catalog_or_masks_modified": false
+}

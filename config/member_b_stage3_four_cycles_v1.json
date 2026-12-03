@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "scope": "step4_four_cycle_events",
+  "cycle_ids": [
+    "2026092606",
+    "2026092612",
+    "2026092618",
+    "2026092700"
+  ],
+  "contract_ref": {
+    "path": "config/member_b_stage3_contract_v1.json",
+    "sha256": "e7d5753aed8abbb7fdfe8c5c1021ec75766cb449128f2844305fb6857e6d7040"
+  },
+  "adapter_manifest_ref": {
+    "path": "outputs/member_B_stage3/step2/releases/e9a90f395844b58d6d809cf44271b61eabd2f31619f756f2d1e33117acfdf972/manifest.json",
+    "sha256": "2bcfb551115447e56f68168cf396da51b45c673527cd175b647bf6cd99b73091"
+  },
+  "preserved_first_cycle_ref": {
+    "path": "outputs/member_B_stage3/step3/releases/6d01d78cf6230fda13c0d17c29d66b813aa9e8ebe45412e8116336a285fa3e9c/manifest.json",
+    "sha256": "4e9a3c04f5f62334ace066b5fc8b9c23cbb18218c2045dfc9cdbd7c1da040e86"
+  },
+  "family_mapping_status": "not_performed",
+  "identity_policy": "preserve published first cycle; content-addressed per-cycle run; event SHA256(run_id:local_event_id); never derive family from storm_id"
+}

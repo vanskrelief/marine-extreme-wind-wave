@@ -1,0 +1,19 @@
+{
+  "rule_id": "demo_point_wind_or_wave",
+  "rule_version": "1.0.0",
+  "activity_name": "演示活动限制",
+  "confirmation_status": "demo_only_not_real_operation",
+  "source_document": "project engineering demonstration; no operational standard claimed",
+  "wind_limit_ms": 10.0,
+  "hs_limit_m": 2.0,
+  "comparison": ">=",
+  "logic": "OR",
+  "sampling_interval_hours": 3,
+  "interval_method": "left sample represents [t_i,t_i+1); terminal sample has no interval; unknown breaks continuity",
+  "target_id": "legacy_demo_point_27n125e_v1",
+  "target_version": "1.0",
+  "target_ref": {"path": "config/member_a_stage3_demo_targets_v1.geojson", "sha256": "f61bffa5792f6f39c55ea289d04b1ac700d97ae9fa37355724266812d8918055"},
+  "task_window": {"start_utc": "2026-09-27T00:00:00Z", "end_utc": "2026-09-29T06:00:00Z", "selection_basis": "frozen four-cycle common horizon; demo task only"},
+  "effective_period": {"start_utc": "2026-09-26T06:00:00Z", "end_utc": "2026-09-30T00:00:00Z", "end_inclusive_for_sample": true},
+  "upstream_ref": {"path": "outputs/member_B_stage3/step7/releases/d0f0a098540316cab72ea10a5b68b3d3ad87cfb21de2879477faf708208ed1e4/manifest.json", "sha256": "74b6baeabcf511caa8392f1e6a711593255007a404e45bcc2661ce1812c0a560"}
+}

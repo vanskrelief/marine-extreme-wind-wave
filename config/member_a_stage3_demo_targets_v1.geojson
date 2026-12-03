@@ -1,0 +1,35 @@
+{
+  "type": "FeatureCollection",
+  "schema_version": "1.0",
+  "coordinate_reference_system": "EPSG:4326",
+  "status": "demo_only_not_real_operation",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "target_id": "legacy_demo_point_27n125e_v1",
+        "name": "既有固定演示点 27°N, 125°E",
+        "target_type": "point",
+        "selection_basis": "existing_stage1_stage2_demo_point",
+        "sampling_method": "exact_grid_coordinate",
+        "real_operation": false
+      },
+      "geometry": {"type": "Point", "coordinates": [125.0, 27.0]}
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "target_id": "surigae_demo_area_202626_v1",
+        "name": "202626 台风候选附近示例作业区",
+        "target_type": "area",
+        "selection_basis": "declared_demo_area_near_step4_forecast_signal_not_independent_validation",
+        "sampling_method": "full_0p5_degree_grid_cells_whose_centers_fall_inside_polygon",
+        "real_operation": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[129.25, 25.75], [131.25, 25.75], [131.25, 27.25], [129.25, 27.25], [129.25, 25.75]]]
+      }
+    }
+  ]
+}

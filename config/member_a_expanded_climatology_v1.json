@@ -1,0 +1,25 @@
+{
+  "contract_version": "expanded-climatology-v1.0.0",
+  "domain_id": "n00_n60_e100_e180",
+  "dataset": "reanalysis-era5-single-levels",
+  "area_north_west_south_east": [60.0, 100.0, 0.0, 180.0],
+  "reference_years": [2001, 2020],
+  "months": [10, 11],
+  "sample_hours_utc": [0, 3, 6, 9, 12, 15, 18, 21],
+  "grid": {
+    "spacing_degrees": 0.5,
+    "latitude_count": 121,
+    "longitude_count": 161,
+    "latitude_order": "descending",
+    "longitude_order": "ascending",
+    "longitude_convention": "degrees_east_0_to_360"
+  },
+  "pilot": {"year": 2001, "month": 11, "expected_times": 240},
+  "baseline": {"threshold_quantile": 0.95, "additional_quantile": 0.99, "quantile_method": "linear"},
+  "raw_root": "data/raw/era5/expanded_climatology/n00_n60_e100_e180/v1",
+  "processed_root": "data/processed/era5/expanded_climatology/n00_n60_e100_e180/v1",
+  "audit_root": "outputs/member_A_expanded_climatology_v1",
+  "forecast_contract_path": "config/member_a_expanded_forecast_pilot_v1.json",
+  "old_climatology_contract_path": "config/member_a_climatology_contract_v1.json",
+  "sample_policy": "Exact coordinate selection. Preserve variable-specific finite sample pools, source precision and NaN. Ocean support is diagnostic; historical ice is not forecast-valid ice."
+}

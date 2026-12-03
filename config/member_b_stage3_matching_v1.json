@@ -1,0 +1,22 @@
+{
+  "version": "forecast-matching-v1.0.0",
+  "status": "engineering_trial_not_scientifically_calibrated",
+  "scoring_ref": {
+    "path": "config/member_b_stage3_candidate_scoring_v1.json",
+    "sha256": "b2d2382c10e16dd95cdd0c843104d7d4292b74b3f8dbd9c61e618bc410505f06"
+  },
+  "step5_anchor_ref": {
+    "path": "outputs/member_B_stage3/step5/releases/9024a1894f4762e7ad86642ec45cc3cfe223534aa0e395de7b8df42a38468ab4/manifest.json",
+    "sha256": "8d32f03e90976c8e7b4539c19d1363b0542d86dccdeb1a0263ebdd1c05c544b8"
+  },
+  "minimum_primary_score": 0.55,
+  "minimum_relation_score": 0.4,
+  "ambiguity_margin": 0.05,
+  "assignment_objective": "maximize sum(score - minimum_primary_score); score must be strictly above threshold; unmatched utility 0",
+  "split_merge_policy": "retain secondary eligible relation edges; structure changes require review; no automatic family union",
+  "family_policy": "inherit only unambiguous primary continuation; otherwise seed a new family from event_version_id",
+  "reappearance_max_skipped_cycles": 1,
+  "reappearance_policy": "candidate_only_for_endpoints_without_primary_links; review required; no automatic family restoration",
+  "review_status": "not_reviewed",
+  "threshold_basis": "explicit initial engineering policy; not optimized to four-cycle result"
+}

@@ -1,0 +1,23 @@
+{
+  "approved_at_utc": "2026-11-08T15:45:01.766134+00:00",
+  "authorized": true,
+  "authorized_request_sha256": [
+    "75920d12e27538b766953b505f177240a467b363d0a1456215afada3fe50a1ca",
+    "dc21051fd59c2cdc12418fda30d184bf1f3b13c51e029523a4ac1335f8feeaef",
+    "2fcefc6ff0b5ff6028b2f5614636c243e726b39a6eaf404267109db93d97f300",
+    "0ba5e39212938946efcb53bcd3e3260b9ebd6a8ee340949d847172474a8bba00",
+    "d3c0f0ee77d7be7d0e917fd960810b10a9108d4981636e92e9ee0f84d26edad7"
+  ],
+  "manifest": {
+    "path": "outputs/p4_03d_seaice_plan/releases/06beebe59b2fd03042b499bec932911a18e8ea21f7d552c1eedd8c10cf2411a0/manifest.json",
+    "sha256": "9da6c4e573a579e34e05c3bb2c4915230e821fe7b77b6cdae51bb8a9f80cdc28"
+  },
+  "request_count": 5,
+  "run_id": "06beebe59b2fd03042b499bec932911a18e8ea21f7d552c1eedd8c10cf2411a0",
+  "schema_version": "p4-03d-seaice-authorization-v1",
+  "unique_times": 56,
+  "user_statement": "同意补充同期海冰覆盖",
+  "variable": [
+    "sea_ice_cover"
+  ]
+}

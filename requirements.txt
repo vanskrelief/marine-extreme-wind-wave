@@ -1,0 +1,9 @@
+streamlit==1.64.0
+plotly==7.1.0
+pandas==3.0.6
+numpy==2.5.3
+xarray==2026.7.0
+h5netcdf==1.8.1
+h5py==3.16.0
+shapely==2.1.2
+dask[array]==2026.8.0

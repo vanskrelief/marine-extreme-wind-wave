@@ -1,0 +1,1853 @@
+{
+  "latitude_order": "descending",
+  "longitude_order": "ascending",
+  "longitude_convention": "degrees_east_0_to_360",
+  "reference_years_inclusive": [
+    2001,
+    2020
+  ],
+  "calendar_months": [
+    10,
+    11
+  ],
+  "sample_hours_utc": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21
+  ],
+  "sample_statistic": "instantaneous",
+  "output_format": "NetCDF",
+  "thresholds": {
+    "quantiles": [
+      0.95,
+      0.99
+    ],
+    "quantile_method": "linear",
+    "sample_pools": "variable_specific_finite_samples_per_grid_cell_and_calendar_month",
+    "theoretical_sample_counts": {
+      "10": 4960,
+      "11": 4800
+    },
+    "independent_recomputation_required": true,
+    "old_domain_thresholds_preserved": true
+  },
+  "schema_version": "south-pacific-220-280e-edh-download-plan-v1",
+  "document_date_local": "2026-11-19",
+  "timezone": "Asia/Shanghai",
+  "status": "planned_not_started",
+  "scope": "inventory_only",
+  "automatically_executed": false,
+  "companion_document": "docs/南太平洋220-280E扩域_EDH数据清单.md",
+  "proposed_domain_id": "s60_n00_e220_e280",
+  "area_north_west_south_east": [
+    0,
+    220,
+    -60,
+    280
+  ],
+  "source_groups": {
+    "wind": {
+      "catalogue_url": "https://earthdatahub.destine.eu/collections/era5/datasets/era5-single-levels-atmosphere",
+      "source_zarr_url": "https://data.earthdatahub.destine.eu/era5/era5-single-levels-atmosphere-v0.zarr",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "units": "m/s",
+      "native_spacing_degrees": 0.25,
+      "native_spatial_shape_lat_lon": [
+        241,
+        241
+      ]
+    },
+    "wave": {
+      "catalogue_url": "https://earthdatahub.destine.eu/collections/era5/datasets/era5-single-levels-ocean-waves",
+      "source_zarr_url": "https://data.earthdatahub.destine.eu/era5/era5-single-levels-ocean-waves-v0.zarr",
+      "variables": [
+        "swh"
+      ],
+      "units": "m",
+      "native_spacing_degrees": 0.5,
+      "native_spatial_shape_lat_lon": [
+        121,
+        121
+      ]
+    }
+  },
+  "standard_grid": {
+    "spacing_degrees": 0.5,
+    "spatial_shape_lat_lon": [
+      121,
+      121
+    ],
+    "latitude_start_end": [
+      0,
+      -60
+    ],
+    "longitude_start_end": [
+      220,
+      280
+    ],
+    "spatial_method": "exact_coordinate_selection_without_interpolation",
+    "wind_speed_formula": "hypot(u10,v10) after selection",
+    "wave_standard_name": "hs",
+    "source_wave_name": "swh",
+    "missing_value_policy": "preserve_NaN"
+  },
+  "current_published_domain": {
+    "domain_id": "s60_n60_e100_e280_lshape",
+    "covered_grid_cells": 63001,
+    "configuration": "config/forecast_auto_update_v1.json",
+    "baseline_manifest_path": "data/processed/era5/expanded_climatology/s60_n60_e100_e280_lshape/v1/baseline/manifest.json",
+    "southern_coverage_east": 180
+  },
+  "preceding_tile_dependency": {
+    "domain_id": "s60_n00_e180_e220",
+    "status_file": "outputs/member_A_south_pacific_era5_edh/status.json",
+    "observed_verified_files": 67,
+    "observed_total_files": 80,
+    "observed_status": "running",
+    "snapshot_updated_at_utc": "2026-11-19T04:13:56.271127Z",
+    "pilot_status": "verified",
+    "publication_status": "not_in_current_published_domain",
+    "required_before_complete_rectangle_claim": "all 80 preceding files verified and both southern tiles integrated with complete monthly baseline",
+    "existing_download_task": "continues unchanged; no new task created"
+  },
+  "joint_coverage": {
+    "proposed_final_domain_id": "s60_n60_e100_e280",
+    "final_tiles_nwse": [
+      [
+        60,
+        100,
+        0,
+        280
+      ],
+      [
+        0,
+        100,
+        -60,
+        180
+      ],
+      [
+        0,
+        180,
+        -60,
+        220
+      ],
+      [
+        0,
+        220,
+        -60,
+        280
+      ]
+    ],
+    "shape_after_both_pending_tiles_integrated": "rectangle",
+    "bounding_rectangle_shape_lat_lon": [
+      241,
+      361
+    ],
+    "new_tile_grid_points": 14641,
+    "shared_west_meridian": 220,
+    "shared_west_standard_grid_points": 121,
+    "shared_equator_standard_grid_points": 121,
+    "shared_unique_standard_grid_points": 241,
+    "shared_equator_owner": "existing_northern_domain",
+    "shared_west_owner": "accepted_preceding_southern_tile; not yet published at inventory",
+    "shared_corner_owner": "existing_northern_domain",
+    "supported_grid_points_after_preceding_tile": 72601,
+    "net_new_relative_to_completed_preceding_union": 14400,
+    "final_supported_grid_points": 87001,
+    "final_geometry_uncovered_grid_points": 0,
+    "policy": "final rectangle requires preceding tile; retain variable-validity masks and missing wave values; preserve accepted old values; unified event analysis",
+    "seam_qc_status": "pending_new_data"
+  },
+  "pilot_reference_files": {
+    "north_wind": {
+      "path": "data/raw/era5/expanded_climatology/n00_n60_e220_e280/v1/2015/11/wind/source.nc",
+      "sha256": "8bcaec2cbacf60a071da0037d432f9f5165e4ab43d8751b551bfc01e5243e315"
+    },
+    "west_wind": {
+      "path": "data/raw/era5/expanded_climatology/s60_n00_e180_e220/v1/2015/11/wind/source.nc",
+      "sha256": "443e50cf22f4d7df1c34084af74f167772736096a45da845972f75795533d226"
+    },
+    "north_wave": {
+      "path": "data/raw/era5/expanded_climatology/n00_n60_e220_e280/v1/2015/11/wave/source.nc",
+      "sha256": "5377ace2897eb402a2f5a094735eef90e39a5592dc4066e7c3b63a1a63280005"
+    },
+    "west_wave": {
+      "path": "data/raw/era5/expanded_climatology/s60_n00_e180_e220/v1/2015/11/wave/source.nc",
+      "sha256": "1c37f4c1b2d2224d8f4fa049a6e89ba848faa4518310ab8d70e40c01c2a014bc"
+    }
+  },
+  "history": {
+    "proposed_case_id": "SOUTHEAST_PACIFIC_201511",
+    "type": "regional_wind_wave_replay; no predetermined cyclone association",
+    "window_start_utc": "2015-11-01T00:00:00Z",
+    "window_end_utc": "2015-11-30T21:00:00Z",
+    "expected_frames": 240,
+    "event_catalogue_status": "pending actual fields and complete monthly P95",
+    "empty_catalogue_policy": "report honestly; select another actual-event window from downloaded reference months if needed; do not alter thresholds to manufacture an example",
+    "old_published_month_cube": "data/processed/era5/expanded_climatology/s60_n60_e100_e280_lshape/v1/standardized/2015/11/samples_201511.nc",
+    "local_track_path": "data/raw/track/expanded_history/IBTrACS.SP.v04r01.nc",
+    "local_track_sha256": "19d628db72c98c8e8af453ad1a2fb198f89e117abed4f00b26b6eb6b7e3f5052",
+    "local_track_screen": {
+      "years_inclusive": [
+        2001,
+        2020
+      ],
+      "months": [
+        10,
+        11
+      ],
+      "bounds_nwse": [
+        0,
+        220,
+        -60,
+        280
+      ],
+      "record_count_inside_tile": 0,
+      "storm_count_inside_tile": 0,
+      "scope": "local IBTrACS.SP.v04r01 file only; not proof of absence of wind-wave events"
+    },
+    "additional_track_download_required": false,
+    "source_adapter_and_case_publication_status": "not_implemented",
+    "validation_scope": "functional within-reference-period replay, not independent accuracy validation"
+  },
+  "auxiliary_track_downloads": [],
+  "forecast": {
+    "source": "existing_global_ECMWF_IFS_archive",
+    "additional_region_specific_raw_download_required": false,
+    "fixed_cycles": [
+      "2026102812",
+      "2026102818",
+      "2026102900",
+      "2026102906"
+    ],
+    "recent_archive_checked": "2026111818",
+    "lead_hours": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33,
+      36,
+      39,
+      42,
+      45,
+      48,
+      51,
+      54,
+      57,
+      60,
+      63,
+      66,
+      69,
+      72
+    ],
+    "parameters": [
+      "10u",
+      "10v",
+      "swh"
+    ],
+    "archive_manifest_checks": "all five complete; 75 entries each; no full file hash recomputation or new-tile decode in this inventory",
+    "full_lead_new_tile_decode_status": "pending_formal_acceptance",
+    "scheduled_task": "ExtremeWindWave-MemberA-IFS-Archive",
+    "schedule_interval_hours": 3,
+    "target": "publish rectangle 60S-60N,100-280E only after both pending southern tiles accepted; update baseline, coverage and release identity",
+    "new_domain_publication_status": "not_implemented",
+    "operational_storm_association_requires": "as_of_initialization_operational_bulletin_evidence"
+  },
+  "counts": {
+    "wind_files": 40,
+    "wave_files": 40,
+    "total_files": 80,
+    "pilot_files": 2,
+    "remaining_files": 78
+  },
+  "size_estimate": {
+    "raw_netcdf_gb_range": [
+      2.7,
+      3.2
+    ],
+    "basis": "rough scaling from prior 80-degree-wide southern tile of 3664056940 bytes; estimate only",
+    "excludes": [
+      "Zarr cache and chunk overfetch",
+      "standardized cubes",
+      "union publications"
+    ]
+  },
+  "tasks": [
+    {
+      "task_id": "201511-wind",
+      "phase": "pilot",
+      "year": 2015,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2015-11-01T00:00:00Z",
+      "last_time_utc": "2015-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2015/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201511-wave",
+      "phase": "pilot",
+      "year": 2015,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2015-11-01T00:00:00Z",
+      "last_time_utc": "2015-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2015/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200110-wind",
+      "phase": "remaining",
+      "year": 2001,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2001-10-01T00:00:00Z",
+      "last_time_utc": "2001-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2001/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200110-wave",
+      "phase": "remaining",
+      "year": 2001,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2001-10-01T00:00:00Z",
+      "last_time_utc": "2001-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2001/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200111-wind",
+      "phase": "remaining",
+      "year": 2001,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2001-11-01T00:00:00Z",
+      "last_time_utc": "2001-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2001/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200111-wave",
+      "phase": "remaining",
+      "year": 2001,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2001-11-01T00:00:00Z",
+      "last_time_utc": "2001-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2001/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200210-wind",
+      "phase": "remaining",
+      "year": 2002,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2002-10-01T00:00:00Z",
+      "last_time_utc": "2002-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2002/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200210-wave",
+      "phase": "remaining",
+      "year": 2002,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2002-10-01T00:00:00Z",
+      "last_time_utc": "2002-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2002/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200211-wind",
+      "phase": "remaining",
+      "year": 2002,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2002-11-01T00:00:00Z",
+      "last_time_utc": "2002-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2002/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200211-wave",
+      "phase": "remaining",
+      "year": 2002,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2002-11-01T00:00:00Z",
+      "last_time_utc": "2002-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2002/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200310-wind",
+      "phase": "remaining",
+      "year": 2003,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2003-10-01T00:00:00Z",
+      "last_time_utc": "2003-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2003/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200310-wave",
+      "phase": "remaining",
+      "year": 2003,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2003-10-01T00:00:00Z",
+      "last_time_utc": "2003-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2003/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200311-wind",
+      "phase": "remaining",
+      "year": 2003,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2003-11-01T00:00:00Z",
+      "last_time_utc": "2003-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2003/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200311-wave",
+      "phase": "remaining",
+      "year": 2003,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2003-11-01T00:00:00Z",
+      "last_time_utc": "2003-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2003/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200410-wind",
+      "phase": "remaining",
+      "year": 2004,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2004-10-01T00:00:00Z",
+      "last_time_utc": "2004-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2004/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200410-wave",
+      "phase": "remaining",
+      "year": 2004,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2004-10-01T00:00:00Z",
+      "last_time_utc": "2004-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2004/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200411-wind",
+      "phase": "remaining",
+      "year": 2004,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2004-11-01T00:00:00Z",
+      "last_time_utc": "2004-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2004/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200411-wave",
+      "phase": "remaining",
+      "year": 2004,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2004-11-01T00:00:00Z",
+      "last_time_utc": "2004-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2004/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200510-wind",
+      "phase": "remaining",
+      "year": 2005,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2005-10-01T00:00:00Z",
+      "last_time_utc": "2005-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2005/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200510-wave",
+      "phase": "remaining",
+      "year": 2005,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2005-10-01T00:00:00Z",
+      "last_time_utc": "2005-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2005/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200511-wind",
+      "phase": "remaining",
+      "year": 2005,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2005-11-01T00:00:00Z",
+      "last_time_utc": "2005-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2005/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200511-wave",
+      "phase": "remaining",
+      "year": 2005,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2005-11-01T00:00:00Z",
+      "last_time_utc": "2005-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2005/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200610-wind",
+      "phase": "remaining",
+      "year": 2006,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2006-10-01T00:00:00Z",
+      "last_time_utc": "2006-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2006/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200610-wave",
+      "phase": "remaining",
+      "year": 2006,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2006-10-01T00:00:00Z",
+      "last_time_utc": "2006-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2006/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200611-wind",
+      "phase": "remaining",
+      "year": 2006,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2006-11-01T00:00:00Z",
+      "last_time_utc": "2006-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2006/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200611-wave",
+      "phase": "remaining",
+      "year": 2006,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2006-11-01T00:00:00Z",
+      "last_time_utc": "2006-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2006/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200710-wind",
+      "phase": "remaining",
+      "year": 2007,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2007-10-01T00:00:00Z",
+      "last_time_utc": "2007-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2007/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200710-wave",
+      "phase": "remaining",
+      "year": 2007,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2007-10-01T00:00:00Z",
+      "last_time_utc": "2007-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2007/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200711-wind",
+      "phase": "remaining",
+      "year": 2007,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2007-11-01T00:00:00Z",
+      "last_time_utc": "2007-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2007/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200711-wave",
+      "phase": "remaining",
+      "year": 2007,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2007-11-01T00:00:00Z",
+      "last_time_utc": "2007-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2007/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200810-wind",
+      "phase": "remaining",
+      "year": 2008,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2008-10-01T00:00:00Z",
+      "last_time_utc": "2008-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2008/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200810-wave",
+      "phase": "remaining",
+      "year": 2008,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2008-10-01T00:00:00Z",
+      "last_time_utc": "2008-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2008/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200811-wind",
+      "phase": "remaining",
+      "year": 2008,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2008-11-01T00:00:00Z",
+      "last_time_utc": "2008-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2008/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200811-wave",
+      "phase": "remaining",
+      "year": 2008,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2008-11-01T00:00:00Z",
+      "last_time_utc": "2008-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2008/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200910-wind",
+      "phase": "remaining",
+      "year": 2009,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2009-10-01T00:00:00Z",
+      "last_time_utc": "2009-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2009/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200910-wave",
+      "phase": "remaining",
+      "year": 2009,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2009-10-01T00:00:00Z",
+      "last_time_utc": "2009-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2009/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200911-wind",
+      "phase": "remaining",
+      "year": 2009,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2009-11-01T00:00:00Z",
+      "last_time_utc": "2009-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2009/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "200911-wave",
+      "phase": "remaining",
+      "year": 2009,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2009-11-01T00:00:00Z",
+      "last_time_utc": "2009-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2009/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201010-wind",
+      "phase": "remaining",
+      "year": 2010,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2010-10-01T00:00:00Z",
+      "last_time_utc": "2010-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2010/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201010-wave",
+      "phase": "remaining",
+      "year": 2010,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2010-10-01T00:00:00Z",
+      "last_time_utc": "2010-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2010/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201011-wind",
+      "phase": "remaining",
+      "year": 2010,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2010-11-01T00:00:00Z",
+      "last_time_utc": "2010-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2010/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201011-wave",
+      "phase": "remaining",
+      "year": 2010,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2010-11-01T00:00:00Z",
+      "last_time_utc": "2010-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2010/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201110-wind",
+      "phase": "remaining",
+      "year": 2011,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2011-10-01T00:00:00Z",
+      "last_time_utc": "2011-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2011/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201110-wave",
+      "phase": "remaining",
+      "year": 2011,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2011-10-01T00:00:00Z",
+      "last_time_utc": "2011-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2011/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201111-wind",
+      "phase": "remaining",
+      "year": 2011,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2011-11-01T00:00:00Z",
+      "last_time_utc": "2011-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2011/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201111-wave",
+      "phase": "remaining",
+      "year": 2011,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2011-11-01T00:00:00Z",
+      "last_time_utc": "2011-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2011/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201210-wind",
+      "phase": "remaining",
+      "year": 2012,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2012-10-01T00:00:00Z",
+      "last_time_utc": "2012-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2012/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201210-wave",
+      "phase": "remaining",
+      "year": 2012,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2012-10-01T00:00:00Z",
+      "last_time_utc": "2012-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2012/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201211-wind",
+      "phase": "remaining",
+      "year": 2012,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2012-11-01T00:00:00Z",
+      "last_time_utc": "2012-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2012/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201211-wave",
+      "phase": "remaining",
+      "year": 2012,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2012-11-01T00:00:00Z",
+      "last_time_utc": "2012-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2012/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201310-wind",
+      "phase": "remaining",
+      "year": 2013,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2013-10-01T00:00:00Z",
+      "last_time_utc": "2013-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2013/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201310-wave",
+      "phase": "remaining",
+      "year": 2013,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2013-10-01T00:00:00Z",
+      "last_time_utc": "2013-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2013/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201311-wind",
+      "phase": "remaining",
+      "year": 2013,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2013-11-01T00:00:00Z",
+      "last_time_utc": "2013-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2013/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201311-wave",
+      "phase": "remaining",
+      "year": 2013,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2013-11-01T00:00:00Z",
+      "last_time_utc": "2013-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2013/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201410-wind",
+      "phase": "remaining",
+      "year": 2014,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2014-10-01T00:00:00Z",
+      "last_time_utc": "2014-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2014/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201410-wave",
+      "phase": "remaining",
+      "year": 2014,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2014-10-01T00:00:00Z",
+      "last_time_utc": "2014-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2014/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201411-wind",
+      "phase": "remaining",
+      "year": 2014,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2014-11-01T00:00:00Z",
+      "last_time_utc": "2014-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2014/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201411-wave",
+      "phase": "remaining",
+      "year": 2014,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2014-11-01T00:00:00Z",
+      "last_time_utc": "2014-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2014/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201510-wind",
+      "phase": "remaining",
+      "year": 2015,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2015-10-01T00:00:00Z",
+      "last_time_utc": "2015-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2015/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201510-wave",
+      "phase": "remaining",
+      "year": 2015,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2015-10-01T00:00:00Z",
+      "last_time_utc": "2015-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2015/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201610-wind",
+      "phase": "remaining",
+      "year": 2016,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2016-10-01T00:00:00Z",
+      "last_time_utc": "2016-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2016/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201610-wave",
+      "phase": "remaining",
+      "year": 2016,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2016-10-01T00:00:00Z",
+      "last_time_utc": "2016-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2016/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201611-wind",
+      "phase": "remaining",
+      "year": 2016,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2016-11-01T00:00:00Z",
+      "last_time_utc": "2016-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2016/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201611-wave",
+      "phase": "remaining",
+      "year": 2016,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2016-11-01T00:00:00Z",
+      "last_time_utc": "2016-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2016/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201710-wind",
+      "phase": "remaining",
+      "year": 2017,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2017-10-01T00:00:00Z",
+      "last_time_utc": "2017-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2017/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201710-wave",
+      "phase": "remaining",
+      "year": 2017,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2017-10-01T00:00:00Z",
+      "last_time_utc": "2017-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2017/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201711-wind",
+      "phase": "remaining",
+      "year": 2017,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2017-11-01T00:00:00Z",
+      "last_time_utc": "2017-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2017/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201711-wave",
+      "phase": "remaining",
+      "year": 2017,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2017-11-01T00:00:00Z",
+      "last_time_utc": "2017-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2017/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201810-wind",
+      "phase": "remaining",
+      "year": 2018,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2018-10-01T00:00:00Z",
+      "last_time_utc": "2018-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2018/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201810-wave",
+      "phase": "remaining",
+      "year": 2018,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2018-10-01T00:00:00Z",
+      "last_time_utc": "2018-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2018/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201811-wind",
+      "phase": "remaining",
+      "year": 2018,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2018-11-01T00:00:00Z",
+      "last_time_utc": "2018-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2018/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201811-wave",
+      "phase": "remaining",
+      "year": 2018,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2018-11-01T00:00:00Z",
+      "last_time_utc": "2018-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2018/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201910-wind",
+      "phase": "remaining",
+      "year": 2019,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2019-10-01T00:00:00Z",
+      "last_time_utc": "2019-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2019/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201910-wave",
+      "phase": "remaining",
+      "year": 2019,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2019-10-01T00:00:00Z",
+      "last_time_utc": "2019-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2019/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201911-wind",
+      "phase": "remaining",
+      "year": 2019,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2019-11-01T00:00:00Z",
+      "last_time_utc": "2019-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2019/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "201911-wave",
+      "phase": "remaining",
+      "year": 2019,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2019-11-01T00:00:00Z",
+      "last_time_utc": "2019-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2019/11/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "202010-wind",
+      "phase": "remaining",
+      "year": 2020,
+      "month": 10,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        241,
+        241
+      ],
+      "first_time_utc": "2020-10-01T00:00:00Z",
+      "last_time_utc": "2020-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2020/10/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "202010-wave",
+      "phase": "remaining",
+      "year": 2020,
+      "month": 10,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        248,
+        121,
+        121
+      ],
+      "first_time_utc": "2020-10-01T00:00:00Z",
+      "last_time_utc": "2020-10-31T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2020/10/wave/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "202011-wind",
+      "phase": "remaining",
+      "year": 2020,
+      "month": 11,
+      "kind": "wind",
+      "variables": [
+        "u10",
+        "v10"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        241,
+        241
+      ],
+      "first_time_utc": "2020-11-01T00:00:00Z",
+      "last_time_utc": "2020-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2020/11/wind/source.nc",
+      "status": "planned_not_started"
+    },
+    {
+      "task_id": "202011-wave",
+      "phase": "remaining",
+      "year": 2020,
+      "month": 11,
+      "kind": "wave",
+      "variables": [
+        "swh"
+      ],
+      "expected_shape_time_lat_lon": [
+        240,
+        121,
+        121
+      ],
+      "first_time_utc": "2020-11-01T00:00:00Z",
+      "last_time_utc": "2020-11-30T21:00:00Z",
+      "target_path": "data/raw/era5/expanded_climatology/s60_n00_e220_e280/v1/2020/11/wave/source.nc",
+      "status": "planned_not_started"
+    }
+  ]
+}

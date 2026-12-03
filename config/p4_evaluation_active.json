@@ -1,0 +1,7 @@
+{
+  "manifest_path": "outputs/member_B_p4_02/releases/2f04497b87cd5cd877c350b6d7fddf907c6d881532487f5047dba40bea69feab/manifest.json",
+  "manifest_sha256": "b5bd638180af9c8017e2d4e91959894d9aecf17ff0021b07518399720b95537f",
+  "run_id": "2f04497b87cd5cd877c350b6d7fddf907c6d881532487f5047dba40bea69feab",
+  "schema_version": "p4-evaluation-release-v1.0",
+  "status": "complete"
+}

@@ -1,0 +1,3 @@
+-r requirements-member-b.txt
+# 第三阶段独立连通/图核验；与本次虚拟环境实测版本一致。
+scipy==1.18.1

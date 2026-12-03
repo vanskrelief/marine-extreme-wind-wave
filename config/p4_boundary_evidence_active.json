@@ -1,0 +1,7 @@
+{
+  "manifest_path": "outputs/member_D_p4_02/boundary_revisions/releases/fd1a33adea780ed3a9aa969dfb252ec659c19ee6061cd3f9315b4c52a105fd59/manifest.json",
+  "manifest_sha256": "3ac6be0f5a8cbb6bd3ab326e53c7fd5b468c68b1b158cbf5dff01fd2c0144906",
+  "run_id": "fd1a33adea780ed3a9aa969dfb252ec659c19ee6061cd3f9315b4c52a105fd59",
+  "schema_version": "p4-boundary-evidence-release-v1.0",
+  "status": "complete"
+}

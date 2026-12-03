@@ -1,0 +1,16 @@
+{
+  "schema_version": "p4-static-marine-candidate-policy-v1",
+  "status": "candidate_profiles_not_formal_marine_admission",
+  "domain": "ERA5 reference-grid static marine candidates intersected with both physical products",
+  "profiles": [
+    {"id": "strict_fraction_001", "maximum_land_fraction": 0.01, "maximum_lake_fraction": 0.01},
+    {"id": "majority_water_050", "maximum_land_fraction": 0.5, "maximum_lake_fraction": 0.5}
+  ],
+  "fraction_comparison": "<=",
+  "bathymetry": "finite and strictly positive",
+  "missing": "unknown remains unknown; no substitution from wave_valid or historical ice",
+  "coverage_denominator": "all static candidate cell areas before forecast/reference physical exclusions",
+  "sea_ice_admission": "await exact contemporaneous fraction data and explicit rule adoption",
+  "production_activation": false,
+  "event_scores_generated": false
+}

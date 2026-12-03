@@ -1,0 +1,102 @@
+{
+  "schema_version": "north-atlantic-planning-audit-v1",
+  "date_local": "2026-11-20",
+  "status": "planning_checks_passed",
+  "scope": "offline geometry, current baseline hash, local archive inventory and three first-lead decodes; no array download or publication",
+  "current_domain": "s60_n60_e020_e280",
+  "current_config_sha256": "cfac416122e156580282a71bb96ea769079979cc14ca5ee46830a2b8aae0458c",
+  "baseline_manifest_sha256": "291873a8e3ff6f7d9177d344cce0ad59855a2195e6a2cdc4335bb9676ec76766",
+  "thresholds_sha256": "5643afb436ffb7d970ddf43b2a0f533eb9463f67052efc0b7bd33be8485a4071",
+  "old_covered_grid_cells": 125561,
+  "new_block_grid_cells": 24321,
+  "overlap_grid_cells": 242,
+  "net_added_grid_cells": 24079,
+  "joint_bounding_shape": [
+    241,
+    720
+  ],
+  "joint_covered_grid_cells": 149640,
+  "joint_uncovered_grid_cells": 23880,
+  "joint_geometry": "north hemisphere full longitude; south hemisphere retains 20..280E only",
+  "existing_monthly_cubes": 40,
+  "existing_monthly_cubes_bytes": 12143110768,
+  "monthly_cube_hashes_rechecked": false,
+  "archive_inventory": {
+    "2026102812": {
+      "manifest_status": "complete",
+      "fields_present": 75,
+      "manifest_sha256": "e80e486bbc2e18475b0bd10c939386acea8ee45132be5ffdd704e874a036fe5b",
+      "all_source_hashes_rechecked": false
+    },
+    "2026102818": {
+      "manifest_status": "complete",
+      "fields_present": 75,
+      "manifest_sha256": "7bce97e07982af4829bed4d7fd2860d746d5925a609b141bb7057054b1098bef",
+      "all_source_hashes_rechecked": false
+    },
+    "2026102900": {
+      "manifest_status": "complete",
+      "fields_present": 75,
+      "manifest_sha256": "82664b8ccad634e0c6442e50b3d73c1bca1d380d698d6d04bd24252702e6f481",
+      "all_source_hashes_rechecked": false
+    },
+    "2026102906": {
+      "manifest_status": "complete",
+      "fields_present": 75,
+      "manifest_sha256": "a0ffe1a07a0e56b7d4deef91cbb5b7270beecd801acb66aa51ae54b73d097712",
+      "all_source_hashes_rechecked": false
+    },
+    "2026112006": {
+      "manifest_status": "complete",
+      "fields_present": 75,
+      "manifest_sha256": "f050ce7d96fda552fefcb1a79aaccb9e68bbe706b532091bf89492c0861379fd",
+      "all_source_hashes_rechecked": false
+    }
+  },
+  "first_lead_decode": {
+    "cycle": "2026112006",
+    "lead_hours": 0,
+    "longitude_traversal_degrees_east_unwrapped": [
+      280,
+      380
+    ],
+    "fields": {
+      "10u": {
+        "shape": [
+          121,
+          201
+        ],
+        "finite_count": 24321,
+        "missing_count": 0,
+        "source_sha256": "86d3231dac3c2e420b08f144d4e4468bd8566073065ffe9dd91f06c2b91156d1",
+        "point_30n_60w": -8.064224243164062,
+        "point_30n_0e": -0.5642242431640625
+      },
+      "10v": {
+        "shape": [
+          121,
+          201
+        ],
+        "finite_count": 24321,
+        "missing_count": 0,
+        "source_sha256": "35791f0fb5236310fbb893e711944cb671591173ce2f34cdbec135501d336ab5",
+        "point_30n_60w": -2.7742156982421875,
+        "point_30n_0e": -3.7429656982421875
+      },
+      "swh": {
+        "shape": [
+          121,
+          201
+        ],
+        "finite_count": 16079,
+        "missing_count": 8242,
+        "source_sha256": "dcbf667d4b05b163a6e071b7b67906e9b4dcf551f1503dd81fdd0d29215b4f7f",
+        "point_30n_60w": 1.8794097304344177,
+        "point_30n_0e": null
+      }
+    }
+  },
+  "disk_free_bytes_snapshot": 107723579392,
+  "NA_track_present": false,
+  "proposed_raw_archive_exists": false
+}

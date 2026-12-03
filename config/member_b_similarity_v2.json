@@ -1,0 +1,184 @@
+{
+  "version": "similarity-v2.0",
+  "catalog_json_sha256": "22e747d8cd8b7554236636d237e7ac195a7f41866a8c470cfedf9d7f1e8a5faa",
+  "development_catalog_ids": [
+    "WWF-2022-2317156ef74d25d2",
+    "WWF-2022-3f5471122408f673",
+    "WWF-2022-60d7a9f15d964c52",
+    "WWF-2024-55667a69b69b1ca7",
+    "WWF-2024-b9cb510de45ae0ca",
+    "WWF-2024-bd1b985a3d4c2cff"
+  ],
+  "development_case_ids": [
+    "BEBINCA202413",
+    "GAEMI202403",
+    "HINNAMNOR202211",
+    "MUIFA202212"
+  ],
+  "development_event_count": 6,
+  "development_case_count": 4,
+  "selection": "development only; associated regional P95 family, final track, uncensored time window, finite positive four features",
+  "candidate_pool": "eligible development catalog events only; holdout events never serve as candidates",
+  "quality_filter_version": "quality-v2.0",
+  "season_definition": "wave peak UTC meteorological season",
+  "sea_area_definition": "exact ordered latitude/longitude grid signature",
+  "distance_definition": "sqrt(sum(weight * ((candidate - query)/development_scale)^2))",
+  "features": {
+    "wind_peak_ms": {
+      "unit": "m/s",
+      "mean": 22.95658032099406,
+      "scale": 5.571057086353331,
+      "scale_method": "sample_standard_deviation_ddof_1",
+      "weight": 0.25
+    },
+    "wave_peak_m": {
+      "unit": "m",
+      "mean": 6.914425492286682,
+      "scale": 3.3173603423136475,
+      "scale_method": "sample_standard_deviation_ddof_1",
+      "weight": 0.25
+    },
+    "sampled_span_hours": {
+      "unit": "h",
+      "mean": 69.0,
+      "scale": 52.44425612018918,
+      "scale_method": "sample_standard_deviation_ddof_1",
+      "weight": 0.25
+    },
+    "maximum_instant_area_km2": {
+      "unit": "km2",
+      "mean": 394047.4574080017,
+      "scale": 465082.58353956667,
+      "scale_method": "sample_standard_deviation_ddof_1",
+      "weight": 0.25
+    }
+  },
+  "area_by_case": {
+    "BAVI202609": {
+      "sea_area_id": "sea-grid-bbfe8d3c05c0cda2",
+      "latitude_min": 20.0,
+      "latitude_max": 34.0,
+      "longitude_min": 118.0,
+      "longitude_max": 132.0,
+      "grid_shape": [
+        29,
+        29
+      ],
+      "grid_degrees": 0.5
+    },
+    "MUIFA202212": {
+      "sea_area_id": "sea-grid-bbfe8d3c05c0cda2",
+      "latitude_min": 20.0,
+      "latitude_max": 34.0,
+      "longitude_min": 118.0,
+      "longitude_max": 132.0,
+      "grid_shape": [
+        29,
+        29
+      ],
+      "grid_degrees": 0.5
+    },
+    "BEBINCA202413": {
+      "sea_area_id": "sea-grid-bbfe8d3c05c0cda2",
+      "latitude_min": 20.0,
+      "latitude_max": 34.0,
+      "longitude_min": 118.0,
+      "longitude_max": 132.0,
+      "grid_shape": [
+        29,
+        29
+      ],
+      "grid_degrees": 0.5
+    },
+    "GAEMI202403": {
+      "sea_area_id": "sea-grid-bbfe8d3c05c0cda2",
+      "latitude_min": 20.0,
+      "latitude_max": 34.0,
+      "longitude_min": 118.0,
+      "longitude_max": 132.0,
+      "grid_shape": [
+        29,
+        29
+      ],
+      "grid_degrees": 0.5
+    },
+    "HINNAMNOR202211": {
+      "sea_area_id": "sea-grid-bbfe8d3c05c0cda2",
+      "latitude_min": 20.0,
+      "latitude_max": 34.0,
+      "longitude_min": 118.0,
+      "longitude_max": 132.0,
+      "grid_shape": [
+        29,
+        29
+      ],
+      "grid_degrees": 0.5
+    },
+    "PULASAN202414": {
+      "sea_area_id": "sea-grid-bbfe8d3c05c0cda2",
+      "latitude_min": 20.0,
+      "latitude_max": 34.0,
+      "longitude_min": 118.0,
+      "longitude_max": 132.0,
+      "grid_shape": [
+        29,
+        29
+      ],
+      "grid_degrees": 0.5
+    },
+    "INFA202106": {
+      "sea_area_id": "sea-grid-bbfe8d3c05c0cda2",
+      "latitude_min": 20.0,
+      "latitude_max": 34.0,
+      "longitude_min": 118.0,
+      "longitude_max": 132.0,
+      "grid_shape": [
+        29,
+        29
+      ],
+      "grid_degrees": 0.5
+    },
+    "NANMADOL202214": {
+      "sea_area_id": "sea-grid-bbfe8d3c05c0cda2",
+      "latitude_min": 20.0,
+      "latitude_max": 34.0,
+      "longitude_min": 118.0,
+      "longitude_max": 132.0,
+      "grid_shape": [
+        29,
+        29
+      ],
+      "grid_degrees": 0.5
+    },
+    "DOKSURI202305": {
+      "sea_area_id": "sea-grid-bbfe8d3c05c0cda2",
+      "latitude_min": 20.0,
+      "latitude_max": 34.0,
+      "longitude_min": 118.0,
+      "longitude_max": 132.0,
+      "grid_shape": [
+        29,
+        29
+      ],
+      "grid_degrees": 0.5
+    },
+    "SHANSHAN202410": {
+      "sea_area_id": "sea-grid-bbfe8d3c05c0cda2",
+      "latitude_min": 20.0,
+      "latitude_max": 34.0,
+      "longitude_min": 118.0,
+      "longitude_max": 132.0,
+      "grid_shape": [
+        29,
+        29
+      ],
+      "grid_degrees": 0.5
+    }
+  },
+  "weight_policy": "equal weights fixed a priori; no validated relevance labels to learn unequal weights",
+  "scale_source": "eligible development events only; no per-query or holdout refit",
+  "similarity_cutoff": null,
+  "cutoff_status": "not_established_insufficient_labeled_development_pairs",
+  "result_label": "nearest archived cases",
+  "not_probability": true
+}

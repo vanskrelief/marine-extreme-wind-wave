@@ -1,0 +1,42 @@
+{
+  "contract_version": "expanded-ocean-support-v1.0.0",
+  "domain_id": "n00_n60_e100_e180",
+  "area_north_west_south_east": [60.0, 100.0, 0.0, 180.0],
+  "grid": {"spacing_degrees": 0.5, "latitude_count": 121, "longitude_count": 161, "latitude_order": "descending", "longitude_order": "ascending", "longitude_convention": "degrees_east_0_to_360", "east_endpoint_included_once": true},
+  "pilot_contract_path": "config/member_a_expanded_forecast_pilot_v1.json",
+  "pilot_manifest_path": "data/processed/forecast/expanded_domain_pilot/n00_n60_e100_e180/v1/manifest.json",
+  "pilot_cycles": ["2026102812", "2026102818", "2026102900", "2026102906"],
+  "ifs": {
+    "source_archive_root": "data/forecast/ecmwf_ifs",
+    "parameters": {"lsm": "oper", "wmb": "wave"},
+    "step_hours": 0,
+    "raw_root": "data/raw/ocean_support/n00_n60_e100_e180/ifs",
+    "processed_root": "data/processed/ocean_support/n00_n60_e100_e180/ifs/v1",
+    "ocean_mask_policy": "retain original land fraction and model bathymetry; wave_bathymetry_valid is finite depth >=0, not a complete ocean/sea-ice classification"
+  },
+  "era5": {
+    "dataset": "reanalysis-era5-single-levels",
+    "static_reference_time_utc": "2001-10-01T00:00:00Z",
+    "static_atmospheric_variables": ["land_sea_mask", "lake_cover"],
+    "wave_reference_variables": ["model_bathymetry"],
+    "historical_ice_variable": "sea_ice_cover",
+    "historical_years": [2001, 2020],
+    "historical_months": [10, 11],
+    "ice_hours_utc": [0],
+    "ice_sampling_note": "daily concentration values for historical October/November; not monthly averages; do not substitute these historical values for 2026 forecast-valid times",
+    "raw_root": "data/raw/ocean_support/n00_n60_e100_e180/era5",
+    "processed_root": "data/processed/ocean_support/n00_n60_e100_e180/era5/v1",
+    "expected_request_count": 42
+  },
+  "audit_root": "outputs/member_A_expanded_ocean_support_20261030",
+  "missing_policy": "retain NaN and unknown; no silent sea-ice concentration substitution, interpolation, extrapolation or filling",
+  "forecast_sea_ice_status": "concentration absent from inspected IFS open-data indexes; ERA5 cannot cover future valid times; unknown",
+  "sea_ice_thickness_policy": "not requested; thickness cannot replace concentration",
+  "production_activation": false,
+  "scope": "ocean support data acquisition only; no historical wind/wave requests, P95 calculation, event publication or production pointer changes",
+  "documentation": [
+    "https://www.ecmwf.int/en/forecasts/datasets/open-data",
+    "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview",
+    "https://confluence.ecmwf.int/pages/viewpage.action?navigatingVersions=true&pageId=235634484"
+  ]
+}

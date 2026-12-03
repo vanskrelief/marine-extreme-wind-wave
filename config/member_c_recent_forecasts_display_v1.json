@@ -1,0 +1,650 @@
+{
+  "schema_version": "member-c-stage3-display-contract-v1.0.0",
+  "status": "verified_release",
+  "scope": "archived_forecasts_through_20261010",
+  "implementation_stage": "contract_only",
+  "source": {
+    "entry": "outputs/member_B_stage3/recent_forecasts/latest.json",
+    "schema_version": "member-b-stage3-handoff-v1.0.0",
+    "run_id": "b4358bffe4946b2b18513768d919d3999bffb0e73bb39b6ac60849cfa6acf012",
+    "manifest_sha256": "5cd0bee235d3579ebed2312f00cf9cacbbb520aad64f343bc1bf1bc921e1917b",
+    "cycles": [
+      "2026092606",
+      "2026092612",
+      "2026092618",
+      "2026092700",
+      "2026092706",
+      "2026092712",
+      "2026092718",
+      "2026092800",
+      "2026092806",
+      "2026092812",
+      "2026092818",
+      "2026092900",
+      "2026092906",
+      "2026092912",
+      "2026092918",
+      "2026093000",
+      "2026093006",
+      "2026093012",
+      "2026093018",
+      "2026100100",
+      "2026100106",
+      "2026100112",
+      "2026100118",
+      "2026100200",
+      "2026100206",
+      "2026100212",
+      "2026100218",
+      "2026100300",
+      "2026100306",
+      "2026100312",
+      "2026100318",
+      "2026100400",
+      "2026100406",
+      "2026100412",
+      "2026100418",
+      "2026100500",
+      "2026100506",
+      "2026100512",
+      "2026100518",
+      "2026100600",
+      "2026100606",
+      "2026100612",
+      "2026100618",
+      "2026100700",
+      "2026100706",
+      "2026100712",
+      "2026100718",
+      "2026100800",
+      "2026100806",
+      "2026100812",
+      "2026100818",
+      "2026100900",
+      "2026100906",
+      "2026100912",
+      "2026100918",
+      "2026101000",
+      "2026101006",
+      "2026101012",
+      "2026101018"
+    ],
+    "on_version_change": "stop_and_revalidate_contract_before_adopting",
+    "reader": "src.member_b.stage3_handoff_reader.Handoff"
+  },
+  "pages": [
+    {
+      "id": "history",
+      "label": "历史分析",
+      "source": "existing_stage2_v2",
+      "policy": "preserve_existing_entry_and_results"
+    },
+    {
+      "id": "forecast",
+      "label": "预报事件",
+      "sections": [
+        "events",
+        "matching",
+        "revisions"
+      ],
+      "views": [
+        "事件概览",
+        "单轮地图与曲线",
+        "跨轮演变",
+        "质量与证据"
+      ]
+    },
+    {
+      "id": "targets",
+      "label": "目标影响",
+      "sections": [
+        "point",
+        "area"
+      ],
+      "views": [
+        "演示点",
+        "演示作业区",
+        "规则与证据"
+      ]
+    },
+    {
+      "id": "review",
+      "label": "审核与简报",
+      "sections": [
+        "matching"
+      ],
+      "views": [
+        "复核队列",
+        "人工记录",
+        "简报草稿"
+      ]
+    }
+  ],
+  "display": {
+    "banner": "归档预报分析 · 59 个起报版本 · 截至 2026-10-10 18:00 UTC · 演示目标与规则",
+    "timezone": "UTC",
+    "time_format": "YYYY-MM-DD HH:mm UTC",
+    "time_axes": [
+      "cycle_id",
+      "valid_time"
+    ],
+    "missing_selected_time": "show_unavailable_without_silent_time_shift",
+    "latest_label": "所选回放集的最新轮",
+    "null_label": "信息不足／不可用（附原状态或原因）",
+    "unknown_enum": "保留原码并提示未映射状态，不当作正常或零",
+    "precision": {
+      "wind_ms": 2,
+      "hs_m": 2,
+      "area_km2": 2,
+      "distance_km": 2,
+      "fraction_percent": 2,
+      "score": 4,
+      "hours": 1,
+      "coordinate_deg": 3
+    },
+    "precision_policy": "display_only_keep_full_source_precision_in_evidence",
+    "fraction_policy": "fraction_times_100_for_display_only_show_denominator",
+    "comparison_delta": "new_minus_old; positive_peak_time_shift_means_later",
+    "window_policy": "pair-specific common window; recent up-to-four-member trend window; each window explicitly labelled",
+    "interval_policy": "read_B_half_open_left_sample_windows; final_sample_does_not_extend_horizon",
+    "cache_key_fields": [
+      "handoff_run_id",
+      "manifest_sha256",
+      "section_run_id",
+      "cycle_id",
+      "event_version_id",
+      "valid_time",
+      "variable",
+      "comparison_window"
+    ],
+    "identity_policy": "storm_id != event_version_id != forecast_family_id; join family_mapping by event_version_id; preserve mapping_version",
+    "missing_month_policy": "retain_physical_fields_and_activity_results; climate_analysis_unavailable; never_use_adjacent_month"
+  },
+  "state_labels": {
+    "activity": {
+      "triggered": "按演示规则触发限制",
+      "not_triggered": "未触发所配置限制",
+      "insufficient_information": "信息不足"
+    },
+    "association": {
+      "unknown": "台风关联信息不足",
+      "associated": "满足已冻结的时空关联规则（事后关联）"
+    },
+    "stability": {
+      "information_insufficient": "稳定性信息不足",
+      "not_stable": "尚未稳定",
+      "stable": "满足试行一致性门槛",
+      "stable_on_observed_support": "满足试行一致性门槛"
+    },
+    "matching": {
+      "primary_proposed": "自动提出的主匹配",
+      "continuation_candidate": "延续候选",
+      "seeded_without_accepted_predecessor": "家族起点（无已接受前驱）"
+    },
+    "quality": {
+      "spatial_boundary_touched": "触及研究域边界",
+      "analysis_boundary_touched": "触及可分析域边界",
+      "incomplete_exact_track_coverage": "路径精确时次覆盖不足",
+      "left_time_censored": "左侧时间截断",
+      "right_time_censored": "右侧时间截断",
+      "partial_threshold_coverage": "阈值仅部分覆盖"
+    },
+    "evidence": {
+      "bundled": "证据已随包提供",
+      "external_archive_required": "需外部原始档案，未随包提供"
+    }
+  },
+  "read_only_policy": {
+    "allowed": [
+      "filter",
+      "sort",
+      "join_published_identity_mapping",
+      "format",
+      "plot_published_series",
+      "overlay_published_geometries",
+      "read_verified_netcdf_slice"
+    ],
+    "forbidden": [
+      "recompute_peaks",
+      "recompute_matches",
+      "recompute_iou",
+      "recompute_stability",
+      "recompute_activity_states_or_windows",
+      "recompute_percentiles",
+      "interpolate_missing_data",
+      "rewrite_B_artifacts",
+      "derive_unpublished_difference_geometry"
+    ],
+    "arbitrary_targets_and_rules": "disabled_until_new_B_result_is_published",
+    "review_policy": "separate_append_only_records; empty_queue_is_not_approval; no_approval_inheritance_across_result_versions",
+    "review_required_fields": [
+      "review_id",
+      "reviewer",
+      "reviewed_at",
+      "decision",
+      "comment",
+      "handoff_run_id",
+      "subject_type",
+      "subject_id",
+      "section_run_id",
+      "supersedes_review_id"
+    ],
+    "brief_numeric_reference": [
+      "handoff_run_id",
+      "entry_key",
+      "bundle_path",
+      "sha256",
+      "json_pointer_or_netcdf_locator",
+      "units"
+    ],
+    "evidence_policy": "resolve_with_owner; preserve_evidence_id_when_present; never_invent_missing_ids; do_not_silently_read_external_archive",
+    "prohibited_claims": [
+      "实时运行已复现",
+      "匹配分数是概率",
+      "稳定性是准确率",
+      "未触发等于可以作业",
+      "同家族等于每轮台风关联均确认",
+      "采样跨度等于完整生命周期"
+    ]
+  },
+  "capability_gaps": [
+    {
+      "id": "classified_difference_map",
+      "status": "requires_B_additional_artifact",
+      "available": "published_old_new_contours_and_numeric_area_differences",
+      "fallback": "overlay_old_new_contours_with_common_window_label; no_added_removed_common_classification"
+    },
+    {
+      "id": "live_latest_attempt_and_staleness",
+      "status": "outside_frozen_replay",
+      "fallback": "show_selected_replay_latest_cycle; no_claim_about_live_archive"
+    },
+    {
+      "id": "forecast_historical_percentile_and_similarity",
+      "status": "not_published_in_B_stage3",
+      "fallback": "show_unavailable; historical_page_remains_separate"
+    },
+    {
+      "id": "arbitrary_target_or_rule_edit",
+      "status": "requires_new_B_analysis",
+      "fallback": "display_only_frozen_demo_targets_and_rules"
+    }
+  ],
+  "bindings": [
+    {
+      "id": "cycle",
+      "label": "起报轮次",
+      "entry": "events/cycle_catalog.json",
+      "pointer": "/*/cycle_id",
+      "unit": "id",
+      "allow_empty": true
+    },
+    {
+      "id": "source",
+      "label": "预报来源",
+      "entry": "events/cycle_catalog.json",
+      "pointer": "/*/source_id",
+      "unit": "id",
+      "allow_empty": true
+    },
+    {
+      "id": "init",
+      "label": "起报时间",
+      "entry": "events/cycles/{cycle}/input_context.json",
+      "pointer": "/input_record/init_time_utc",
+      "unit": "UTC"
+    },
+    {
+      "id": "valid_start",
+      "label": "预报覆盖开始",
+      "entry": "events/cycles/{cycle}/input_context.json",
+      "pointer": "/input_record/valid_time_start_utc",
+      "unit": "UTC"
+    },
+    {
+      "id": "valid_end",
+      "label": "预报覆盖结束",
+      "entry": "events/cycles/{cycle}/input_context.json",
+      "pointer": "/input_record/valid_time_end_utc",
+      "unit": "UTC"
+    },
+    {
+      "id": "ready",
+      "label": "本地资料就绪时间",
+      "entry": "events/cycles/{cycle}/input_context.json",
+      "pointer": "/input_record/ready_at_utc",
+      "unit": "UTC"
+    },
+    {
+      "id": "published",
+      "label": "官方发布时间",
+      "entry": "events/cycles/{cycle}/input_context.json",
+      "pointer": "/input_record/provider_published_at_utc",
+      "unit": "UTC",
+      "nullable": true
+    },
+    {
+      "id": "published_status",
+      "label": "发布时间证据状态",
+      "entry": "events/cycles/{cycle}/input_context.json",
+      "pointer": "/input_record/provider_published_status",
+      "unit": "status"
+    },
+    {
+      "id": "coverage",
+      "label": "逐时气候可分析状态",
+      "entry": "events/cycles/{cycle}/input_context.json",
+      "pointer": "/coverage_by_time/*/analysis_status",
+      "unit": "status",
+      "allow_empty": true
+    },
+    {
+      "id": "event_id",
+      "label": "事件版本",
+      "entry": "events/cycles/{cycle}/events.json",
+      "pointer": "/*/event_version_id",
+      "unit": "id",
+      "allow_empty": true
+    },
+    {
+      "id": "event_start",
+      "label": "事件采样开始",
+      "entry": "events/cycles/{cycle}/events.json",
+      "pointer": "/*/start_utc",
+      "unit": "UTC",
+      "allow_empty": true
+    },
+    {
+      "id": "event_end",
+      "label": "事件采样结束",
+      "entry": "events/cycles/{cycle}/events.json",
+      "pointer": "/*/end_utc",
+      "unit": "UTC",
+      "allow_empty": true
+    },
+    {
+      "id": "event_span",
+      "label": "事件采样跨度",
+      "entry": "events/cycles/{cycle}/events.json",
+      "pointer": "/*/sampled_span_hours",
+      "unit": "h",
+      "allow_empty": true
+    },
+    {
+      "id": "wind_peak",
+      "label": "事件风峰",
+      "entry": "events/cycles/{cycle}/events.json",
+      "pointer": "/*/wind_peak",
+      "unit": "m/s",
+      "note": "保留独立峰时、位置、并列峰值和证据",
+      "allow_empty": true
+    },
+    {
+      "id": "wave_peak",
+      "label": "事件浪峰",
+      "entry": "events/cycles/{cycle}/events.json",
+      "pointer": "/*/wave_peak",
+      "unit": "m",
+      "note": "保留独立峰时、位置、并列峰值和证据",
+      "allow_empty": true
+    },
+    {
+      "id": "event_area",
+      "label": "最大瞬时事件面积",
+      "entry": "events/cycles/{cycle}/events.json",
+      "pointer": "/*/maximum_instant_area_km2",
+      "unit": "km2",
+      "allow_empty": true
+    },
+    {
+      "id": "association",
+      "label": "台风关联",
+      "entry": "events/cycles/{cycle}/events.json",
+      "pointer": "/*/association_status",
+      "unit": "status",
+      "allow_empty": true
+    },
+    {
+      "id": "quality",
+      "label": "事件质量标记",
+      "entry": "events/cycles/{cycle}/events.json",
+      "pointer": "/*/quality_flags",
+      "unit": "status[]",
+      "allow_empty": true
+    },
+    {
+      "id": "family",
+      "label": "跨轮身份映射",
+      "entry": "matching/family_mapping.json",
+      "pointer": "/members/*",
+      "unit": "record",
+      "allow_empty": true
+    },
+    {
+      "id": "match",
+      "label": "匹配依据",
+      "entry": "matching/matches.json",
+      "pointer": "/*/edges/*",
+      "unit": "record",
+      "note": "自动接受延续与人工审核是两个状态",
+      "allow_empty": true
+    },
+    {
+      "id": "adjacent_window",
+      "label": "相邻轮共同窗口",
+      "entry": "revisions/adjacent_revisions.json",
+      "pointer": "/*/window",
+      "unit": "record",
+      "allow_empty": true
+    },
+    {
+      "id": "revision",
+      "label": "共同窗口修订",
+      "entry": "revisions/adjacent_revisions.json",
+      "pointer": "/*/revision",
+      "unit": "record",
+      "note": "新增/移除面积采样和不是单时刻面积或面积小时",
+      "allow_empty": true
+    },
+    {
+      "id": "fixed_window",
+      "label": "固定四轮共同窗口",
+      "entry": "revisions/fixed_window_trends.json",
+      "pointer": "/*/window",
+      "unit": "record",
+      "allow_empty": true
+    },
+    {
+      "id": "trend",
+      "label": "固定窗口逐轮统计",
+      "entry": "revisions/fixed_window_trends.json",
+      "pointer": "/*/cycles/*",
+      "unit": "record",
+      "allow_empty": true
+    },
+    {
+      "id": "stability",
+      "label": "三轮稳定性",
+      "entry": "revisions/fixed_window_trends.json",
+      "pointer": "/*/rolling_three_cycle_stability/*/assessment",
+      "unit": "record",
+      "allow_empty": true
+    },
+    {
+      "id": "point_values",
+      "label": "点位物理量与状态",
+      "entry": "point/point_samples.json",
+      "pointer": "/*",
+      "unit": "record",
+      "allow_empty": true
+    },
+    {
+      "id": "point_windows",
+      "label": "点位时窗",
+      "entry": "point/point_windows.json",
+      "pointer": "/*",
+      "unit": "record",
+      "note": "按cycle_id和scope选择，不合并全轮与共同窗口",
+      "allow_empty": true
+    },
+    {
+      "id": "point_window_changes",
+      "label": "点位时窗修订",
+      "entry": "point/window_revisions.json",
+      "pointer": "",
+      "unit": "record"
+    },
+    {
+      "id": "point_target",
+      "label": "演示点几何",
+      "entry": "point/target.json",
+      "pointer": "",
+      "unit": "GeoJSON"
+    },
+    {
+      "id": "point_rule",
+      "label": "点位演示规则",
+      "entry": "point/parameters.json",
+      "pointer": "",
+      "unit": "record"
+    },
+    {
+      "id": "area_state",
+      "label": "区域状态",
+      "entry": "area/area_samples.json",
+      "pointer": "/*/state",
+      "unit": "status",
+      "allow_empty": true
+    },
+    {
+      "id": "area_exceedance",
+      "label": "超限面积占比",
+      "entry": "area/area_samples.json",
+      "pointer": "/*/exceedance_fraction",
+      "unit": "fraction",
+      "note": "分母为rule_decidable_area_km2",
+      "allow_empty": true
+    },
+    {
+      "id": "area_coverage",
+      "label": "规则可判定覆盖率",
+      "entry": "area/area_samples.json",
+      "pointer": "/*/coverage_fraction",
+      "unit": "fraction",
+      "note": "分母为represented_area_km2",
+      "allow_empty": true
+    },
+    {
+      "id": "area_bounds",
+      "label": "占总代表面积触发比例上下界",
+      "entry": "area/area_samples.json",
+      "pointer": "/*/triggered_fraction_bounds",
+      "unit": "fraction[2]",
+      "allow_empty": true
+    },
+    {
+      "id": "area_windows",
+      "label": "区域时窗",
+      "entry": "area/area_windows.json",
+      "pointer": "/*",
+      "unit": "record",
+      "allow_empty": true
+    },
+    {
+      "id": "area_window_changes",
+      "label": "区域时窗修订",
+      "entry": "area/window_revisions.json",
+      "pointer": "",
+      "unit": "record"
+    },
+    {
+      "id": "area_grid",
+      "label": "区域代表格网",
+      "entry": "area/representative_grid.json",
+      "pointer": "/cells/*",
+      "unit": "record",
+      "allow_empty": true
+    },
+    {
+      "id": "area_target",
+      "label": "演示区几何",
+      "entry": "area/target.json",
+      "pointer": "",
+      "unit": "GeoJSON"
+    },
+    {
+      "id": "area_rule",
+      "label": "区域演示规则",
+      "entry": "area/parameters.json",
+      "pointer": "",
+      "unit": "record"
+    },
+    {
+      "id": "area_cells",
+      "label": "逐格证据",
+      "entry": "area/area_cells.json",
+      "pointer": "/*",
+      "unit": "record",
+      "allow_empty": true
+    },
+    {
+      "id": "review_matching",
+      "label": "跨轮复核队列",
+      "entry": "matching/review_queue.json",
+      "pointer": "",
+      "unit": "record[]"
+    },
+    {
+      "id": "review_cycle",
+      "label": "单轮复核队列",
+      "entry": "events/cycles/{cycle}/review_queue.json",
+      "pointer": "",
+      "unit": "record[]"
+    }
+  ],
+  "netcdf_bindings": [
+    {
+      "entry": "events/cycles/{cycle}/event_masks.nc",
+      "dimensions": {
+        "valid_time": 25,
+        "latitude": 29,
+        "longitude": 29
+      },
+      "variables": [
+        "u10_speed",
+        "hs",
+        "wind_valid",
+        "wave_valid",
+        "joint_valid",
+        "analysis_valid",
+        "wind_threshold_ms",
+        "hs_threshold_m",
+        "event_number",
+        "lead_hours",
+        "init_time",
+        "valid_time"
+      ]
+    },
+    {
+      "entry": "revisions/fixed_window_masks.nc",
+      "dimensions": {
+        "valid_time": 19,
+        "latitude": 29,
+        "longitude": 29
+      },
+      "variables": [
+        "common_analysis_valid",
+        "valid_time"
+      ]
+    }
+  ],
+  "geometry_bindings": [
+    {
+      "entry": "events/cycles/{cycle}/objects.geojson",
+      "required_properties": [
+        "event_version_id"
+      ]
+    }
+  ],
+  "next_step": "implement_C_read_only_reader; no_UI_or_review_store_implemented_in_step1"
+}

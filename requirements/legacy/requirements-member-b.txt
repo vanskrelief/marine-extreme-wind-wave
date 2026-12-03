@@ -1,0 +1,2 @@
+-r requirements-wind.lock.txt
+shapely==2.1.2

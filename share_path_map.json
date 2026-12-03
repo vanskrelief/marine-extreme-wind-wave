@@ -1,0 +1,22 @@
+{
+  "sha256:3d4232a70a3476bb79972eff2e4b912da65c75ff024ed5f52b53f44abd22dc4e": "data/processed/era5/candidate_cases/stage2_v2/BEBINCA202413/track_at_era5_times.csv",
+  "sha256:3fb8b03a9d06db13a870098b9f99158e304e066b74e855babfb0d4a070e57160": "data/processed/era5/candidate_cases/BAVI202609/case_cube.nc",
+  "sha256:4ff939082db64b9e63ae23a3ace76117d49ebd39d005ed70a9c32b7b7d002d9e": "data/processed/era5/candidate_cases/stage2_v2/SHANSHAN202410/case_cube.nc",
+  "sha256:565fb0b076c02ef7226d242862d756726ba27b6d85df69fb15a86cc360e30f85": "data/processed/era5/candidate_cases/MUIFA202212/track_at_era5_times.csv",
+  "sha256:572cd0f6d92bcdf9fd9eecdc3b8f79eedbdd8b5a2f63162449c610acb0927b0a": "data/processed/era5/candidate_cases/stage2_v2/PULASAN202414/case_cube.nc",
+  "sha256:59f4d6a1ca2d017e356d537b21038bd5df95d6ce2001d2a1bd1686ed2840932d": "data/processed/era5/candidate_cases/stage2_v2/GAEMI202403/track_at_era5_times.csv",
+  "sha256:65b9f4d6edbb996302f254d3e699b1195fe42a6e1db3c64aa733b90de3d34140": "data/processed/era5/candidate_cases/stage2_v2/NANMADOL202214/track_at_era5_times.csv",
+  "sha256:68c4889735bc6e70685081d0189ca9d21f6500730e07801a51120aa8091273b7": "data/processed/era5/candidate_cases/stage2_v2/INFA202106/case_cube.nc",
+  "sha256:6a2e8b63f682bf8551d9f1cde67fa4a5efe663649af4d67939536726dbe2aee3": "data/processed/era5/candidate_cases/stage2_v2/INFA202106/track_at_era5_times.csv",
+  "sha256:7bcf00dadc340add60dd3b2ff6b7308762a079577cc6aea371339ee711a4fb29": "data/processed/era5/candidate_cases/stage2_v2/PULASAN202414/track_at_era5_times.csv",
+  "sha256:7e0c19ed52e3c2d4eb9d231371cb420887966330df408dae105bd31645b08a87": "data/processed/era5/candidate_cases/BAVI202609/track_at_era5_times.csv",
+  "sha256:a5c27d90871b689eda1327da1e40e719419ce9f99aae892c4f91b60519cfb84a": "data/processed/era5/candidate_cases/stage2_v2/HINNAMNOR202211/track_at_era5_times.csv",
+  "sha256:a6d0b93bae583b4a816ee20f33bca3bbf8d610856a7fcf595304fcb061f3de2d": "data/processed/era5/candidate_cases/stage2_v2/SHANSHAN202410/track_at_era5_times.csv",
+  "sha256:b928515bdb8daf9424b30d6f3c8deff33c6bed38f94d26c1663b4af990112153": "data/processed/era5/candidate_cases/stage2_v2/DOKSURI202305/case_cube.nc",
+  "sha256:bc6df6973b39488bf4714d5aac4f408da55f4d307d9f3221777732db4c84082e": "data/processed/era5/candidate_cases/stage2_v2/DOKSURI202305/track_at_era5_times.csv",
+  "sha256:cc88b842a82443650623d0f48fddd6630a3270c4c9eca9ef0c77b903feebfb45": "data/processed/era5/candidate_cases/stage2_v2/NANMADOL202214/case_cube.nc",
+  "sha256:d9a0b39d4882771d28302b6d56c950a00e1ebaebd073f97778ad10d8783a7bd5": "data/processed/era5/candidate_cases/stage2_v2/HINNAMNOR202211/case_cube.nc",
+  "sha256:e318ff79b8d1066d12a9cbcbb7375c549e8a95091febc2771f75a6192a3bfa5f": "data/processed/era5/candidate_cases/stage2_v2/GAEMI202403/case_cube.nc",
+  "sha256:f2530c1a24ed5cad155222773e0b9b515fa48dcdf7c894324cf8d2271fa6ba92": "data/processed/era5/candidate_cases/MUIFA202212/case_cube.nc",
+  "sha256:f8aebd389f6391e0f6ebf8ee418fb08188be85709078d12d34298de3291916cd": "data/processed/era5/candidate_cases/stage2_v2/BEBINCA202413/case_cube.nc"
+}

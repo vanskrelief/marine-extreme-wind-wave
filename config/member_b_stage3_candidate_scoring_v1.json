@@ -1,0 +1,30 @@
+{
+  "version": "candidate-score-v1.0.0",
+  "status": "frozen_engineering_trial_not_scientifically_calibrated",
+  "old_cycle_id": "2026092606",
+  "new_cycle_id": "2026092612",
+  "source_batch_ref": {
+    "path": "outputs/member_B_stage3/step4/releases/3fafda37f69b427818c015797839af1223c83f1c4a9cfa48e05f5839559dcd7d/manifest.json",
+    "sha256": "085c978b64179a6da0e2081acada0cf9272d5e20760f5be0d589397900640dab"
+  },
+  "minimum_common_samples": 3,
+  "minimum_coactive_samples": 3,
+  "minimum_global_support_fraction": 0.8,
+  "minimum_each_event_support_fraction": 0.8,
+  "minimum_temporal_iou": 0.2,
+  "spatial_gate": {
+    "minimum_spacetime_iou": 0.1,
+    "maximum_mean_centroid_distance_km": 200.0,
+    "logic": "OR"
+  },
+  "score_weights": {
+    "spacetime_iou": 0.6,
+    "centroid_similarity": 0.25,
+    "temporal_iou": 0.15
+  },
+  "centroid_distance_scale_km": 200.0,
+  "time_weighting": "uniform 3h sampled instants; no extra terminal interval",
+  "known_storm_conflict": "reject only when both associated storm_ids are known and unequal",
+  "final_matching_performed": false,
+  "parameter_basis": "explainable initial engineering rule; no optimization on this pair; assess sensitivity before final assignment"
+}

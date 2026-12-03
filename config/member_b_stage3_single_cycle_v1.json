@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "scope": "step3_single_cycle_only",
+  "cycle_id": "2026092606",
+  "contract_ref": {
+    "path": "config/member_b_stage3_contract_v1.json",
+    "sha256": "e7d5753aed8abbb7fdfe8c5c1021ec75766cb449128f2844305fb6857e6d7040"
+  },
+  "adapter_manifest_ref": {
+    "path": "outputs/member_B_stage3/step2/releases/e9a90f395844b58d6d809cf44271b61eabd2f31619f756f2d1e33117acfdf972/manifest.json",
+    "sha256": "2bcfb551115447e56f68168cf396da51b45c673527cd175b647bf6cd99b73091"
+  },
+  "replay_mode": "retrospective_four_cycle_comparison",
+  "selection_reason": "first cycle of frozen A replay; no event-dependent selection"
+}

@@ -1,0 +1,115 @@
+{
+  "version": "stage2-v2-batch",
+  "status": "frozen_rule_no_holdout_tuning",
+  "delivery_catalog": "data/processed/era5/candidate_cases/stage2_v2/delivery_catalog_v2.json",
+  "delivery_catalog_sha256": "58089b610fab7f9dc8d8994e0d1a731f4cf3521b812faa3934be18cf532a264a",
+  "rule_version": "0.1",
+  "algorithm_version": "0.3.0",
+  "old_handoff_sha256": "a0f8552735448251d2929cf2bc5e60975bf6e3ab641dc185d8d230a51861e288",
+  "cases": [
+    {
+      "case_id": "BAVI202609",
+      "role": "development",
+      "source_version": "v1_reused",
+      "run_directory": "outputs/member_B_stage2/BAVI202609/climatology_p95/b-18f6f8aca2e1924022b20a65",
+      "run_id": "b-18f6f8aca2e1924022b20a65",
+      "baseline_id": "era5clim-2001_2020-3h-0p5-calendar_month-m07-v1-r01"
+    },
+    {
+      "case_id": "MUIFA202212",
+      "role": "development",
+      "source_version": "v1_reused",
+      "run_directory": "outputs/member_B_stage2/MUIFA202212/climatology_p95/b-9a16f7f989abd62e57a1d108",
+      "run_id": "b-9a16f7f989abd62e57a1d108",
+      "baseline_id": "era5clim-2001_2020-3h-0p5-calendar_month-m09-v1-r01"
+    },
+    {
+      "case_id": "BEBINCA202413",
+      "role": "development",
+      "source_version": "v2",
+      "config": "config/member_b_stage2_v2/BEBINCA202413_p95.json",
+      "config_sha256": "b170fd0fadb33d68995e39550383e8a8140e1603598fb720ea9e4e3d3ac6dc15",
+      "baseline": "data/processed/era5/climatology_2001_2020/baselines/era5clim-2001_2020-3h-0p5-calendar_month-m09-v1-r01/thresholds.nc",
+      "baseline_sha256": "415fad669d8aa4605879079dc569f7a523405b60a9a10da4234e9a47b9482287",
+      "baseline_id": "era5clim-2001_2020-3h-0p5-calendar_month-m09-v1-r01",
+      "output_root": "outputs/member_B_stage2_v2/runs/BEBINCA202413/climatology_p95"
+    },
+    {
+      "case_id": "GAEMI202403",
+      "role": "development",
+      "source_version": "v2",
+      "config": "config/member_b_stage2_v2/GAEMI202403_p95.json",
+      "config_sha256": "1f2cbe6a1325807996ec870a61430f4d00e955f9204714b3963f64633356dd80",
+      "baseline": "data/processed/era5/climatology_2001_2020/baselines/era5clim-2001_2020-3h-0p5-calendar_month-m07-v1-r01/thresholds.nc",
+      "baseline_sha256": "fa562de2bb26cd85ee8850b0b36bf1aa156284022b1284bdbd29d75ebd899956",
+      "baseline_id": "era5clim-2001_2020-3h-0p5-calendar_month-m07-v1-r01",
+      "output_root": "outputs/member_B_stage2_v2/runs/GAEMI202403/climatology_p95"
+    },
+    {
+      "case_id": "HINNAMNOR202211",
+      "role": "development",
+      "source_version": "v2",
+      "config": "config/member_b_stage2_v2/HINNAMNOR202211_p95.json",
+      "config_sha256": "a7abe99fd451bea58a730f0ccbba3596b04be0aca44b3c725c39eda127d4d640",
+      "baseline": "data/processed/era5/climatology_2001_2020/baselines/era5clim-2001_2020-3h-0p5-calendar_month-m08_m09-v1-r01/thresholds.nc",
+      "baseline_sha256": "47613bc38d2ca67a789c2d9a88bfa41980b543306ee38ce0dc12a4f4b32e1bb7",
+      "baseline_id": "era5clim-2001_2020-3h-0p5-calendar_month-m08_m09-v1-r01",
+      "output_root": "outputs/member_B_stage2_v2/runs/HINNAMNOR202211/climatology_p95"
+    },
+    {
+      "case_id": "PULASAN202414",
+      "role": "development",
+      "source_version": "v2",
+      "config": "config/member_b_stage2_v2/PULASAN202414_p95.json",
+      "config_sha256": "020de5f3b5fe90bdd46ad9c16fd8d3d7613cd22ff5423798d3c638c0baf3627c",
+      "baseline": "data/processed/era5/climatology_2001_2020/baselines/era5clim-2001_2020-3h-0p5-calendar_month-m09-v1-r01/thresholds.nc",
+      "baseline_sha256": "415fad669d8aa4605879079dc569f7a523405b60a9a10da4234e9a47b9482287",
+      "baseline_id": "era5clim-2001_2020-3h-0p5-calendar_month-m09-v1-r01",
+      "output_root": "outputs/member_B_stage2_v2/runs/PULASAN202414/climatology_p95"
+    },
+    {
+      "case_id": "INFA202106",
+      "role": "holdout",
+      "source_version": "v2",
+      "config": "config/member_b_stage2_v2/INFA202106_p95.json",
+      "config_sha256": "c334d3d991a13652ed27af070b34accc427cb860953dfe70ab43896bff2eb71b",
+      "baseline": "data/processed/era5/climatology_2001_2020/baselines/era5clim-2001_2020-3h-0p5-calendar_month-m07-v1-r01/thresholds.nc",
+      "baseline_sha256": "fa562de2bb26cd85ee8850b0b36bf1aa156284022b1284bdbd29d75ebd899956",
+      "baseline_id": "era5clim-2001_2020-3h-0p5-calendar_month-m07-v1-r01",
+      "output_root": "outputs/member_B_stage2_v2/runs/INFA202106/climatology_p95"
+    },
+    {
+      "case_id": "NANMADOL202214",
+      "role": "holdout",
+      "source_version": "v2",
+      "config": "config/member_b_stage2_v2/NANMADOL202214_p95.json",
+      "config_sha256": "2d6a58e242fd35e0a792c972f16e646f038395b90b00da774521ac1a63173a8a",
+      "baseline": "data/processed/era5/climatology_2001_2020/baselines/era5clim-2001_2020-3h-0p5-calendar_month-m09-v1-r01/thresholds.nc",
+      "baseline_sha256": "415fad669d8aa4605879079dc569f7a523405b60a9a10da4234e9a47b9482287",
+      "baseline_id": "era5clim-2001_2020-3h-0p5-calendar_month-m09-v1-r01",
+      "output_root": "outputs/member_B_stage2_v2/runs/NANMADOL202214/climatology_p95"
+    },
+    {
+      "case_id": "DOKSURI202305",
+      "role": "holdout",
+      "source_version": "v2",
+      "config": "config/member_b_stage2_v2/DOKSURI202305_p95.json",
+      "config_sha256": "028cedb2c0d098784be2e762f302e9f7bca0424b9df4f9507ecd523e386f27f2",
+      "baseline": "data/processed/era5/climatology_2001_2020/baselines/era5clim-2001_2020-3h-0p5-calendar_month-m07-v1-r01/thresholds.nc",
+      "baseline_sha256": "fa562de2bb26cd85ee8850b0b36bf1aa156284022b1284bdbd29d75ebd899956",
+      "baseline_id": "era5clim-2001_2020-3h-0p5-calendar_month-m07-v1-r01",
+      "output_root": "outputs/member_B_stage2_v2/runs/DOKSURI202305/climatology_p95"
+    },
+    {
+      "case_id": "SHANSHAN202410",
+      "role": "holdout",
+      "source_version": "v2",
+      "config": "config/member_b_stage2_v2/SHANSHAN202410_p95.json",
+      "config_sha256": "42f468af8e8a28d2feeb4108966eb19868e48e0610721d205bb414abd2e8b755",
+      "baseline": "data/processed/era5/climatology_2001_2020/baselines/era5clim-2001_2020-3h-0p5-calendar_month-m08-v1-r01/thresholds.nc",
+      "baseline_sha256": "461d3692eef42c296fedae878c9c4aa4fa192e346131e35bd9d49fa5a4165494",
+      "baseline_id": "era5clim-2001_2020-3h-0p5-calendar_month-m08-v1-r01",
+      "output_root": "outputs/member_B_stage2_v2/runs/SHANSHAN202410/climatology_p95"
+    }
+  ]
+}

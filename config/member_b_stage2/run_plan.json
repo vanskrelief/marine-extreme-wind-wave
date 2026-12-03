@@ -1,0 +1,39 @@
+{
+  "catalog": "data/processed/era5/candidate_cases/delivery_catalog.json",
+  "catalog_sha256": "b2389aa54eaab3253bdfc98c3e2d897f8d04c7a9f45dd17ba6ff60c943799429",
+  "rules_template": "config/event_rules_v0.1.json",
+  "rules_template_sha256": "741cf0c249ed5217cddfcd188d7687fc728fdf3add24599bd99cc89735df7590",
+  "comparison_point": {
+    "latitude": 27.0,
+    "longitude": 125.0
+  },
+  "runs": [
+    {
+      "case_id": "BAVI202609",
+      "mode": "climatology_p95",
+      "config": "config/member_b_stage2/BAVI202609_p95.json",
+      "baseline": "data/processed/era5/climatology_2001_2020/baselines/era5clim-2001_2020-3h-0p5-calendar_month-m07-v1-r01/thresholds.nc",
+      "baseline_id": "era5clim-2001_2020-3h-0p5-calendar_month-m07-v1-r01"
+    },
+    {
+      "case_id": "BAVI202609",
+      "mode": "experimental_absolute",
+      "config": "config/member_b_stage2/BAVI202609_absolute.json",
+      "baseline": null
+    },
+    {
+      "case_id": "MUIFA202212",
+      "mode": "climatology_p95",
+      "config": "config/member_b_stage2/MUIFA202212_p95.json",
+      "baseline": "data/processed/era5/climatology_2001_2020/baselines/era5clim-2001_2020-3h-0p5-calendar_month-m09-v1-r01/thresholds.nc",
+      "baseline_id": "era5clim-2001_2020-3h-0p5-calendar_month-m09-v1-r01"
+    },
+    {
+      "case_id": "BEBINCA202413",
+      "mode": "climatology_p95",
+      "config": "config/member_b_stage2/BEBINCA202413_p95.json",
+      "baseline": "data/processed/era5/climatology_2001_2020/baselines/era5clim-2001_2020-3h-0p5-calendar_month-m09-v1-r01/thresholds.nc",
+      "baseline_id": "era5clim-2001_2020-3h-0p5-calendar_month-m09-v1-r01"
+    }
+  ]
+}

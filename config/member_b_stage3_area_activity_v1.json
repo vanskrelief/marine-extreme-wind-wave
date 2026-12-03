@@ -1,0 +1,16 @@
+{
+  "rule_id": "demo_area_wind_or_wave",
+  "rule_version": "1.0.0",
+  "confirmation_status": "demo_only_not_real_operation",
+  "source_document": "project engineering demonstration; no operational standard claimed",
+  "cell_rule_ref": {"path": "config/member_b_stage3_point_activity_v1.json", "sha256": "410906aefabefef503acba9b49e83e4c9cc3ca87df9b77c2f69bf9b1fffde898"},
+  "target_id": "surigae_demo_area_202626_v1",
+  "target_version": "1.0",
+  "minimum_rule_decidable_coverage": 0.8,
+  "minimum_triggered_fraction_of_represented_area": 0.25,
+  "regional_logic": "coverage gate first; triggered if known triggered / represented >= threshold; not_triggered if (triggered + unknown) / represented < threshold; otherwise insufficient_information",
+  "reported_exceedance_fraction": "known triggered area / rule-decidable area; null for zero denominator",
+  "sampling_method": "full 0.5 degree cells whose centers are covered by polygon, including its boundary",
+  "outside_grid_policy": "report observed metrics but regional state insufficient_information when polygon extends outside grid-cell coverage",
+  "upstream_ref": {"path": "outputs/member_B_stage3/step8/releases/c78b229ffa29e7ee80f7eaed6582df338f7a1754727e2e9f8c53c556beb284d9/manifest.json", "sha256": "2f5157a2e9ee04ded8575f63cf489d322b4cbd39a6c4d564514e318a6d2abf4b"}
+}

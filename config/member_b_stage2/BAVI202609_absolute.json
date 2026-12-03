@@ -1,0 +1,42 @@
+{
+  "version": "0.1",
+  "case_id": "BAVI202609",
+  "storm_id": "202609",
+  "source_status": "A delivery_catalog ready_verified; JMA provisional_position_table; track_quality=provisional",
+  "track_input": "data/processed/era5/candidate_cases/BAVI202609/track_at_era5_times.csv",
+  "point_latitude": 27.0,
+  "point_longitude": 125.0,
+  "threshold_mode": "experimental_absolute",
+  "purpose": "matched-input experimental absolute-threshold comparison",
+  "input": "data/processed/era5/candidate_cases/BAVI202609/case_cube.nc",
+  "grid_degrees": 0.5,
+  "time_step_hours": 3,
+  "comparison": ">=",
+  "core_logic": "joint_valid AND wind_exceedance AND wave_exceedance",
+  "spatial_connectivity": 4,
+  "minimum_component_cells": 4,
+  "tracking": {
+    "consecutive_times_only": true,
+    "maximum_missing_steps": 0,
+    "overlap_metric": "area_intersection / min(area_previous, area_next)",
+    "minimum_overlap": 0.2,
+    "maximum_centroid_distance_km_when_overlapping": 200,
+    "fallback_centroid_distance_km": 150,
+    "fallback_minimum_cell_center_distance_km": 80,
+    "fallback_minimum_area_ratio": 0.25,
+    "fallback_logic": "all three conditions required when primary overlap rule fails",
+    "split_merge_policy": "retain all qualifying directed edges; weakly connected family with explicit branches"
+  },
+  "minimum_consecutive_nodes_on_directed_path": 3,
+  "minimum_sampled_span_hours": 6,
+  "duration_definition": "last_timestamp minus first_timestamp; do not add one time step",
+  "typhoon_association": {
+    "radius_km": 800,
+    "minimum_component_area_fraction_in_radius": 0.5,
+    "minimum_consecutive_associated_nodes_on_directed_path": 3,
+    "label": "spatiotemporally_associated_not_causally_attributed",
+    "missing_track_policy": "unknown; do not extrapolate"
+  },
+  "wind_threshold_ms": 17.2,
+  "hs_threshold_m": 4.0
+}
