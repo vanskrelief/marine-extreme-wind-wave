@@ -30,20 +30,46 @@
 - **历史案例回放**。回放已收录的台风案例，结合历史风浪场、台风路径和事件轮廓查看过程。
 - **事件分析与报告**。查看风浪峰值、持续时间和逐时过程，导出事件分析报告。
 
-## 数据快照
+## 下载运行数据
 
-运行需要下载与源码版本对应的数据包，并将下列内容解压到仓库根目录，使 `data/`、`outputs/` 与 `src/` 同级。
+[运行数据 Release `runtime-data-20261126-v1`](https://github.com/vanskrelief/marine-extreme-wind-wave/releases/tag/runtime-data-20261126-v1) 提供配套源码和数据。用有仓库访问权限的 GitHub 账号登录后，从同一个 Release 下载 **Source code (zip)**、所有 `runtime-data-20261126-v1-part*.zip`（共 33 卷）和 `runtime-data-20261126-v1-manifest.json`。
 
-| 路径 | 用途 |
-| --- | --- |
-| `data/` | 已发布阈值、历史案例风浪数据和台风路径、预报更新所需的 IFS 原始归档 |
-| `outputs/` | 发布索引、风浪格点帧、点位统计、区域事件、历史回放和关联材料 |
-| `config/forecast_active_source.json` | 与数据快照匹配的活动预报指针 |
-| `config/automatic_forecasts_inputs/` | 既有发布引用的输入配置快照 |
+将源码解压到短路径，例如 `D:\mww`。数据分卷和清单放在同一个下载目录，例如 `D:\mww-data`。数据解压后约 **56 GiB**。若下载和解压使用同一磁盘，另为 ZIP 文件预留空间，下载大小见清单。
 
-当前目录是源码发布版。配套数据包的下载链接将在数据发布后补充。项目成员持有现行本地副本时，可从该副本复制上表列出的数据和配置。源码自带历史路径映射，合并数据时使用仓库内的 `share_path_map.json`。
+已使用 GitHub CLI 登录的用户可批量下载分卷和清单。
 
-对应的本地数据快照包含 67 个扩域归档轮次和 4 个固定演示发布。全球事件目录收录 2026 年 11 月 10 日至 26 日的 63 轮预报，标准历史目录提供 10 个案例窗和 36 条事件，地图还提供 7 个扩域历史回放。页面时间以 UTC 标示。
+```powershell
+gh release download runtime-data-20261126-v1 --repo vanskrelief/marine-extreme-wind-wave --pattern 'runtime-data-20261126-v1-part*.zip' --pattern 'runtime-data-20261126-v1-manifest.json' --dir 'D:\mww-data'
+```
+
+进入解压后的**源码根目录**，用 Python 3.12 按下面的顺序先核对每个 ZIP 的 SHA-256，再将所有 ZIP 解压到当前目录。各卷可单独打开，合起来是一套完整数据。如果 `python` 已指向 Python 3.12，可在解压命令中用 `python` 替换 `py -3.12`。
+
+```powershell
+$download = 'D:\mww-data'
+$tag = 'runtime-data-20261126-v1'
+$manifestPath = Join-Path $download ($tag + '-manifest.json')
+$manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($manifest.tag -ne $tag -or @($manifest.parts).Count -ne 33) {
+    throw '数据清单的版本或分卷数不匹配。'
+}
+foreach ($part in $manifest.parts) {
+    if ($part.filename -notmatch '^runtime-data-20261126-v1-part[0-9]{2}\.zip$') {
+        throw '清单包含意外的分卷文件名。'
+    }
+    $zip = Get-Item -LiteralPath (Join-Path $download $part.filename) -ErrorAction Stop
+    if ($zip.Length -ne $part.bytes -or (Get-FileHash -LiteralPath $zip.FullName -Algorithm SHA256).Hash -ine $part.sha256) {
+        throw "校验失败，请重新下载 $($part.filename)"
+    }
+}
+foreach ($part in $manifest.parts) {
+    py -3.12 -m zipfile -e (Join-Path $download $part.filename) (Get-Location).Path
+    if ($LASTEXITCODE -ne 0) { throw "解压失败：$($part.filename)" }
+}
+```
+
+解压后，`data/`、`outputs/` 与 `src/` 应在同一级目录。数据包也包含 `config/forecast_active_source.json` 及 `config/automatic_forecasts_inputs/`，用于还原配套的预报发布入口和更新记录。
+
+这份快照包含 67 个扩域归档轮次和 4 个固定演示发布。全球事件目录收录 2026 年 11 月 10 日至 26 日的 63 轮预报，标准历史目录提供 10 个案例窗和 36 条事件，地图还提供 7 个扩域历史回放。页面时间以 UTC 标示。
 
 ## Windows 安装与启动
 
