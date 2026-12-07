@@ -17,6 +17,7 @@ import xarray as xr
 
 from .stage3_handoff_reader import Handoff, canonical_id, digest, read_json, safe_path
 from .typhoon_association_v2 import METHODS, associate_events, compare_association_methods
+from src.public_snapshot_checksums import matches_frozen_manifest_sha256
 from src.member_a.track_evidence_v2 import (align_track, load_historical_tracks,
     load_operational_tracks, select_operational_tracks)
 
@@ -88,7 +89,9 @@ def load_history():
 def load_case(case):
     folder = safe_path(ROOT, case['run_directory'])
     manifest_path = folder / 'manifest.json'
-    if digest(manifest_path) != case['run_manifest_sha256']:
+    if not matches_frozen_manifest_sha256(
+        manifest_path, case['run_manifest_sha256'], digest(manifest_path), root=ROOT
+    ):
         raise ValueError('Historical run manifest changed: ' + case['case_id'])
     manifest = read_json(manifest_path)
     if manifest['run_id'] != case['run_id'] or manifest.get('status') != 'complete':

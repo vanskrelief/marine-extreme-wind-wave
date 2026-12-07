@@ -9,6 +9,7 @@ from pathlib import Path
 from src.member_b.run_member_b import ROOT
 from src.member_b.threshold_modes import sha256
 from src.member_c.page_reader import DashboardData, load_bundle
+from src.public_snapshot_checksums import matches_frozen_manifest_sha256
 
 
 DEFAULT_INDEX = ROOT / "outputs/member_C_stage2_v2/handoff_v2_r02/index.json"
@@ -67,7 +68,9 @@ class Stage2V2Data:
         if not folder.is_relative_to(ROOT.resolve()):
             raise ValueError("Source run path outside workspace")
         manifest_path = folder / "manifest.json"
-        if sha256(manifest_path) != case["run_manifest_sha256"]:
+        if not matches_frozen_manifest_sha256(
+            manifest_path, case["run_manifest_sha256"], sha256(manifest_path), root=ROOT
+        ):
             raise ValueError(f"Run manifest changed: {case_id}")
         manifest = read(manifest_path)
         if manifest["run_id"] != case["run_id"]:
@@ -146,7 +149,10 @@ def load_stage2_v2(index_path: Path = DEFAULT_INDEX) -> Stage2V2Data:
         if case["run_id"] != by_run[case_id]["run_id"] or case["role"] != by_run[case_id]["role"]:
             raise ValueError(f"v2 run identity mismatch: {case_id}")
         folder = (ROOT / case["run_directory"]).resolve()
-        if not folder.is_relative_to(ROOT.resolve()) or sha256(folder / "manifest.json") != case["run_manifest_sha256"]:
+        manifest_path = folder / "manifest.json"
+        if not folder.is_relative_to(ROOT.resolve()) or not matches_frozen_manifest_sha256(
+            manifest_path, case["run_manifest_sha256"], sha256(manifest_path), root=ROOT
+        ):
             raise ValueError(f"v2 run manifest changed: {case_id}")
     holdout_ids = {e["catalog_id"] for e in catalog["events"] if e["role"] == "holdout"}
     dev_ids = {e["catalog_id"] for e in catalog["events"] if e["role"] == "development"}

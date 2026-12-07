@@ -32,12 +32,12 @@
 
 ## 下载运行数据
 
-1. 下载 [最新版源码 ZIP](https://github.com/vanskrelief/marine-extreme-wind-wave/archive/refs/heads/main.zip)，或克隆本仓库的 `main` 分支。
-2. 从 [运行数据 Release `runtime-data-20261126-v1`](https://github.com/vanskrelief/marine-extreme-wind-wave/releases/tag/runtime-data-20261126-v1) 下载全部 `runtime-data-20261126-v1-part*.zip`（共 33 卷）和 `runtime-data-20261126-v1-manifest.json`。
+1. 从 [运行数据 Release `runtime-data-20261126-v1`](https://github.com/vanskrelief/marine-extreme-wind-wave/releases/tag/runtime-data-20261126-v1) 下载配套源码 **`marine-extreme-wind-wave-source.zip`**。
+2. 在同一页面下载全部 `runtime-data-20261126-v1-part*.zip`（共 33 卷）和 `runtime-data-20261126-v1-manifest.json`。
 
-Release 自动生成的 **Source code (zip)** 对应 2026 年 11 月 26 日数据快照首次发布时的源码。使用第 1 步的源码可以体验最新的地图和回放功能。
+配套源码 ZIP 对应已验证的公开版数据清单。GitHub 自动生成的 **Source code (zip)** 保存了原标签的历史提交。
 
-将源码解压到短路径，例如 `D:\mww`。数据分卷和清单放在同一个下载目录，例如 `D:\mww-data`。数据解压后约 **56 GiB**。若下载和解压使用同一磁盘，另为 ZIP 文件预留空间，下载大小见清单。
+将配套源码 ZIP 解压到短路径，例如 `D:\mww`。数据分卷和清单放在同一个下载目录，例如 `D:\mww-data`。数据下载约 **40 GiB**，解压后约 **56 GiB**。若下载和解压使用同一磁盘，需为两者合计预留空间。
 
 已使用 GitHub CLI 登录的用户可批量下载分卷和清单。
 
@@ -52,7 +52,7 @@ $download = 'D:\mww-data'
 $tag = 'runtime-data-20261126-v1'
 $manifestPath = Join-Path $download ($tag + '-manifest.json')
 $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($manifest.tag -ne $tag -or @($manifest.parts).Count -ne 33) {
+if ($manifest.tag -ne $tag -or $manifest.revision -ne 'public-r1' -or @($manifest.parts).Count -ne 33) {
     throw '数据清单的版本或分卷数不匹配。'
 }
 foreach ($part in $manifest.parts) {
@@ -73,6 +73,8 @@ foreach ($part in $manifest.parts) {
 解压后，`data/`、`outputs/` 与 `src/` 应在同一级目录。数据包也包含 `config/forecast_active_source.json` 及 `config/automatic_forecasts_inputs/`，用于还原配套的预报发布入口和更新记录。
 
 这份快照包含 67 个扩域归档轮次和 4 个固定演示发布。全球事件目录收录 2026 年 11 月 10 日至 26 日的 63 轮预报，标准历史目录提供 10 个案例窗和 36 条事件，地图还提供 7 个扩域历史回放。页面时间以 UTC 标示。
+
+公开版保留预报、事件和历史回放结果，将人工判读姓名改为代号，将历史资料的本机路径改为可移植路径。公开包省略本机工作日志，外部网页通过原始链接提供。公开版清单记录分卷的实际 SHA-256，配套源码对需要迁移的历史清单保留逐文件校验。
 
 ## Windows 安装与启动
 
@@ -106,7 +108,8 @@ py -3.12 -m venv .venv
 
 - **风浪预报**。© European Centre for Medium-Range Weather Forecasts (ECMWF)。原始预报来自 [ECMWF IFS Open Data](https://www.ecmwf.int/en/forecasts/datasets/open-data)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。项目对变量、区域和预报时效进行选取与处理，并派生地图、事件目录和统计结果。
 - **ERA5 再分析**。包含修改后的 Copernicus Climate Change Service 信息。原始 [ERA5 单层逐小时数据](https://doi.org/10.24381/cds.adbb2d47) 由 ECMWF 为 C3S 生产。扩域数据还使用 DestinE Earth Data Hub 的 [大气单层](https://earthdatahub.destine.eu/collections/era5/datasets/era5-single-levels-atmosphere)和[海浪单层](https://earthdatahub.destine.eu/collections/era5/datasets/era5-single-levels-ocean-waves)产品。各数据集许可见来源页面。项目对数据进行裁剪、网格与时间整理，并派生月度阈值及历史事件结果。
-- **热带气旋路径**。使用 [JMA/RSMC Tokyo 最佳路径资料](https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/besttrack.html)及 [NOAA/NCEI IBTrACS v4r01](https://doi.org/10.25921/82ty-9e16)。项目将路径与风浪数据对齐，并据此关联事件。原始路径数据的机构署名和使用条款见来源页面。
+- **热带气旋路径**。使用 [JMA/RSMC Tokyo 最佳路径资料](https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/besttrack.html)、[NOAA/NCEI IBTrACS v4r01](https://doi.org/10.25921/82ty-9e16) 和 [NOAA/NHC ATCF](https://www.nhc.noaa.gov/data/#atcf)。JMA 的原始台风通报由 [NII Digital Typhoon](https://agora.ex.nii.ac.jp/cps/jmaxml/) 归档。项目将路径与风浪数据对齐，并据此关联事件。
+- **历史参考资料**。[Digital Typhoon 台风案例页](https://agora.ex.nii.ac.jp/digital-typhoon/summary/wnp/l/202626.html.en)及 [CCF 推荐目录](https://www.ccf.org.cn/Academic_Evaluation/By_category/)由各来源网站提供。
 - [事件识别规则](docs/事件识别规则_v0.1.md)
 - [成员 A 数据口径](docs/成员A第二阶段数据口径_v1.md)
 - [成员 B 到成员 C 的交接说明](docs/成员B第三阶段最终交付_B到C接入说明.md)

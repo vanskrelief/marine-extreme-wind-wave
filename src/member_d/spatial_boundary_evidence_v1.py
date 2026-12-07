@@ -14,6 +14,7 @@ from pathlib import Path
 import tempfile
 
 from src.member_b.stage3_handoff_reader import canonical_id, digest, safe_path
+from src.public_snapshot_checksums import matches_frozen_manifest_sha256
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = 'p4-spatial-boundary-evidence-release-v1.0'
@@ -70,7 +71,12 @@ def ref(root, path):
 
 def check(root, source):
     path = inside(root, source['path'])
-    need(path.is_file() and digest(path) == source['sha256'], 'source hash differs: '+source['path'])
+    need(
+        path.is_file() and matches_frozen_manifest_sha256(
+            path, source['sha256'], digest(path), root=root
+        ),
+        'source hash differs: '+source['path'],
+    )
     return path
 
 

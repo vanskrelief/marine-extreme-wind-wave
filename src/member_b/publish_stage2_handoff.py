@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from src.member_b.run_member_b import verify_run
+from src.public_snapshot_checksums import matches_frozen_manifest_sha256
 
 ROOT = Path(__file__).resolve().parents[2]
 DEST = ROOT / "outputs/member_B_stage2/handoff_v1"
@@ -29,7 +30,7 @@ def checked(relative: str, expected: str | None = None) -> Path:
     path = (ROOT / relative).resolve()
     if not path.is_relative_to(ROOT) or not path.is_file():
         raise ValueError(f"交付文件不存在或路径越界: {relative}")
-    if expected and digest(path) != expected:
+    if expected and not matches_frozen_manifest_sha256(path, expected, digest(path), root=ROOT):
         raise ValueError(f"交付文件哈希不一致: {relative}")
     return path
 
@@ -85,17 +86,20 @@ def build_manifest() -> dict:
             raise ValueError(f"案例运行身份或分位状态不一致: {case_id}")
         run_dir = ROOT / "outputs/member_B_stage2" / case_id / "climatology_p95" / p["source_run_id"]
         run = verify_run(run_dir)
-        run_manifest = artifact(run_dir.relative_to(ROOT).as_posix() + "/manifest.json")
         p_ref = artifact(p["result"], p["result_sha256"])
         f_ref = artifact(f["json"], f["json_sha256"])
         f_csv = artifact(f["csv"], f["csv_sha256"])
         p_data, f_data = read(checked(p_ref["path"])), read(checked(f_ref["path"]))
+        run_manifest = {"path": (run_dir / "manifest.json").relative_to(ROOT).as_posix(),
+                        "sha256": p_data["source_manifest_sha256"]}
+        if not run_manifest["sha256"]:
+            raise ValueError(f"运行来源哈希缺失: {case_id}")
+        checked(run_manifest["path"], run_manifest["sha256"])
         threshold = read(run_dir / "thresholds.json")["metadata"]
         if (run["run_id"] != p["source_run_id"] or run["schema_version"] != "0.3" or
                 run["algorithm_version"] != "0.3.0" or run["rule_version"] != "0.1" or
                 run["threshold_mode"] != "climatology_p95" or
                 run["is_demo"] or threshold["baseline_id"] != spec["baseline_id"] or
-                p_data["source_manifest_sha256"] != run_manifest["sha256"] or
                 f_data["source_manifest_sha256"] != run_manifest["sha256"] or
                 f_data["source_percentile_result_sha256"] != p_ref["sha256"]):
             raise ValueError(f"运行、基准或派生文件交叉校验失败: {case_id}")

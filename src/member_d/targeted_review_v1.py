@@ -11,6 +11,7 @@ import tempfile
 
 from src.member_b.stage3_handoff_reader import canonical_id, digest
 from src.member_d.spatial_boundary_evidence_v1 import inside, need, read, ref, json_bytes, check
+from src.public_snapshot_checksums import matches_frozen_manifest_sha256
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = 'p4-targeted-review-release-v1.0'
@@ -236,7 +237,9 @@ def verify_release(entry, *, root=ROOT):
          {p.relative_to(folder).as_posix() for p in folder.rglob('*') if p.is_file()} == set(manifest['files'])|{'manifest.json'},
          'missing or unlisted targeted review payload')
     for name, checksum in manifest['files'].items():
-        need(digest(inside(folder, name)) == checksum, 'targeted review payload changed: '+name)
+        payload_path = inside(folder, name)
+        need(matches_frozen_manifest_sha256(payload_path, checksum, digest(payload_path), root=root),
+             'targeted review payload changed: '+name)
     for name, checksum in identity['code_sha256'].items():
         need(manifest['files'].get('implementation/'+name) == checksum, 'archived review implementation differs')
     need(manifest['files']['data.json'] == identity['data_sha256'], 'targeted evidence data identity differs')
