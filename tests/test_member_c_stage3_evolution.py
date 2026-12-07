@@ -16,13 +16,13 @@ class EvolutionDataTests(unittest.TestCase):
         r=deepcopy(self.data.adjacent_revisions()[-1])
         r['revision']['deltas']['hs']['peak_change']=123.456
         rows=revision_rows(r)
-        self.assertEqual(rows[2]['修订（新−旧）'],'+123.456 m')
-        self.assertIn('+6.000 h',rows[3]['修订（新−旧）'])
+        self.assertEqual(rows[2]['更新变化'],'+123.46 m')
+        self.assertEqual(rows[3]['更新变化'],'推迟 6 小时')
 
     def test_null_is_not_zero(self):
         r=deepcopy(self.data.adjacent_revisions()[0])
         r['revision']['deltas']['hs']['peak_change']=None
-        self.assertEqual(revision_rows(r)[2]['修订（新−旧）'],'信息不足')
+        self.assertEqual(revision_rows(r)[2]['更新变化'],'暂无可比较结果')
 
     def test_fixed_trend_uses_same_window(self):
         r=self.data.fixed_trends()[0];fig=trend_figure(r)
@@ -37,7 +37,7 @@ class EvolutionDataTests(unittest.TestCase):
             t='2026-09-27T00:00:00Z';p=comparison_payload(self.data,r,t)
             self.assertEqual(p['comparison_footprint'],self.data.geometry(r['old']['cycle_id'],t,r['old']['event_version_id']))
             self.assertEqual(p['footprint'],self.data.geometry(r['new']['cycle_id'],t,r['new']['event_version_id']))
-            self.assertEqual(p['zmax'],7.5);ids.append(p['payload_identity'])
+            self.assertEqual(p['zmax'],10);ids.append(p['payload_identity'])
             self.assertEqual(p['peaks']['features'],[])
         self.assertEqual(len(set(ids)),3)
 

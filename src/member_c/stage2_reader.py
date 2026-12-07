@@ -6,6 +6,7 @@ from pathlib import Path
 
 from src.member_b.publish_stage2_handoff import ROOT, DEST, checked, digest, read, verify_published
 from src.member_c.page_reader import DashboardData, load_bundle
+from src.member_c.share_paths import mapped_source_path
 
 
 @dataclass(frozen=True)
@@ -85,7 +86,7 @@ def load_stage2(index_path: Path = DEST / "index.json") -> Stage2Data:
 
 def source_file_check(label: str, ref: dict) -> dict:
     """Compare the source file's current bytes with B's recorded SHA-256."""
-    path = Path(ref["path"]).resolve()
+    path = mapped_source_path(ref["path"])
     expected = ref["sha256"]
     if not path.is_relative_to(ROOT):
         status = "路径越界"

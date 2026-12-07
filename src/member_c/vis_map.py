@@ -499,7 +499,8 @@ def point_diagnostic(path, sha, cid, y, x):
 @st.fragment
 def render_map(data,cid,index,field,event_id=None,source_event_id=None,on_frame=None,
                association=None, point_export=False, source_label=None,
-               toolbar=None, on_control=None, on_point=None, instance=None, carry_point=None, on_event=None):
+               toolbar=None, on_control=None, on_point=None, instance=None, carry_point=None, on_event=None,
+               *, compact_disclosures=False):
     key=component_key(data,cid) + (f"_home_{instance}" if instance is not None else "")
     state=st.session_state.setdefault(key+"_state",{})
     if carry_point is not None and "selection" not in state and "carry_status" not in state:
@@ -553,6 +554,8 @@ def render_map(data,cid,index,field,event_id=None,source_event_id=None,on_frame=
     payload=build_payload(data,cid,index,field,event_id,source_event_id,state)
     payload["event_navigation_enabled"] = bool(on_control or on_event)
     frame_built = perf_counter()
+    if compact_disclosures:
+        payload["compact_disclosures"] = True
     if source_label:
         payload["subtitle"] = f"{payload['time']} · {source_label}"
     if toolbar is not None:

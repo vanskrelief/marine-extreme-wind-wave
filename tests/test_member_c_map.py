@@ -26,7 +26,7 @@ class MemberCMapTests(unittest.TestCase):
         self.assertEqual(wind_first[2].shape, (29, 29))
         self.assertEqual(wind_first[4], "m/s")
         self.assertEqual(wave[4], "m")
-        self.assertEqual((wind_first[3], wind_last[3], wave[3]), (30, 30, 7.5))
+        self.assertEqual((wind_first[3], wind_last[3], wave[3]), (30, 30, 10))
         self.assertFalse(np.array_equal(wind_first[2], wind_last[2], equal_nan=True))
         self.assertTrue(np.all(np.diff(wind_first[0]) > 0))
         self.assertTrue(np.all(np.diff(wind_first[1]) > 0))

@@ -909,13 +909,27 @@ async function main() {
                 await assertPalette('风速');
                 const symbols=await text('legend-symbols');
                 assert(symbols.includes('新版 · 实线')&&symbols.includes('上版 · 长虚线'));
+                const closedLegend = await frame(`(() => {
+                    const legend = document.getElementById('legend-details');
+                    const visible = element => element.checkVisibility({contentVisibilityAuto:true});
+                    return {open: legend.open, summaryVisible: visible(legend.querySelector('summary')),
+                        symbolsVisible: visible(document.getElementById('legend-symbols')),
+                        scaleVisible: visible(document.getElementById('scale-ticks'))};
+                })()`);
+                assert.deepEqual(closedLegend, {open:false, summaryVisible:true, symbolsVisible:false, scaleVisible:true});
+                await frame(`document.querySelector('#legend-details > summary').click()`);
+                assert(await frame(`document.getElementById('legend-symbols').checkVisibility({contentVisibilityAuto:true})`));
+                await frame(`document.querySelector('#legend-details > summary').click()`);
+                assert(!await frame(`document.getElementById('legend-details').open`));
                 const dash=await frame(`activeMap.getPaintProperty('comparison-old','line-dasharray')`);
                 assert.deepEqual(dash,[4.5,2.2]);
                 const outlines=await frame(`Promise.all(['comparison_footprint','footprint'].map(
                     name=>activeMap.getSource(name).getData().then(collection=>collection.features.length)))`);
                 assert(outlines.every(count=>count>0),outlines);
                 assert.equal(await frame(`document.getElementById('map').dataset.basemap`),'local');
+                await frame(`document.querySelector('#map-layer-panel > summary').click()`);
                 await button('event');
+                await frame(`document.querySelector('#map-layer-panel > summary').click()`);
                 await sleep(850);
                 await evaluate(`document.querySelector('iframe').scrollIntoView({block:'center'})`);
                 await screenshot('comparison_style.png');

@@ -292,7 +292,7 @@ async function checkLandWind() {
     selection_response: { ...request, status: 'selected', sample_coordinates: { latitude: inland.lat, longitude: inland.lng } },
   });
 
-  const wave = { ...frame, field: '有效波高', unit: 'm', zmax: 7.5, payload_identity: 'land-wave' };
+  const wave = { ...frame, field: '有效波高', unit: 'm', zmax: 10, payload_identity: 'land-wave' };
   await render(wave);
   assert.equal(landToggle.checked, true, 'variable changes keep the land-wind preference');
   assert.equal(tint(), 1, 'land-wind preference does not change wave rendering');
@@ -557,6 +557,7 @@ async function run() {
   await checkComparisonPoint();
   await checkOpeningGlobe();
   await checkHomeDisclosures();
+  await checkFullscreenFixedRotation();
   await checkChartHover();
   console.log(JSON.stringify({ status: 'passed', checks: [
     'label_only_selected_event', 'peak_marker_priority', 'hover_number_and_whole_event_peaks', 'hover_highlight_and_leave_cleanup', 'multiple_event_deduplication',
@@ -566,7 +567,8 @@ async function run() {
     'land_wind_default_toggle_and_replay', 'wind_point_guard_preserves_event_wave_and_legacy_actions',
     'selected_event_report_committed_identity_and_request_lock', 'catalog_event_details_on_initial_frame',
     'comparison_click_uses_committed_view_and_server_marker', 'all_maps_open_with_responsive_globe_and_rotation',
-    'compact_home_disclosures_and_event_count', 'chart_hover_groups_samples_without_seeking', 'static_chart_hover',
+    'compact_home_disclosures_and_event_count', 'fullscreen_rotation_keeps_committed_frame',
+    'chart_hover_groups_samples_without_seeking', 'static_chart_hover',
   ] }));
 }
 
@@ -689,6 +691,86 @@ async function checkHomeDisclosures() {
   assert.equal(h.el('wind-controls').open, true);
   assert.equal(h.el('toolbar-status').textContent, '本轮全过程 146 个事件');
   assert.equal(h.el('toolbar-notice').textContent, carry.carry_note);
+  h.dispose();
+
+  const history = createHarness();
+  const historyFrame = { ...payload(0, 'e1'), mode: 'history', compact_disclosures: true, status_note: '历史路径证据' };
+  delete historyFrame.toolbar;
+  await history.render(historyFrame);
+  history.map.emit('load');
+  history.commit();
+  const panels = ['map-layer-panel', 'legend-details', 'wind-controls'];
+  for (const id of panels) assert.equal(history.el(id).open, false);
+  assert.match(history.sandbox.document.body.className, /\bmap-disclosures\b/);
+  assert.doesNotMatch(history.sandbox.document.body.className, /\bmap-home\b/);
+  assert.equal(history.el('status').parentElement, history.el('map-status-line'));
+  assert.equal(history.el('map-status-line').hidden, false);
+  assert.equal(history.el('status').textContent, '历史路径证据');
+
+  history.el('legend-details').open = true;
+  await history.render({ ...historyFrame, payload_identity: historyFrame.payload_identity + ':updated' });
+  history.commit();
+  assert.equal(history.el('legend-details').open, true);
+  history.dispose();
+}
+
+async function checkFullscreenFixedRotation() {
+  const h = createHarness();
+  const document = h.sandbox.document;
+  const presentation = h.el('map-presentation');
+  const rotate = h.el('map-demo-rotate');
+  presentation.clientHeight = 760;
+  h.el('replay-controls').offsetLeft = 14;
+  h.el('replay-controls').offsetWidth = 240;
+  h.el('map-demo').focus = h.el('map-demo-exit').focus = () => {};
+  presentation.requestFullscreen = async () => { document.fullscreenElement = presentation; };
+  document.exitFullscreen = async () => {
+    document.fullscreenElement = null;
+    presentation.onfullscreenchange();
+  };
+  await h.render(payload());
+  h.map.getPitch = () => 0;
+  h.map.getVerticalFieldOfView = () => 37;
+  h.map.emit('load');
+  h.commit();
+  h.el('replay-next').onclick();
+  h.commit();
+  const previousSeek = h.messages.at(-1);
+  assert.equal(previousSeek.action, 'replay_seek');
+  await h.el('map-demo').onclick();
+  h.commit();
+  assert.equal(h.el('replay-play').textContent, '暂停');
+  assert.equal(rotate.textContent, '定帧旋转');
+
+  h.sandbox.scheduled();
+  assert.equal(h.el('map').dataset.pendingFrameIndex, '1');
+  rotate.onclick();
+  assert.equal(h.el('replay-play').textContent, '播放');
+  h.commit();
+  assert.equal(h.el('map').dataset.frameIndex, '0', 'the pending playback step is discarded');
+  assert.equal(h.el('map').dataset.rotation, 'running');
+  assert.equal(h.sandbox.scheduled, null);
+  assert.equal(rotate.textContent, '暂停旋转');
+  assert.equal(rotate.getAttribute('aria-pressed'), 'true');
+  const lateFrame = payload(1);
+  lateFrame.interaction.request_sequence = previousSeek.sequence;
+  await h.render(lateFrame);
+  h.commit();
+  assert.equal(h.el('map').dataset.frameIndex, '0', 'an earlier seek acknowledgement cannot replace the fixed frame');
+  assert.equal(h.el('map').dataset.rotation, 'running');
+
+  rotate.onclick();
+  assert.equal(h.el('map').dataset.rotation, 'paused');
+  assert.equal(rotate.getAttribute('aria-pressed'), 'false');
+  h.el('replay-next').onclick();
+  h.commit();
+  rotate.onclick();
+  assert.equal(h.el('map').dataset.frameIndex, '1');
+  assert.equal(h.el('map').dataset.rotation, 'running', 'rotation also works at the last frame');
+  assert.equal(h.sandbox.scheduled, null);
+  await h.el('map-demo-exit').onclick();
+  assert.equal(h.el('map').dataset.frameIndex, '1');
+  assert.equal(h.el('map').dataset.rotation, 'paused');
   h.dispose();
 }
 

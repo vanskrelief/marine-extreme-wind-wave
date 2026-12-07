@@ -74,7 +74,7 @@ def render_details(data, event, source, original, case, window, association):
     show_association = association is not None and association["status"] == "available"
     render_map(vis,context_id,times.index(chosen),field,event_id=selected_id,source_event_id=original["event_id"],
                          on_frame=lambda index:st.session_state.__setitem__(key,times[index]),
-                         association=association if show_association else None)
+                         association=association if show_association else None, compact_disclosures=True)
     st.caption('台风路径读取关联 v2 的事件节点证据。圆点表示源时刻定位，空心菱形表示有界插值，缺口保留。'
                if show_association else '台风路径使用本案例发布的源时刻定位，缺口保留。')
     st.caption("风峰与浪峰可能发生在不同地点，不能直接解释为同一地点的风浪响应时间差。")

@@ -32,7 +32,10 @@
 
 ## 下载运行数据
 
-[运行数据 Release `runtime-data-20261126-v1`](https://github.com/vanskrelief/marine-extreme-wind-wave/releases/tag/runtime-data-20261126-v1) 提供配套源码和数据。用有仓库访问权限的 GitHub 账号登录后，从同一个 Release 下载 **Source code (zip)**、所有 `runtime-data-20261126-v1-part*.zip`（共 33 卷）和 `runtime-data-20261126-v1-manifest.json`。
+1. 下载 [最新版源码 ZIP](https://github.com/vanskrelief/marine-extreme-wind-wave/archive/refs/heads/main.zip)，或克隆本仓库的 `main` 分支。
+2. 从 [运行数据 Release `runtime-data-20261126-v1`](https://github.com/vanskrelief/marine-extreme-wind-wave/releases/tag/runtime-data-20261126-v1) 下载全部 `runtime-data-20261126-v1-part*.zip`（共 33 卷）和 `runtime-data-20261126-v1-manifest.json`。
+
+Release 自动生成的 **Source code (zip)** 对应 2026 年 11 月 26 日数据快照首次发布时的源码。使用第 1 步的源码可以体验最新的地图和回放功能。
 
 将源码解压到短路径，例如 `D:\mww`。数据分卷和清单放在同一个下载目录，例如 `D:\mww-data`。数据解压后约 **56 GiB**。若下载和解压使用同一磁盘，另为 ZIP 文件预留空间，下载大小见清单。
 
@@ -101,6 +104,9 @@ py -3.12 -m venv .venv
 
 ## 数据口径与地图资源
 
+- **风浪预报**。© European Centre for Medium-Range Weather Forecasts (ECMWF)。原始预报来自 [ECMWF IFS Open Data](https://www.ecmwf.int/en/forecasts/datasets/open-data)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。项目对变量、区域和预报时效进行选取与处理，并派生地图、事件目录和统计结果。
+- **ERA5 再分析**。包含修改后的 Copernicus Climate Change Service 信息。原始 [ERA5 单层逐小时数据](https://doi.org/10.24381/cds.adbb2d47) 由 ECMWF 为 C3S 生产。扩域数据还使用 DestinE Earth Data Hub 的 [大气单层](https://earthdatahub.destine.eu/collections/era5/datasets/era5-single-levels-atmosphere)和[海浪单层](https://earthdatahub.destine.eu/collections/era5/datasets/era5-single-levels-ocean-waves)产品。各数据集许可见来源页面。项目对数据进行裁剪、网格与时间整理，并派生月度阈值及历史事件结果。
+- **热带气旋路径**。使用 [JMA/RSMC Tokyo 最佳路径资料](https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/besttrack.html)及 [NOAA/NCEI IBTrACS v4r01](https://doi.org/10.25921/82ty-9e16)。项目将路径与风浪数据对齐，并据此关联事件。原始路径数据的机构署名和使用条款见来源页面。
 - [事件识别规则](docs/事件识别规则_v0.1.md)
 - [成员 A 数据口径](docs/成员A第二阶段数据口径_v1.md)
 - [成员 B 到成员 C 的交接说明](docs/成员B第三阶段最终交付_B到C接入说明.md)
